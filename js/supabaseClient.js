@@ -14,6 +14,12 @@ window.NANA = window.NANA || {};
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+  function normalizeNullableText(val) {
+    if (val === null || val === undefined) return null;
+    const trimmed = String(val).trim();
+    return trimmed.length > 0 ? trimmed : null;
+  }
+
   window.NANA.API = {
     client,
 
@@ -107,8 +113,8 @@ window.NANA = window.NANA || {};
 
     /**
      * Simpan persetujuan (consent) user via upsert ke tabel `users`.
-     * Jika user baru, sertakan nilai default reminder; jika user lama yang menyetujui ulang,
-     * pertahankan preferensi interval yang ada dan aktifkan kembali reminder.
+     * Jika user baru, sertakan nilai default; jika user lama yang menyetujui ulang,
+     * pertahankan preferensi yang ada dan aktifkan kembali reminder.
      */
     async grantConsent(discordId, username, existingUser = null) {
       const nowIso = new Date().toISOString();
@@ -122,15 +128,33 @@ window.NANA = window.NANA || {};
         withdrawn_at: null,
         is_active: true,
         ai_reminder_enabled:
-          existingUser && typeof existingUser.ai_reminder_enabled === 'boolean'
+          typeof existingUser?.ai_reminder_enabled === 'boolean'
             ? existingUser.ai_reminder_enabled
             : DEFAULT_USER_SETTINGS.ai_reminder_enabled,
+        ai_persona: existingUser?.ai_persona || DEFAULT_USER_SETTINGS.ai_persona,
+        custom_msg_1:
+          existingUser && 'custom_msg_1' in existingUser
+            ? existingUser.custom_msg_1
+            : DEFAULT_USER_SETTINGS.custom_msg_1,
+        custom_msg_2:
+          existingUser && 'custom_msg_2' in existingUser
+            ? existingUser.custom_msg_2
+            : DEFAULT_USER_SETTINGS.custom_msg_2,
+        custom_msg_3:
+          existingUser && 'custom_msg_3' in existingUser
+            ? existingUser.custom_msg_3
+            : DEFAULT_USER_SETTINGS.custom_msg_3,
+        timezone: existingUser?.timezone || DEFAULT_USER_SETTINGS.timezone,
         reminder_1_minutes:
           existingUser?.reminder_1_minutes ?? DEFAULT_USER_SETTINGS.reminder_1_minutes,
         reminder_2_minutes:
           existingUser?.reminder_2_minutes ?? DEFAULT_USER_SETTINGS.reminder_2_minutes,
         reminder_3_minutes:
           existingUser?.reminder_3_minutes ?? DEFAULT_USER_SETTINGS.reminder_3_minutes,
+        notify_vc_activity:
+          typeof existingUser?.notify_vc_activity === 'boolean'
+            ? existingUser.notify_vc_activity
+            : DEFAULT_USER_SETTINGS.notify_vc_activity,
         notify_screen_share:
           typeof existingUser?.notify_screen_share === 'boolean'
             ? existingUser.notify_screen_share
@@ -163,17 +187,23 @@ window.NANA = window.NANA || {};
     },
 
     /**
-     * Simpan perubahan pengaturan reminder user ke tabel `users`.
+     * Simpan perubahan pengaturan reminder, persona AI, custom message, timezone, & notifikasi VC.
      */
     async updateUserSettings(discordId, payload) {
       const { data, error } = await client
         .from('users')
         .update({
-          is_active: payload.is_active,
-          ai_reminder_enabled: payload.ai_reminder_enabled,
+          is_active: Boolean(payload.is_active),
+          ai_reminder_enabled: Boolean(payload.ai_reminder_enabled),
+          ai_persona: payload.ai_persona || DEFAULT_USER_SETTINGS.ai_persona,
+          custom_msg_1: normalizeNullableText(payload.custom_msg_1),
+          custom_msg_2: normalizeNullableText(payload.custom_msg_2),
+          custom_msg_3: normalizeNullableText(payload.custom_msg_3),
+          timezone: payload.timezone || DEFAULT_USER_SETTINGS.timezone,
           reminder_1_minutes: payload.reminder_1_minutes,
           reminder_2_minutes: payload.reminder_2_minutes,
           reminder_3_minutes: payload.reminder_3_minutes,
+          notify_vc_activity: Boolean(payload.notify_vc_activity),
           notify_screen_share: Boolean(payload.notify_screen_share),
           notify_camera: Boolean(payload.notify_camera),
           notify_mute: Boolean(payload.notify_mute),

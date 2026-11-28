@@ -1,10 +1,27 @@
 /**
  * N.A.N.A Utility Functions
- * Fungsi bantu untuk formatting waktu, durasi, agregasi analitik, validasi, dan elemen avatar server.
+ * Fungsi bantu untuk formatting waktu (berbasis timezone), durasi, analitik, validasi, avatar, & ekspor CSV.
  */
 window.NANA = window.NANA || {};
 
 window.NANA.Utils = {
+  /**
+   * Pastikan timezone valid; fallback ke Asia/Makassar (WITA).
+   */
+  resolveTimezone(tz) {
+    const map = window.NANA.CONFIG?.TIMEZONES || {};
+    if (tz && map[tz]) return tz;
+    return window.NANA.CONFIG?.DEFAULT_TIMEZONE || 'Asia/Makassar';
+  },
+
+  /**
+   * Ambil singkatan zona waktu (WIB / WITA / WIT).
+   */
+  getTimezoneAbbr(tz) {
+    const resolved = this.resolveTimezone(tz);
+    return window.NANA.CONFIG?.TIMEZONES?.[resolved]?.abbr || 'WITA';
+  },
+
   /**
    * Format durasi dari milidetik menjadi teks mudah dibaca (contoh: "2j 15m", "45m", "30d").
    */
@@ -58,54 +75,83 @@ window.NANA.Utils = {
   },
 
   /**
-   * Format ISO timestamp menjadi Tanggal lokal Indonesia (contoh: "26 Nov 2026").
+   * Format ISO timestamp menjadi Tanggal lokal Indonesia sesuai timezone user (contoh: "26 Nov 2026").
    */
-  formatDate(isoString) {
+  formatDate(isoString, timeZone) {
     if (!isoString) return '-';
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return '-';
 
+    const tz = this.resolveTimezone(timeZone);
     return date.toLocaleDateString('id-ID', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
+      timeZone: tz,
     });
   },
 
   /**
-   * Format ISO timestamp menjadi Tanggal & Waktu lengkap (contoh: "26 Nov 2026, 19:30").
+   * Format ISO timestamp menjadi Tanggal & Waktu lengkap sesuai timezone user.
    */
-  formatDateTime(isoString) {
+  formatDateTime(isoString, timeZone) {
     if (!isoString) return '-';
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return '-';
+
+    const tz = this.resolveTimezone(timeZone);
+    const abbr = this.getTimezoneAbbr(tz);
 
     const datePart = date.toLocaleDateString('id-ID', {
       day: '2-digit',
       month: 'long',
       year: 'numeric',
+      timeZone: tz,
     });
     const timePart = date.toLocaleTimeString('id-ID', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
+      timeZone: tz,
     });
-    return `${datePart}, ${timePart}`;
+    return `${datePart}, ${timePart} ${abbr}`;
   },
 
   /**
-   * Format ISO timestamp menjadi Jam lokal (contoh: "21:30").
+   * Format ISO timestamp menjadi Jam sesuai timezone user (contoh: "21:30" atau "21:30 WITA").
    */
-  formatTime(isoString) {
+  formatTime(isoString, timeZone, includeTzAbbr = false) {
     if (!isoString) return '-';
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return '-';
 
-    return date.toLocaleTimeString('id-ID', {
+    const tz = this.resolveTimezone(timeZone);
+    const formatted = date.toLocaleTimeString('id-ID', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
+      timeZone: tz,
     });
+
+    return includeTzAbbr ? `${formatted} ${this.getTimezoneAbbr(tz)}` : formatted;
+  },
+
+  /**
+   * Kunci tanggal YYYY-MM-DD sesuai timezone target.
+   */
+  getDateKeyInTimezone(dateObj, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(dateObj);
+
+    const y = parts.find((p) => p.type === 'year')?.value;
+    const m = parts.find((p) => p.type === 'month')?.value;
+    const d = parts.find((p) => p.type === 'day')?.value;
+    return `${y}-${m}-${d}`;
   },
 
   /**
@@ -122,7 +168,6 @@ window.NANA.Utils = {
 
   /**
    * Validasi nilai input Reminder 1, 2, dan 3.
-   * Mengembalikan { valid: boolean, error?: string, values?: { r1, r2, r3 } }
    */
   validateReminderInputs(rawR1, rawR2, rawR3) {
     const r1 = Number(rawR1);
@@ -231,32 +276,29 @@ window.NANA.Utils = {
   },
 
   /**
-   * Kunci tanggal lokal YYYY-MM-DD untuk pengelompokan harian.
+   * Hitung total durasi VC per hari selama 7 hari terakhir (dalam menit) sesuai timezone user.
    */
-  getLocalDateKey(dateObj) {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-    const d = String(dateObj.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  },
-
-  /**
-   * Hitung total durasi VC per hari selama 7 hari terakhir (dalam menit).
-   */
-  buildLast7DaysStats(sessions) {
+  buildLast7DaysStats(sessions, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
     const buckets = [];
     const bucketMap = new Map();
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+
+    // Tentukan tanggal "hari ini" menurut zona waktu target
+    const todayKey = this.getDateKeyInTimezone(new Date(), tz);
+    const [ty, tm, td] = todayKey.split('-').map(Number);
 
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      const key = this.getLocalDateKey(d);
+      // Gunakan jam 12:00 UTC pada tanggal kalender target agar tidak pernah tergeser DST/offset
+      const refUtc = new Date(Date.UTC(ty, tm - 1, td - i, 12, 0, 0));
+      const key = this.getDateKeyInTimezone(refUtc, tz);
       const label =
         i === 0
           ? 'Hari ini'
-          : d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' });
+          : refUtc.toLocaleDateString('id-ID', {
+              weekday: 'short',
+              day: 'numeric',
+              timeZone: tz,
+            });
       const entry = { key, label, durationMs: 0, minutes: 0 };
       buckets.push(entry);
       bucketMap.set(key, entry);
@@ -266,7 +308,7 @@ window.NANA.Utils = {
       if (!s.joined_at) continue;
       const joinedDate = new Date(s.joined_at);
       if (Number.isNaN(joinedDate.getTime())) continue;
-      const key = this.getLocalDateKey(joinedDate);
+      const key = this.getDateKeyInTimezone(joinedDate, tz);
       const bucket = bucketMap.get(key);
       if (bucket) {
         bucket.durationMs += this.getSessionDurationMs(s);
@@ -308,7 +350,6 @@ window.NANA.Utils = {
       item.durationMs += durationMs;
       item.sessionCount += 1;
 
-      // Perbarui nama & ikon jika sebelumnya masih fallback/null dan data baru lebih lengkap
       if (s.guild_name && String(s.guild_name).trim() && item.name === item.guildId) {
         item.name = String(s.guild_name).trim();
       }
@@ -329,5 +370,64 @@ window.NANA.Utils = {
       servers: list,
       grandTotalMs,
     };
+  },
+
+  /**
+   * Ganti placeholder {user} dan {menit} pada template pesan reminder.
+   */
+  renderTemplateText(template, username, minutes) {
+    return String(template || '')
+      .replace(/\{user\}/gi, username || 'Discord User')
+      .replace(/\{menit\}/gi, String(minutes || 60));
+  },
+
+  /**
+   * Escape satu sel CSV sesuai RFC 4180.
+   */
+  escapeCsvCell(value) {
+    const str = value === null || value === undefined ? '' : String(value);
+    if (/[",\n\r]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  },
+
+  /**
+   * Ekspor seluruh data voice_sessions user menjadi file .csv langsung di browser.
+   * Kolom: tanggal, server, jam_masuk, jam_keluar, durasi_menit
+   */
+  exportSessionsToCsv(sessions, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
+    const headers = ['tanggal', 'server', 'jam_masuk', 'jam_keluar', 'durasi_menit'];
+    const rows = [headers.join(',')];
+
+    for (const s of sessions || []) {
+      const tanggal = this.formatDate(s.joined_at, tz);
+      const server = this.getServerDisplayName(s);
+      const jamMasuk = this.formatTime(s.joined_at, tz, true);
+      const jamKeluar = s.left_at ? this.formatTime(s.left_at, tz, true) : 'Sedang di VC';
+      const durasiMenit = Math.round((this.getSessionDurationMs(s) / 60000) * 10) / 10;
+
+      rows.push(
+        [tanggal, server, jamMasuk, jamKeluar, durasiMenit]
+          .map((cell) => this.escapeCsvCell(cell))
+          .join(',')
+      );
+    }
+
+    // Tambahkan UTF-8 BOM agar dibuka rapi di Excel
+    const csvContent = '\uFEFF' + rows.join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const todayKey = this.getDateKeyInTimezone(new Date(), tz);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `nana-voice-sessions-${todayKey}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   },
 };

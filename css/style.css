@@ -108,6 +108,39 @@ input[type="number"] {
   border-color: rgba(88, 101, 242, 0.45);
 }
 
+/* Preset Interval Buttons & Persona Cards */
+.preset-btn.is-active {
+  background-color: rgba(88, 101, 242, 0.18);
+  border-color: rgba(88, 101, 242, 0.65);
+  color: #ffffff;
+}
+
+.persona-card.is-selected {
+  background-color: rgba(88, 101, 242, 0.15);
+  border-color: rgba(88, 101, 242, 0.7);
+  box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.3);
+}
+
+.preview-tab.is-active {
+  background-color: #3f4147;
+  color: #ffffff;
+}
+
+/* Discord Dark Mode Live Preview Surface */
+.discord-preview-surface {
+  background-color: #313338;
+  border: 1px solid #1e1f22;
+}
+
+.discord-embed-card {
+  background-color: #2b2d31;
+  border-left: 4px solid #5865f2;
+}
+
+.discord-embed-card.is-silent {
+  border-left-color: #23a559;
+}
+
 /* Toast Notification Animation */
 .toast-item {
   animation: toastSlideIn 0.22s ease-out;
