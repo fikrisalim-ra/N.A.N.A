@@ -103,6 +103,12 @@
     previewR1: document.getElementById('preview-r1'),
     previewR2: document.getElementById('preview-r2'),
     previewR3: document.getElementById('preview-r3'),
+    vcNotifyWrapper: document.getElementById('vc-notify-wrapper'),
+    vcNotifyInactiveNote: document.getElementById('vc-notify-inactive-note'),
+    toggleNotifyScreenShare: document.getElementById('toggle-notify-screen-share'),
+    toggleNotifyCamera: document.getElementById('toggle-notify-camera'),
+    toggleNotifyMute: document.getElementById('toggle-notify-mute'),
+    toggleNotifyDeafen: document.getElementById('toggle-notify-deafen'),
     formValidationError: document.getElementById('form-validation-error'),
     btnSaveSettings: document.getElementById('btn-save-settings'),
     btnSaveSpinner: document.getElementById('btn-save-spinner'),
@@ -289,6 +295,8 @@
   function updateActiveVisualState() {
     const active = els.toggleIsActive.checked;
     els.intervalsWrapper.classList.toggle('opacity-60', !active);
+    els.vcNotifyWrapper.classList.toggle('opacity-60', !active);
+    els.vcNotifyInactiveNote.classList.toggle('hidden', active);
   }
 
   function renderSettingsForm(settings) {
@@ -297,6 +305,10 @@
     els.inputR1.value = settings.reminder_1_minutes ?? CONFIG.DEFAULT_USER_SETTINGS.reminder_1_minutes;
     els.inputR2.value = settings.reminder_2_minutes ?? CONFIG.DEFAULT_USER_SETTINGS.reminder_2_minutes;
     els.inputR3.value = settings.reminder_3_minutes ?? CONFIG.DEFAULT_USER_SETTINGS.reminder_3_minutes;
+    els.toggleNotifyScreenShare.checked = Boolean(settings.notify_screen_share);
+    els.toggleNotifyCamera.checked = Boolean(settings.notify_camera);
+    els.toggleNotifyMute.checked = Boolean(settings.notify_mute);
+    els.toggleNotifyDeafen.checked = Boolean(settings.notify_deafen);
 
     updateMinutePreviews();
     updateActiveVisualState();
@@ -749,6 +761,10 @@
         reminder_1_minutes: validation.values.r1,
         reminder_2_minutes: validation.values.r2,
         reminder_3_minutes: validation.values.r3,
+        notify_screen_share: els.toggleNotifyScreenShare.checked,
+        notify_camera: els.toggleNotifyCamera.checked,
+        notify_mute: els.toggleNotifyMute.checked,
+        notify_deafen: els.toggleNotifyDeafen.checked,
       });
 
       state.userSettings = updated;

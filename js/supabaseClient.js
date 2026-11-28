@@ -131,6 +131,22 @@ window.NANA = window.NANA || {};
           existingUser?.reminder_2_minutes ?? DEFAULT_USER_SETTINGS.reminder_2_minutes,
         reminder_3_minutes:
           existingUser?.reminder_3_minutes ?? DEFAULT_USER_SETTINGS.reminder_3_minutes,
+        notify_screen_share:
+          typeof existingUser?.notify_screen_share === 'boolean'
+            ? existingUser.notify_screen_share
+            : DEFAULT_USER_SETTINGS.notify_screen_share,
+        notify_camera:
+          typeof existingUser?.notify_camera === 'boolean'
+            ? existingUser.notify_camera
+            : DEFAULT_USER_SETTINGS.notify_camera,
+        notify_mute:
+          typeof existingUser?.notify_mute === 'boolean'
+            ? existingUser.notify_mute
+            : DEFAULT_USER_SETTINGS.notify_mute,
+        notify_deafen:
+          typeof existingUser?.notify_deafen === 'boolean'
+            ? existingUser.notify_deafen
+            : DEFAULT_USER_SETTINGS.notify_deafen,
       };
 
       const { data, error } = await client
@@ -158,6 +174,10 @@ window.NANA = window.NANA || {};
           reminder_1_minutes: payload.reminder_1_minutes,
           reminder_2_minutes: payload.reminder_2_minutes,
           reminder_3_minutes: payload.reminder_3_minutes,
+          notify_screen_share: Boolean(payload.notify_screen_share),
+          notify_camera: Boolean(payload.notify_camera),
+          notify_mute: Boolean(payload.notify_mute),
+          notify_deafen: Boolean(payload.notify_deafen),
         })
         .eq('discord_id', discordId)
         .select('*')

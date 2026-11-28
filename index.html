@@ -1007,6 +1007,101 @@
                 </div>
               </div>
 
+              <!-- Notifikasi Status Voice Channel (DM) -->
+              <div id="vc-notify-wrapper" class="pt-5 border-t border-slate-800/80 space-y-3.5 transition-opacity">
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Notifikasi Status Voice Channel (DM)
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    Pilih perubahan status perangkat di Voice Channel yang ingin dilaporkan lewat DM Discord.
+                  </p>
+                </div>
+
+                <!-- Peringatan saat sistem nonaktif -->
+                <div id="vc-notify-inactive-note"
+                  class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200/90 text-xs flex items-start gap-2.5 leading-relaxed">
+                  <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-400" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span>Sistem reminder sedang nonaktif. Notifikasi DM tidak akan dikirim sampai toggle <strong>Aktifkan Reminder</strong> dinyalakan kembali.</span>
+                </div>
+
+                <div class="space-y-2.5">
+                  <!-- Toggle: Share Screen -->
+                  <div
+                    class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-surface-850/80 border border-slate-800">
+                    <div>
+                      <label for="toggle-notify-screen-share"
+                        class="text-sm font-medium text-slate-100 cursor-pointer">
+                        Notifikasi Share Screen (On/Off)
+                      </label>
+                      <p class="text-xs text-slate-400 mt-0.5">
+                        Kirim DM saat mulai atau berhenti Share Screen di Voice Channel.
+                      </p>
+                    </div>
+                    <label class="toggle-switch shrink-0">
+                      <input id="toggle-notify-screen-share" type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle: Kamera -->
+                  <div
+                    class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-surface-850/80 border border-slate-800">
+                    <div>
+                      <label for="toggle-notify-camera" class="text-sm font-medium text-slate-100 cursor-pointer">
+                        Notifikasi Kamera (On/Off)
+                      </label>
+                      <p class="text-xs text-slate-400 mt-0.5">
+                        Kirim DM saat menyalakan atau mematikan kamera di Voice Channel.
+                      </p>
+                    </div>
+                    <label class="toggle-switch shrink-0">
+                      <input id="toggle-notify-camera" type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle: Mute / Unmute -->
+                  <div
+                    class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-surface-850/80 border border-slate-800">
+                    <div>
+                      <label for="toggle-notify-mute" class="text-sm font-medium text-slate-100 cursor-pointer">
+                        Notifikasi Mute / Unmute
+                      </label>
+                      <p class="text-xs text-slate-400 mt-0.5">
+                        Kirim DM saat mikrofon di-mute atau di-unmute di Voice Channel.
+                      </p>
+                    </div>
+                    <label class="toggle-switch shrink-0">
+                      <input id="toggle-notify-mute" type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Toggle: Deafen / Undeafen -->
+                  <div
+                    class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-surface-850/80 border border-slate-800">
+                    <div>
+                      <label for="toggle-notify-deafen" class="text-sm font-medium text-slate-100 cursor-pointer">
+                        Notifikasi Deafen / Undeafen
+                      </label>
+                      <p class="text-xs text-slate-400 mt-0.5">
+                        Kirim DM saat audio di-deafen atau di-undeafen di Voice Channel.
+                      </p>
+                    </div>
+                    <label class="toggle-switch shrink-0">
+                      <input id="toggle-notify-deafen" type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
               <!-- Inline Validation Error -->
               <div id="form-validation-error"
                 class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs leading-relaxed">

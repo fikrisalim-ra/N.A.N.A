@@ -19,6 +19,10 @@ window.NANA.CONFIG = {
     reminder_1_minutes: 60,
     reminder_2_minutes: 180,
     reminder_3_minutes: 300,
+    notify_screen_share: false,
+    notify_camera: false,
+    notify_mute: false,
+    notify_deafen: false,
   },
 
   // Interval pembaruan tampilan durasi sesi aktif (dalam milidetik)
