@@ -746,7 +746,7 @@
       CONFIG.AI_PERSONAS[settings.ai_persona]?.badge || CONFIG.AI_PERSONAS.default.badge;
 
     els.statReminderStatus.textContent = isActive ? 'Aktif' : 'Nonaktif';
-    els.statReminderStatus.className = `mt-2 text-2xl sm:text-[26px] font-semibold tracking-tight ${
+    els.statReminderStatus.className = `text-2xl sm:text-[26px] font-semibold tracking-tight ${
       isActive ? 'text-mint' : 'text-ink-secondary'
     }`;
 
@@ -756,9 +756,9 @@
         : 'Mode: Pesan Statis'
       : 'Pengingat sedang dijeda';
 
-    els.statReminderIconWrap.className = `w-2 h-2 rounded-full shrink-0 ${
-      isActive ? 'bg-mint' : 'bg-ink-muted'
-    }`;
+    els.statReminderIconWrap.className = isActive
+      ? 'status-pulse-dot shrink-0'
+      : 'w-2 h-2 rounded-full bg-ink-muted shrink-0';
   }
 
   function renderPrivacyInfo(settings) {

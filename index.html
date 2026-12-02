@@ -770,42 +770,74 @@
           </div>
         </div>
 
-        <!-- 4 Minimalist KPI Cards (Zero icon clutter) -->
+        <!-- 4 KPI Cards (Subtle Gradient, Hover Depth, Soft Icon Badges, Live Pulse) -->
         <section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- KPI 1: Total Sesi -->
-          <div class="bg-surface-900 border border-white/[0.07] rounded-xl p-5">
-            <p class="text-xs font-medium text-ink-secondary">Total Sesi</p>
-            <p id="stat-total-sessions" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
-            <p id="stat-active-days" class="mt-1 text-xs text-ink-muted">0 hari aktif</p>
+          <div class="kpi-card rounded-xl p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-medium text-ink-secondary">Total Sesi</p>
+              <p id="stat-total-sessions" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
+              <p id="stat-active-days" class="mt-1 text-xs text-ink-muted">0 hari aktif</p>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-[#2DD4BF]/10 border border-[#2DD4BF]/20 text-[#2DD4BF] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+              </svg>
+            </div>
           </div>
 
           <!-- KPI 2: Total Durasi VC -->
-          <div class="bg-surface-900 border border-white/[0.07] rounded-xl p-5">
-            <p class="text-xs font-medium text-ink-secondary">Total Durasi VC</p>
-            <p id="stat-total-duration" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
-            <p id="stat-daily-avg" class="mt-1 text-xs text-ink-muted">Rata-rata: 0m / hari aktif</p>
+          <div class="kpi-card rounded-xl p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-medium text-ink-secondary">Total Durasi VC</p>
+              <p id="stat-total-duration" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
+              <p id="stat-daily-avg" class="mt-1 text-xs text-ink-muted">Rata-rata: 0m / hari aktif</p>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-[#38BDF8]/10 border border-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
           </div>
 
           <!-- KPI 3: Rata-rata & Sesi Terpanjang -->
-          <div class="bg-surface-900 border border-white/[0.07] rounded-xl p-5">
-            <p class="text-xs font-medium text-ink-secondary">Rata-rata / Sesi</p>
-            <p id="stat-avg-duration" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
-            <p id="stat-longest-session" class="mt-1 text-xs text-ink-muted">Terpanjang: 0m</p>
+          <div class="kpi-card rounded-xl p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-medium text-ink-secondary">Rata-rata / Sesi</p>
+              <p id="stat-avg-duration" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
+              <p id="stat-longest-session" class="mt-1 text-xs text-ink-muted">Terpanjang: 0m</p>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-[#34D399]/10 border border-[#34D399]/20 text-[#34D399] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
           </div>
 
           <!-- KPI 4: Status Pengingat -->
-          <div class="bg-surface-900 border border-white/[0.07] rounded-xl p-5">
-            <div class="flex items-center justify-between gap-2">
+          <div class="kpi-card rounded-xl p-5 flex items-start justify-between gap-3">
+            <div>
               <p class="text-xs font-medium text-ink-secondary">Status Pengingat</p>
-              <span id="stat-reminder-icon-wrap" class="w-2 h-2 rounded-full bg-ink-muted"></span>
+              <div class="mt-2 flex items-center gap-2.5">
+                <span id="stat-reminder-icon-wrap" class="status-pulse-dot shrink-0"></span>
+                <p id="stat-reminder-status" class="text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
+              </div>
+              <p id="stat-reminder-mode" class="mt-1 text-xs text-ink-muted">Mode: -</p>
             </div>
-            <p id="stat-reminder-status" class="mt-2 text-2xl sm:text-[26px] font-semibold text-ink-primary tracking-tight">-</p>
-            <p id="stat-reminder-mode" class="mt-1 text-xs text-ink-muted">Mode: -</p>
+            <div class="w-8 h-8 rounded-lg bg-[#2DD4BF]/10 border border-[#2DD4BF]/20 text-[#2DD4BF] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
           </div>
         </section>
 
-        <!-- Single Unified Horizontal Insight Strip (Mengurangi Box Fatigue) -->
-        <section aria-label="Ringkasan Kesehatan Sesi" class="bg-surface-900 border border-white/[0.07] rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07]">
+        <!-- Single Unified Horizontal Insight Strip -->
+        <section aria-label="Ringkasan Kesehatan Sesi" class="panel-surface rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07]">
           <div class="px-5 py-3.5">
             <p class="text-[11px] text-ink-secondary">Jam Paling Aktif</p>
             <p id="insight-peak-hour" class="text-sm font-mono font-medium text-ink-primary mt-1">-</p>
@@ -830,13 +862,13 @@
         <!-- Charts Row 1: Duration Trend + Server Distribution -->
         <section aria-label="Grafik Tren & Server" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Chart 1: Bar Chart Multi-Periode (7 cols) -->
-          <div class="lg:col-span-7 bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6 flex flex-col">
+          <div class="lg:col-span-7 panel-surface rounded-xl p-5 sm:p-6 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
               <div>
                 <h2 id="trend-chart-title" class="text-sm font-semibold text-ink-primary">Durasi VC 7 Hari Terakhir</h2>
-                <p class="text-xs text-ink-secondary mt-0.5">Total durasi berdasarkan waktu masuk sesi (<span id="analytics-weekly-tz" class="font-mono">WITA</span>).</p>
+                <p class="text-xs text-ink-secondary mt-0.5">Total durasi berdasarkan waktu masuk sesi (<span id="analytics-weekly-tz" class="font-mono text-[#5EEAD4]">WITA</span>).</p>
               </div>
-              <span id="weekly-total-badge" class="px-2.5 py-1 rounded-md bg-surface-850 border border-white/[0.07] text-ink-primary font-mono text-xs shrink-0">0m</span>
+              <span id="weekly-total-badge" class="px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25 text-[#5EEAD4] font-mono text-xs shrink-0">0m</span>
             </div>
             <div class="relative flex-1 min-h-[250px]">
               <canvas id="chart-weekly-duration"></canvas>
@@ -844,7 +876,7 @@
           </div>
 
           <!-- Chart 2: Doughnut Chart + Top Server (5 cols) -->
-          <div class="lg:col-span-5 bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6 flex flex-col">
+          <div class="lg:col-span-5 panel-surface rounded-xl p-5 sm:p-6 flex flex-col">
             <div class="mb-5">
               <h2 class="text-sm font-semibold text-ink-primary">Distribusi per Server</h2>
               <p class="text-xs text-ink-secondary mt-0.5">Proporsi waktu di Voice Channel pada periode terpilih.</p>
@@ -855,7 +887,7 @@
             </div>
 
             <div id="server-chart-content" class="flex-1 flex flex-col justify-between gap-5">
-              <div class="relative h-[175px] w-full flex items-center justify-center">
+              <div class="relative h-[190px] w-full flex items-center justify-center">
                 <canvas id="chart-server-distribution"></canvas>
               </div>
 
@@ -869,7 +901,7 @@
         </section>
 
         <!-- Charts Row 2: Hourly Activity Distribution -->
-        <section class="bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6">
+        <section class="panel-surface rounded-xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-sm font-semibold text-ink-primary">Pola Jam Aktif Harian (00:00 – 23:00)</h2>
@@ -877,10 +909,10 @@
             </div>
             <div class="flex items-center gap-4 text-[11px] text-ink-secondary">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#2D6A5B]"></span> Jam Normal (05–21)
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#2DD4BF]/80"></span> Jam Normal (05–21)
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#7F444E]"></span> Larut Malam (22–04)
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#F47286]/80"></span> Larut Malam (22–04)
               </span>
             </div>
           </div>
@@ -890,7 +922,7 @@
         </section>
 
         <!-- Sessions History Table -->
-        <section class="bg-surface-900 border border-white/[0.07] rounded-xl overflow-hidden">
+        <section class="panel-surface rounded-xl overflow-hidden">
           <div class="p-5 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.07]">
             <div>
               <h2 class="text-sm font-semibold text-ink-primary">Histori Voice Channel</h2>

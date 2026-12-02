@@ -1,10 +1,9 @@
 /**
  * N.A.N.A Analytics Charts Module (Chart.js v4)
- * Palet Low Eye-Strain Dark Charcoal + Desaturated Mint/Teal (#2D6A5B).
- * Merender:
- * 1) Bar Chart Tren Durasi (7H / 1B / 3B / 1T / Semua)
- * 2) Doughnut Chart Distribusi per Server (cincin tipis & muted)
- * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00)
+ * Balanced Health-Tech Dark Mode:
+ * 1) Bar Chart Tren Durasi: vertical linear gradient segar (#2DD4BF -> rgba(20,184,166,0.15)), top rounded 6px
+ * 2) Doughnut Chart: subtle drop-shadow + ringkasan total durasi & top server di tengah lubang donut
+ * 3) Hourly Activity Chart: vertical linear gradient teal (normal) vs soft rose (larut malam)
  */
 window.NANA = window.NANA || {};
 
@@ -15,17 +14,68 @@ window.NANA = window.NANA || {};
   let serverChartInstance = null;
   let hourlyChartInstance = null;
 
-  // Palet desaturated yang tenang di mata pada background charcoal #141718
+  // Palet seimbang: hidup namun tetap kalem di atas surface charcoal
   const SERVER_COLORS = [
-    '#2F7A6A', // Muted Teal
-    '#3B6E8C', // Muted Steel Blue
-    '#5260A8', // Muted Indigo
-    '#4A7C59', // Muted Sage
-    '#9A7B4F', // Muted Ochre
-    '#8C4F5C', // Muted Rose
-    '#6B5B8C', // Muted Violet
-    '#525B63', // Muted Slate
+    '#22B8A6', // Fresh Clinical Teal
+    '#38BDF8', // Soft Sky
+    '#6366F1', // Calm Indigo
+    '#34D399', // Soft Emerald
+    '#EAB308', // Warm Amber
+    '#FB7185', // Soft Rose
+    '#A78BFA', // Soft Violet
+    '#64748B', // Slate
   ];
+
+  function createVerticalGradient(ctx, chartArea, topColor, midColor, bottomColor) {
+    if (!chartArea) return topColor;
+    const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+    gradient.addColorStop(0, topColor);
+    if (midColor) gradient.addColorStop(0.55, midColor);
+    gradient.addColorStop(1, bottomColor);
+    return gradient;
+  }
+
+  // Custom Plugin untuk Donut Chart: subtle drop-shadow + center summary text
+  const donutDepthAndCenterPlugin = {
+    id: 'donutDepthAndCenter',
+    beforeDatasetDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.shadowColor = 'rgba(20, 184, 166, 0.22)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 3;
+    },
+    afterDatasetDraw(chart) {
+      chart.ctx.restore();
+    },
+    afterDraw(chart) {
+      const meta = chart.$centerSummary;
+      if (!meta) return;
+
+      const { ctx, chartArea } = chart;
+      if (!chartArea) return;
+
+      const centerX = (chartArea.left + chartArea.right) / 2;
+      const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Angka utama (Total durasi periode)
+      ctx.fillStyle = '#E5E7EB';
+      ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText(meta.primaryText, centerX, centerY - 8);
+
+      // Subteks ringkas (persentase top server)
+      ctx.fillStyle = '#8B949E';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillText(meta.secondaryText, centerX, centerY + 12);
+
+      ctx.restore();
+    },
+  };
 
   window.NANA.Charts = {
     getServerColor(index) {
@@ -33,14 +83,14 @@ window.NANA = window.NANA || {};
     },
 
     /**
-     * 1) Bar Chart Tren Durasi VC (adaptif untuk 7d / 30d / 90d / 1y / all).
+     * 1) Bar Chart Tren Durasi VC dengan Vertical Linear Gradient.
      */
     renderDurationTrendChart(canvasEl, buckets, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
 
       const labels = buckets.map((b) => b.label);
       const dataMinutes = buckets.map((b) => b.minutes);
-      const maxThickness = buckets.length > 20 ? 14 : buckets.length > 10 ? 22 : 34;
+      const maxThickness = buckets.length > 20 ? 14 : buckets.length > 10 ? 22 : 36;
 
       if (trendChartInstance) {
         trendChartInstance.data.labels = labels;
@@ -59,12 +109,30 @@ window.NANA = window.NANA || {};
             {
               label: 'Durasi VC',
               data: dataMinutes,
-              backgroundColor: '#2A6F68',
-              hoverBackgroundColor: '#3A8B82',
-              borderColor: 'rgba(45, 212, 191, 0.25)',
-              borderWidth: 1,
-              borderRadius: 4,
-              borderSkipped: false,
+              backgroundColor(context) {
+                const { chart } = context;
+                return createVerticalGradient(
+                  chart.ctx,
+                  chart.chartArea,
+                  'rgba(45, 212, 191, 0.88)',
+                  'rgba(20, 184, 166, 0.45)',
+                  'rgba(20, 184, 166, 0.14)'
+                );
+              },
+              hoverBackgroundColor(context) {
+                const { chart } = context;
+                return createVerticalGradient(
+                  chart.ctx,
+                  chart.chartArea,
+                  'rgba(94, 234, 212, 0.95)',
+                  'rgba(45, 212, 191, 0.6)',
+                  'rgba(20, 184, 166, 0.22)'
+                );
+              },
+              borderColor: 'rgba(45, 212, 191, 0.45)',
+              borderWidth: { top: 1, right: 0, bottom: 0, left: 0 },
+              borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
+              borderSkipped: 'bottom',
               maxBarThickness: maxThickness,
             },
           ],
@@ -72,14 +140,14 @@ window.NANA = window.NANA || {};
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: animate ? { duration: 380 } : false,
+          animation: animate ? { duration: 400 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#1A1E20',
+              backgroundColor: '#181C1E',
               titleColor: '#E5E7EB',
               bodyColor: '#9CA3AF',
-              borderColor: 'rgba(255, 255, 255, 0.1)',
+              borderColor: 'rgba(45, 212, 191, 0.25)',
               borderWidth: 1,
               padding: 10,
               cornerRadius: 8,
@@ -122,7 +190,7 @@ window.NANA = window.NANA || {};
     },
 
     /**
-     * 2) Doughnut Chart Distribusi Durasi per Server (cincin tipis 76%).
+     * 2) Doughnut Chart Distribusi per Server + Drop-Shadow + Ringkasan di Tengah Donut.
      */
     renderServerDoughnutChart(canvasEl, servers, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
@@ -140,6 +208,13 @@ window.NANA = window.NANA || {};
         });
       }
 
+      const grandTotalMs = servers.reduce((acc, s) => acc + s.durationMs, 0);
+      const topServer = servers[0];
+      const centerSummary = {
+        primaryText: Utils.formatDurationMs(grandTotalMs),
+        secondaryText: topServer ? `Top ${topServer.percentage}%` : '0 Server',
+      };
+
       const labels = chartItems.map((item) => item.name);
       const dataMinutes = chartItems.map((item) => Math.max(item.minutes, 0.1));
       const bgColors = chartItems.map((_, idx) => this.getServerColor(idx));
@@ -149,6 +224,7 @@ window.NANA = window.NANA || {};
         serverChartInstance.data.datasets[0].data = dataMinutes;
         serverChartInstance.data.datasets[0].backgroundColor = bgColors;
         serverChartInstance.$rawItems = chartItems;
+        serverChartInstance.$centerSummary = centerSummary;
         serverChartInstance.update(animate ? undefined : 'none');
         return;
       }
@@ -156,27 +232,29 @@ window.NANA = window.NANA || {};
       const ctx = canvasEl.getContext('2d');
       serverChartInstance = new window.Chart(ctx, {
         type: 'doughnut',
+        plugins: [donutDepthAndCenterPlugin],
         data: {
           labels,
           datasets: [
             {
               data: dataMinutes,
               backgroundColor: bgColors,
-              borderColor: '#141718',
+              borderColor: '#15191B',
               borderWidth: 2,
-              hoverOffset: 4,
+              hoverOffset: 5,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '76%',
-          animation: animate ? { duration: 380 } : false,
+          cutout: '73%',
+          layout: { padding: 8 },
+          animation: animate ? { duration: 400 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#1A1E20',
+              backgroundColor: '#181C1E',
               titleColor: '#E5E7EB',
               bodyColor: '#9CA3AF',
               borderColor: 'rgba(255, 255, 255, 0.1)',
@@ -198,25 +276,22 @@ window.NANA = window.NANA || {};
         },
       });
       serverChartInstance.$rawItems = chartItems;
+      serverChartInstance.$centerSummary = centerSummary;
     },
 
     /**
-     * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00).
-     * Jam normal memakai muted teal (#2D6A5B), jam larut malam memakai muted rose (#7F444E).
+     * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00) dengan Vertical Linear Gradient.
      */
     renderHourlyActivityChart(canvasEl, hourBuckets, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
 
       const labels = hourBuckets.map((h) => h.label);
       const dataMinutes = hourBuckets.map((h) => h.minutes);
-      const bgColors = hourBuckets.map((h) => (h.isLateNight ? '#7F444E' : '#2D6A5B'));
-      const hoverColors = hourBuckets.map((h) => (h.isLateNight ? '#A15865' : '#3C8876'));
 
       if (hourlyChartInstance) {
         hourlyChartInstance.data.labels = labels;
         hourlyChartInstance.data.datasets[0].data = dataMinutes;
-        hourlyChartInstance.data.datasets[0].backgroundColor = bgColors;
-        hourlyChartInstance.data.datasets[0].hoverBackgroundColor = hoverColors;
+        hourlyChartInstance.$hourBuckets = hourBuckets;
         hourlyChartInstance.update(animate ? undefined : 'none');
         return;
       }
@@ -230,22 +305,47 @@ window.NANA = window.NANA || {};
             {
               label: 'Durasi Masuk VC',
               data: dataMinutes,
-              backgroundColor: bgColors,
-              hoverBackgroundColor: hoverColors,
-              borderRadius: 4,
-              borderSkipped: false,
-              maxBarThickness: 20,
+              backgroundColor(context) {
+                const { chart, dataIndex } = context;
+                const bucket = (chart.$hourBuckets || hourBuckets)[dataIndex];
+                if (bucket?.isLateNight) {
+                  return createVerticalGradient(
+                    chart.ctx,
+                    chart.chartArea,
+                    'rgba(244, 114, 134, 0.78)',
+                    'rgba(190, 75, 95, 0.42)',
+                    'rgba(190, 75, 95, 0.12)'
+                  );
+                }
+                return createVerticalGradient(
+                  chart.ctx,
+                  chart.chartArea,
+                  'rgba(45, 212, 191, 0.76)',
+                  'rgba(20, 184, 166, 0.38)',
+                  'rgba(20, 184, 166, 0.12)'
+                );
+              },
+              hoverBackgroundColor(context) {
+                const { chart, dataIndex } = context;
+                const bucket = (chart.$hourBuckets || hourBuckets)[dataIndex];
+                return bucket?.isLateNight
+                  ? 'rgba(251, 113, 133, 0.92)'
+                  : 'rgba(94, 234, 212, 0.92)';
+              },
+              borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
+              borderSkipped: 'bottom',
+              maxBarThickness: 22,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: animate ? { duration: 380 } : false,
+          animation: animate ? { duration: 400 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#1A1E20',
+              backgroundColor: '#181C1E',
               titleColor: '#E5E7EB',
               bodyColor: '#9CA3AF',
               borderColor: 'rgba(255, 255, 255, 0.1)',
@@ -294,6 +394,7 @@ window.NANA = window.NANA || {};
           },
         },
       });
+      hourlyChartInstance.$hourBuckets = hourBuckets;
     },
 
     resizeAll() {
