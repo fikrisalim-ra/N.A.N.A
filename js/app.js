@@ -1,6 +1,7 @@
 /**
  * N.A.N.A Dashboard Application Controller
- * Mengatur Landing Page, Consent Modal wajib, Dashboard 3 Tab, Chart.js, Settings, Live Preview Discord, dan Privasi/CSV.
+ * Mengatur Landing Page, Consent Modal wajib, Dashboard 3 Tab (Analitik Multi-Periode,
+ * Pengaturan dengan Unsaved Guard & Floating Save Bar, Live Preview Discord autentik, dan Privasi/CSV).
  */
 (function initNanaApp() {
   const { API, Utils, Charts, CONFIG } = window.NANA;
@@ -12,14 +13,26 @@
     userSettings: null,
     pendingExistingUser: null,
     voiceSessions: [],
+
     activeTab: 'analytics',
+    analyticsRange: '7d', // '7d' | '30d' | '90d' | '1y' | 'all'
+    historyServerFilter: 'all',
+    historyVisibleLimit: CONFIG.HISTORY_PAGE_SIZE,
+
     selectedPersona: CONFIG.DEFAULT_USER_SETTINGS.ai_persona,
     previewMode: 'reminder', // 'reminder' | 'silent'
-    previewStage: 1, // 1 | 2 | 3 (untuk mode pesan statis)
+    previewStage: 1, // 1 | 2 | 3
+    selectedSilentId: 'self_unmute',
+
+    isSettingsDirty: false,
+    isSavingSettings: false,
+    pendingNavigationAction: null, // fungsi tujuan saat diblokir unsaved guard
+
     liveTimerId: null,
     loadedDiscordId: null,
     isConsentModalOpen: false,
     isWithdrawModalOpen: false,
+    isUnsavedModalOpen: false,
   };
 
   // Referensi elemen DOM
@@ -55,6 +68,20 @@
     withdrawConfirmSpinner: document.getElementById('withdraw-confirm-spinner'),
     withdrawConfirmText: document.getElementById('withdraw-confirm-text'),
 
+    // Unsaved Changes Guard Modal & Floating Save Bar
+    unsavedModal: document.getElementById('unsaved-modal'),
+    btnUnsavedSaveContinue: document.getElementById('btn-unsaved-save-continue'),
+    btnUnsavedStay: document.getElementById('btn-unsaved-stay'),
+    btnUnsavedDiscard: document.getElementById('btn-unsaved-discard'),
+    navUnsavedDot: document.getElementById('nav-unsaved-dot'),
+    settingsDirtyBadge: document.getElementById('settings-dirty-badge'),
+    floatingSaveBar: document.getElementById('floating-save-bar'),
+    floatingSaveCard: document.getElementById('floating-save-card'),
+    btnFloatingReset: document.getElementById('btn-floating-reset'),
+    btnFloatingSave: document.getElementById('btn-floating-save'),
+    btnFloatingSpinner: document.getElementById('btn-floating-spinner'),
+    btnFloatingSaveText: document.getElementById('btn-floating-save-text'),
+
     // Dashboard Shell & Tabs
     dashboardView: document.getElementById('dashboard-view'),
     dashboardError: document.getElementById('dashboard-error'),
@@ -75,26 +102,41 @@
     liveVcIndicator: document.getElementById('live-vc-indicator'),
     btnLogout: document.getElementById('btn-logout'),
 
-    // Tab 1: Stats, Charts, Table
+    // Tab 1: Range Filter, Stats, Health Insights, Charts, Table
+    rangeButtons: document.querySelectorAll('[data-range]'),
     statTotalSessions: document.getElementById('stat-total-sessions'),
+    statActiveDays: document.getElementById('stat-active-days'),
     statTotalDuration: document.getElementById('stat-total-duration'),
+    statDailyAvg: document.getElementById('stat-daily-avg'),
     statAvgDuration: document.getElementById('stat-avg-duration'),
+    statLongestSession: document.getElementById('stat-longest-session'),
     statReminderStatus: document.getElementById('stat-reminder-status'),
     statReminderMode: document.getElementById('stat-reminder-mode'),
     statReminderIconWrap: document.getElementById('stat-reminder-icon-wrap'),
 
+    insightPeakHour: document.getElementById('insight-peak-hour'),
+    insightBusiestDay: document.getElementById('insight-busiest-day'),
+    insightOverR1: document.getElementById('insight-over-r1'),
+    insightLateNight: document.getElementById('insight-late-night'),
+
+    trendChartTitle: document.getElementById('trend-chart-title'),
     analyticsWeeklyTz: document.getElementById('analytics-weekly-tz'),
     analyticsHistoryTz: document.getElementById('analytics-history-tz'),
     weeklyTotalBadge: document.getElementById('weekly-total-badge'),
     chartWeeklyCanvas: document.getElementById('chart-weekly-duration'),
     chartServerCanvas: document.getElementById('chart-server-distribution'),
+    chartHourlyCanvas: document.getElementById('chart-hourly-activity'),
     serverChartEmpty: document.getElementById('server-chart-empty'),
     serverChartContent: document.getElementById('server-chart-content'),
     topServersList: document.getElementById('top-servers-list'),
 
+    historyServerFilter: document.getElementById('history-server-filter'),
     btnRefreshSessions: document.getElementById('btn-refresh-sessions'),
     refreshIcon: document.getElementById('refresh-icon'),
     sessionsTableBody: document.getElementById('sessions-table-body'),
+    sessionsPagination: document.getElementById('sessions-pagination'),
+    sessionsCountLabel: document.getElementById('sessions-count-label'),
+    btnLoadMoreSessions: document.getElementById('btn-load-more-sessions'),
     sessionsEmpty: document.getElementById('sessions-empty'),
 
     // Tab 2: Settings Form
@@ -138,13 +180,16 @@
     previewModeButtons: document.querySelectorAll('[data-preview-mode]'),
     previewStageBar: document.getElementById('preview-stage-bar'),
     previewStageButtons: document.querySelectorAll('[data-preview-stage]'),
+    previewSilentPicker: document.getElementById('preview-silent-picker'),
     previewDiscordTime: document.getElementById('preview-discord-time'),
-    previewSilentPill: document.getElementById('preview-silent-pill'),
-    previewEmbedCard: document.getElementById('preview-embed-card'),
+    previewSilentBell: document.getElementById('preview-silent-bell'),
+    previewPlainMessage: document.getElementById('preview-plain-message'),
+    previewEmbedBox: document.getElementById('preview-embed-box'),
     previewEmbedTitle: document.getElementById('preview-embed-title'),
-    previewEmbedBody: document.getElementById('preview-embed-body'),
+    previewEmbedDesc: document.getElementById('preview-embed-desc'),
+    previewEmbedThumb: document.getElementById('preview-embed-thumb'),
     previewEmbedFooter: document.getElementById('preview-embed-footer'),
-    previewEmbedDuration: document.getElementById('preview-embed-duration'),
+    previewCaption: document.getElementById('preview-caption'),
 
     // Tab 3: Privacy & Export
     privacyConsentStatus: document.getElementById('privacy-consent-status'),
@@ -170,8 +215,16 @@
     els.dashboardView.classList.toggle('hidden', viewName !== 'dashboard');
   }
 
-  function setActiveTab(tabName) {
+  function setActiveTab(tabName, bypassGuard = false) {
     if (!els.tabPanels[tabName]) return;
+    if (tabName === state.activeTab) return;
+
+    // Blokir perpindahan tab jika ada perubahan belum disimpan di Pengaturan Reminder
+    if (!bypassGuard && state.activeTab === 'settings' && state.isSettingsDirty) {
+      openUnsavedModal(() => setActiveTab(tabName, true));
+      return;
+    }
+
     state.activeTab = tabName;
 
     els.tabButtons.forEach((btn) => {
@@ -183,6 +236,8 @@
     Object.entries(els.tabPanels).forEach(([key, panel]) => {
       panel.classList.toggle('hidden', key !== tabName);
     });
+
+    updateFloatingSaveBarVisibility();
 
     if (tabName === 'analytics') {
       requestAnimationFrame(() => Charts.resizeAll());
@@ -227,6 +282,23 @@
     els.withdrawModal.classList.add('hidden');
   }
 
+  function openUnsavedModal(onContinue) {
+    state.pendingNavigationAction = onContinue;
+    state.isUnsavedModalOpen = true;
+    els.unsavedModal.classList.remove('hidden');
+
+    // Beri efek getar lembut pada sticky save bar
+    els.floatingSaveCard.classList.remove('shake-attention');
+    void els.floatingSaveCard.offsetWidth;
+    els.floatingSaveCard.classList.add('shake-attention');
+  }
+
+  function closeUnsavedModal() {
+    state.isUnsavedModalOpen = false;
+    state.pendingNavigationAction = null;
+    els.unsavedModal.classList.add('hidden');
+  }
+
   function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     const isSuccess = type === 'success';
@@ -236,13 +308,13 @@
       ? 'bg-surface-900 border-emerald-500/40 text-emerald-200'
       : isError
       ? 'bg-surface-900 border-rose-500/40 text-rose-200'
-      : 'bg-surface-900 border-indigo-500/40 text-indigo-200';
+      : 'bg-surface-900 border-teal-500/40 text-teal-200';
 
     const dotClass = isSuccess
       ? 'bg-emerald-400'
       : isError
       ? 'bg-rose-400'
-      : 'bg-indigo-400';
+      : 'bg-teal-400';
 
     toast.className = `toast-item flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl shadow-black/40 text-xs sm:text-sm ${colorClass}`;
 
@@ -293,13 +365,114 @@
   }
 
   /* =========================================================
-     Render Functions: Profile, Settings, Live Preview, Analytics
+     Dirty State Detection & Floating Sticky Save Bar
+     ========================================================= */
+
+  function getSavedSettingsSnapshot() {
+    const s = state.userSettings || {};
+    const d = CONFIG.DEFAULT_USER_SETTINGS;
+    return {
+      is_active: Boolean(s.is_active),
+      timezone: Utils.resolveTimezone(s.timezone),
+      reminder_1_minutes: Number(s.reminder_1_minutes ?? d.reminder_1_minutes),
+      reminder_2_minutes: Number(s.reminder_2_minutes ?? d.reminder_2_minutes),
+      reminder_3_minutes: Number(s.reminder_3_minutes ?? d.reminder_3_minutes),
+      ai_reminder_enabled: Boolean(s.ai_reminder_enabled),
+      ai_persona: s.ai_persona || d.ai_persona,
+      custom_msg_1: String(s.custom_msg_1 || '').trim(),
+      custom_msg_2: String(s.custom_msg_2 || '').trim(),
+      custom_msg_3: String(s.custom_msg_3 || '').trim(),
+      notify_vc_activity:
+        typeof s.notify_vc_activity === 'boolean' ? s.notify_vc_activity : d.notify_vc_activity,
+      notify_screen_share: Boolean(s.notify_screen_share),
+      notify_camera: Boolean(s.notify_camera),
+      notify_mute: Boolean(s.notify_mute),
+      notify_deafen: Boolean(s.notify_deafen),
+    };
+  }
+
+  function getFormSettingsSnapshot() {
+    return {
+      is_active: els.toggleIsActive.checked,
+      timezone: Utils.resolveTimezone(els.selectTimezone.value),
+      reminder_1_minutes: Number(els.inputR1.value),
+      reminder_2_minutes: Number(els.inputR2.value),
+      reminder_3_minutes: Number(els.inputR3.value),
+      ai_reminder_enabled: els.toggleAiReminder.checked,
+      ai_persona: state.selectedPersona,
+      custom_msg_1: String(els.inputCustomMsg1.value || '').trim(),
+      custom_msg_2: String(els.inputCustomMsg2.value || '').trim(),
+      custom_msg_3: String(els.inputCustomMsg3.value || '').trim(),
+      notify_vc_activity: els.toggleNotifyVcActivity.checked,
+      notify_screen_share: els.toggleNotifyScreenShare.checked,
+      notify_camera: els.toggleNotifyCamera.checked,
+      notify_mute: els.toggleNotifyMute.checked,
+      notify_deafen: els.toggleNotifyDeafen.checked,
+    };
+  }
+
+  function updateFloatingSaveBarVisibility() {
+    const shouldShow = state.isSettingsDirty && state.activeTab === 'settings';
+    els.floatingSaveBar.classList.toggle('hidden', !shouldShow);
+    els.settingsDirtyBadge.classList.toggle('hidden', !state.isSettingsDirty);
+    els.navUnsavedDot.classList.toggle('hidden', !state.isSettingsDirty);
+  }
+
+  function checkSettingsDirty() {
+    if (!state.userSettings) {
+      state.isSettingsDirty = false;
+      updateFloatingSaveBarVisibility();
+      return;
+    }
+    const saved = getSavedSettingsSnapshot();
+    const current = getFormSettingsSnapshot();
+    state.isSettingsDirty = JSON.stringify(saved) !== JSON.stringify(current);
+    updateFloatingSaveBarVisibility();
+  }
+
+  function setSaveButtonsLoading(isLoading) {
+    state.isSavingSettings = isLoading;
+    els.btnSaveSettings.disabled = isLoading;
+    els.btnSaveSpinner.classList.toggle('hidden', !isLoading);
+    els.btnSaveText.textContent = isLoading ? 'Menyimpan...' : 'Simpan Pengaturan';
+
+    els.btnFloatingSave.disabled = isLoading;
+    els.btnFloatingReset.disabled = isLoading;
+    els.btnFloatingSpinner.classList.toggle('hidden', !isLoading);
+    els.btnFloatingSaveText.textContent = isLoading ? 'Menyimpan...' : 'Simpan Perubahan';
+  }
+
+  /* =========================================================
+     Render Functions: Profile, Settings, Live Preview Discord
      ========================================================= */
 
   function syncRetentionLabels() {
     els.retentionTexts.forEach((el) => {
       el.textContent = CONFIG.DATA_RETENTION_LABEL;
     });
+  }
+
+  function renderSilentPickerChips() {
+    els.previewSilentPicker.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+
+    CONFIG.SILENT_EMBED_EXAMPLES.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.silentId = item.id;
+      btn.className = `silent-chip px-2 py-1 rounded-lg bg-surface-950 border border-slate-800 text-[11px] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer ${
+        item.id === state.selectedSilentId ? 'is-active' : ''
+      }`;
+      btn.textContent = item.label;
+      btn.addEventListener('click', () => {
+        state.selectedSilentId = item.id;
+        renderSilentPickerChips();
+        renderDiscordLivePreview();
+      });
+      fragment.appendChild(btn);
+    });
+
+    els.previewSilentPicker.appendChild(fragment);
   }
 
   function renderUserProfile(profile) {
@@ -384,7 +557,7 @@
     els.previewStageButtons.forEach((btn) => {
       const active = Number(btn.dataset.previewStage) === stage;
       btn.className = active
-        ? 'preview-stage-btn px-2 py-0.5 rounded bg-discord/20 text-indigo-200 border border-discord/40 font-mono cursor-pointer'
+        ? 'preview-stage-btn px-2 py-0.5 rounded bg-clinical/20 text-teal-200 border border-clinical/40 font-mono cursor-pointer'
         : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-slate-400 border border-slate-800 font-mono cursor-pointer';
     });
     renderDiscordLivePreview();
@@ -401,33 +574,40 @@
     const isAi = els.toggleAiReminder.checked;
     const isSilentMode = state.previewMode === 'silent';
 
-    els.previewSilentPill.classList.toggle('hidden', !isSilentMode);
-    els.previewEmbedCard.classList.toggle('is-silent', isSilentMode);
-
-    // Tampilkan stage bar hanya saat mode Reminder + AI OFF (untuk cek R1/R2/R3 custom)
     els.previewStageBar.classList.toggle('hidden', isSilentMode || isAi);
+    els.previewSilentPicker.classList.toggle('hidden', !isSilentMode);
+    els.previewSilentBell.classList.toggle('hidden', !isSilentMode);
 
     if (isSilentMode) {
-      els.previewModeBadge.textContent = 'Silent DM';
-      els.previewEmbedTitle.textContent = '🎙️ Log Aktivitas Voice Channel';
+      // MODE SILENT DM: EMBED COMPACT (color: 5793266 / #5865F2)
+      els.previewPlainMessage.classList.add('hidden');
+      els.previewEmbedBox.classList.remove('hidden');
 
-      const enabledItems = [];
-      if (els.toggleNotifyVcActivity.checked) enabledItems.push('Bergabung ke VC #Lounge');
-      if (els.toggleNotifyScreenShare.checked) enabledItems.push('Share Screen: Aktif');
-      if (els.toggleNotifyCamera.checked) enabledItems.push('Kamera: Aktif');
-      if (els.toggleNotifyMute.checked) enabledItems.push('Mikrofon: Unmuted');
-      if (els.toggleNotifyDeafen.checked) enabledItems.push('Audio: Normal');
+      const item =
+        CONFIG.SILENT_EMBED_EXAMPLES.find((x) => x.id === state.selectedSilentId) ||
+        CONFIG.SILENT_EMBED_EXAMPLES[0];
 
-      const lines =
-        enabledItems.length > 0
-          ? enabledItems.map((txt) => `• ${txt}`).join('\n')
-          : '• Belum ada notifikasi status VC yang diaktifkan.';
+      els.previewModeBadge.textContent = 'Silent Embed';
+      els.previewEmbedTitle.textContent = Utils.renderTemplateText(item.title, username, 60);
+      els.previewEmbedFooter.textContent = `Hari ini pukul ${nowTimeStr}`;
 
-      els.previewEmbedBody.textContent = `Halo ${username}, berikut catatan aktivitas VC terbarumu:\n${lines}`;
-      els.previewEmbedFooter.textContent = 'N.A.N.A • Silent DM (Tanpa Ping/Suara)';
-      els.previewEmbedDuration.textContent = `Pukul ${nowTimeStr}`;
+      if (item.kind === 'vc') {
+        els.previewEmbedDesc.classList.remove('hidden');
+        els.previewEmbedDesc.textContent = `Di ${item.descServer} › 🔊 ${item.descChannel}`;
+        els.previewEmbedThumb.classList.remove('hidden');
+      } else {
+        els.previewEmbedDesc.classList.add('hidden');
+        els.previewEmbedThumb.classList.add('hidden');
+      }
+
+      els.previewCaption.innerHTML =
+        'Notifikasi status &amp; log aktivitas VC dikirim sebagai <strong>Silent DM Embed</strong> (tanpa ping/suara notifikasi).';
       return;
     }
+
+    // MODE PESAN REMINDER (AI & STATIS): CHAT BIASA NON-EMBED PERSIS SCREENSHOT ASLI
+    els.previewPlainMessage.classList.remove('hidden');
+    els.previewEmbedBox.classList.add('hidden');
 
     const r1Val = Number(els.inputR1.value) > 0 ? Number(els.inputR1.value) : 60;
     const r2Val = Number(els.inputR2.value) > 0 ? Number(els.inputR2.value) : 180;
@@ -436,10 +616,13 @@
     if (isAi) {
       const persona = CONFIG.AI_PERSONAS[state.selectedPersona] || CONFIG.AI_PERSONAS.default;
       els.previewModeBadge.textContent = `AI • ${persona.badge}`;
-      els.previewEmbedTitle.textContent = `⏱️ Pengingat Istirahat — Persona ${persona.name}`;
-      els.previewEmbedBody.textContent = Utils.renderTemplateText(persona.sample, username, r1Val);
-      els.previewEmbedFooter.textContent = `N.A.N.A • AI Persona (${persona.name})`;
-      els.previewEmbedDuration.textContent = `Durasi: ${r1Val} menit`;
+      els.previewPlainMessage.textContent = Utils.renderTemplateText(
+        persona.sample,
+        username,
+        r1Val
+      );
+      els.previewCaption.innerHTML =
+        'Pesan reminder AI dikirim sebagai <strong>chat teks biasa (non-embed)</strong> menyesuaikan gaya persona pilihanmu.';
     } else {
       const stage = state.previewStage;
       const minutesByStage = { 1: r1Val, 2: r2Val, 3: r3Val };
@@ -454,12 +637,14 @@
       const stageMinutes = minutesByStage[stage];
 
       els.previewModeBadge.textContent = usingCustom ? `Custom R${stage}` : `Bawaan R${stage}`;
-      els.previewEmbedTitle.textContent = `⏱️ Pengingat Istirahat — Reminder ${stage}`;
-      els.previewEmbedBody.textContent = Utils.renderTemplateText(template, username, stageMinutes);
-      els.previewEmbedFooter.textContent = usingCustom
-        ? 'N.A.N.A • Pesan Statis Custom'
-        : 'N.A.N.A • Pesan Bawaan Sistem';
-      els.previewEmbedDuration.textContent = `Durasi: ${stageMinutes} menit`;
+      els.previewPlainMessage.textContent = Utils.renderTemplateText(
+        template,
+        username,
+        stageMinutes
+      );
+      els.previewCaption.innerHTML = usingCustom
+        ? 'Menampilkan <strong>pesan statis buatanmu sendiri</strong> dalam format chat biasa.'
+        : 'Kolom pesan dikosongkan — menampilkan <strong>pesan bawaan sistem</strong>.';
     }
   }
 
@@ -478,7 +663,6 @@
     els.inputCustomMsg2.value = settings.custom_msg_2 || '';
     els.inputCustomMsg3.value = settings.custom_msg_3 || '';
 
-    // notify_vc_activity default true jika null/undefined
     els.toggleNotifyVcActivity.checked =
       typeof settings.notify_vc_activity === 'boolean'
         ? settings.notify_vc_activity
@@ -488,11 +672,16 @@
     els.toggleNotifyMute.checked = Boolean(settings.notify_mute);
     els.toggleNotifyDeafen.checked = Boolean(settings.notify_deafen);
 
+    showFormError('');
     updateMinutePreviews();
     updateActiveVisualState();
     updateAiVsCustomVisibility();
     renderReminderStatusCard(settings);
     renderPrivacyInfo(settings);
+
+    // Setelah load / reset dari database, tandai bersih (tidak dirty)
+    state.isSettingsDirty = false;
+    updateFloatingSaveBarVisibility();
   }
 
   function renderReminderStatusCard(settings) {
@@ -523,6 +712,57 @@
     els.privacyConsentVersion.textContent = settings.consent_version || CONFIG.CONSENT_VERSION;
     els.privacyConsentedAt.textContent = Utils.formatDateTime(settings.consented_at, tz);
     els.privacyRetention.textContent = CONFIG.DATA_RETENTION_LABEL;
+  }
+
+  /* =========================================================
+     Render Functions: Multi-Range Analytics & History Table
+     ========================================================= */
+
+  function setAnalyticsRange(rangeKey) {
+    if (!CONFIG.ANALYTICS_RANGES[rangeKey]) return;
+    state.analyticsRange = rangeKey;
+    state.historyVisibleLimit = CONFIG.HISTORY_PAGE_SIZE;
+
+    els.rangeButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.range === rangeKey);
+    });
+
+    renderVoiceSessionsAndAnalytics(state.voiceSessions, true);
+  }
+
+  function syncHistoryServerFilterOptions(sessions) {
+    const currentValue = state.historyServerFilter;
+    const serverMap = new Map();
+
+    for (const s of sessions) {
+      const key = s.guild_id ? String(s.guild_id) : '__unknown__';
+      const name = Utils.getServerDisplayName(s);
+      if (!serverMap.has(key) || (s.guild_name && serverMap.get(key) === key)) {
+        serverMap.set(key, name);
+      }
+    }
+
+    els.historyServerFilter.innerHTML = '';
+    const optAll = document.createElement('option');
+    optAll.value = 'all';
+    optAll.textContent = 'Semua Server';
+    els.historyServerFilter.appendChild(optAll);
+
+    Array.from(serverMap.entries())
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .forEach(([key, name]) => {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = name;
+        els.historyServerFilter.appendChild(opt);
+      });
+
+    if (currentValue !== 'all' && serverMap.has(currentValue)) {
+      els.historyServerFilter.value = currentValue;
+    } else {
+      state.historyServerFilter = 'all';
+      els.historyServerFilter.value = 'all';
+    }
   }
 
   function renderTopServersList(servers) {
@@ -584,46 +824,180 @@
     els.topServersList.appendChild(fragment);
   }
 
-  function renderVoiceSessionsAndAnalytics(sessions, animateCharts = true) {
+  function renderHistoryTableRows(filteredSessions) {
+    const tz = getActiveTimezone();
+    const r1Ms =
+      (Number(state.userSettings?.reminder_1_minutes) ||
+        CONFIG.DEFAULT_USER_SETTINGS.reminder_1_minutes) * 60000;
+    const r3Ms =
+      (Number(state.userSettings?.reminder_3_minutes) ||
+        CONFIG.DEFAULT_USER_SETTINGS.reminder_3_minutes) * 60000;
+
+    // Terapkan filter server
+    const displayList =
+      state.historyServerFilter === 'all'
+        ? filteredSessions
+        : filteredSessions.filter(
+            (s) => (s.guild_id ? String(s.guild_id) : '__unknown__') === state.historyServerFilter
+          );
+
+    els.sessionsTableBody.innerHTML = '';
+
+    if (displayList.length === 0) {
+      els.sessionsEmpty.classList.remove('hidden');
+      els.sessionsPagination.classList.add('hidden');
+      return;
+    }
+
+    els.sessionsEmpty.classList.add('hidden');
+
+    const visibleItems = displayList.slice(0, state.historyVisibleLimit);
+    const fragment = document.createDocumentFragment();
+
+    for (const s of visibleItems) {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-800/35 transition-colors';
+
+      const isOngoing = !s.left_at;
+      const durationMs = Utils.getSessionDurationMs(s);
+      const serverName = Utils.getServerDisplayName(s);
+
+      // Kolom 1: Tanggal
+      const tdDate = document.createElement('td');
+      tdDate.className = 'py-3.5 px-5 text-slate-200 whitespace-nowrap font-medium';
+      tdDate.textContent = Utils.formatDate(s.joined_at, tz);
+
+      // Kolom 2: Server
+      const tdServer = document.createElement('td');
+      tdServer.className = 'py-3.5 px-4 whitespace-nowrap';
+      const serverWrap = document.createElement('div');
+      serverWrap.className = 'flex items-center gap-2.5 max-w-[210px]';
+
+      const serverAvatar = Utils.createServerAvatarElement(
+        serverName,
+        s.guild_icon_url,
+        'w-6 h-6 text-[10px]'
+      );
+      const serverText = document.createElement('span');
+      serverText.className = 'text-xs sm:text-sm text-slate-200 truncate';
+      serverText.textContent = serverName;
+      serverText.title = serverName;
+
+      serverWrap.appendChild(serverAvatar);
+      serverWrap.appendChild(serverText);
+      tdServer.appendChild(serverWrap);
+
+      // Kolom 3: Jam Masuk + Label Zona Waktu
+      const tdIn = document.createElement('td');
+      tdIn.className = 'py-3.5 px-4 text-slate-300 font-mono text-xs whitespace-nowrap';
+      tdIn.textContent = Utils.formatTime(s.joined_at, tz, true);
+
+      // Kolom 4: Jam Keluar / Badge "Sedang di VC"
+      const tdOut = document.createElement('td');
+      tdOut.className = 'py-3.5 px-4 whitespace-nowrap';
+
+      if (isOngoing) {
+        const badge = document.createElement('span');
+        badge.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+        const dot = document.createElement('span');
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+
+        const label = document.createElement('span');
+        label.textContent = 'Sedang di VC';
+
+        badge.appendChild(dot);
+        badge.appendChild(label);
+        tdOut.appendChild(badge);
+      } else {
+        tdOut.classList.add('text-slate-300', 'font-mono', 'text-xs');
+        tdOut.textContent = Utils.formatTime(s.left_at, tz, true);
+      }
+
+      // Kolom 5: Durasi (+ pewarnaan kesehatan halus: hijau jika live, rose jika >= R3, amber jika >= R1)
+      const durColor = isOngoing
+        ? 'text-emerald-300 font-semibold'
+        : durationMs >= r3Ms
+        ? 'text-rose-300 font-semibold'
+        : durationMs >= r1Ms
+        ? 'text-amber-300'
+        : 'text-slate-200';
+
+      const tdDur = document.createElement('td');
+      tdDur.className = `py-3.5 px-5 text-right font-mono text-xs whitespace-nowrap ${durColor}`;
+      tdDur.textContent = Utils.formatDurationMs(durationMs);
+
+      tr.appendChild(tdDate);
+      tr.appendChild(tdServer);
+      tr.appendChild(tdIn);
+      tr.appendChild(tdOut);
+      tr.appendChild(tdDur);
+      fragment.appendChild(tr);
+    }
+
+    els.sessionsTableBody.appendChild(fragment);
+
+    // Pagination footer
+    if (displayList.length > CONFIG.HISTORY_PAGE_SIZE) {
+      els.sessionsPagination.classList.remove('hidden');
+      els.sessionsCountLabel.textContent = `Menampilkan ${visibleItems.length} dari ${displayList.length} sesi`;
+      const hasMore = visibleItems.length < displayList.length;
+      els.btnLoadMoreSessions.classList.toggle('hidden', !hasMore);
+    } else {
+      els.sessionsPagination.classList.add('hidden');
+    }
+  }
+
+  function renderVoiceSessionsAndAnalytics(allSessions, animateCharts = true) {
     const tz = getActiveTimezone();
     const tzAbbr = Utils.getTimezoneAbbr(tz);
+    const rangeCfg = CONFIG.ANALYTICS_RANGES[state.analyticsRange] || CONFIG.ANALYTICS_RANGES['7d'];
 
-    // Sinkronkan label zona waktu pada Tab Analitik
+    // Live VC badge global (dari seluruh sesi, tidak terpengaruh filter periode)
+    const hasActiveSession = (allSessions || []).some((s) => !s.left_at);
+    els.liveVcIndicator.classList.toggle('hidden', !hasActiveSession);
+
+    // Sinkronkan label zona waktu & judul grafik
+    els.trendChartTitle.textContent = rangeCfg.title;
     els.analyticsWeeklyTz.textContent = tzAbbr;
     els.analyticsHistoryTz.textContent = tzAbbr;
 
-    const totalSessions = sessions.length;
-    let totalDurationMs = 0;
-    let hasActiveSession = false;
+    // Filter sesi sesuai periode terpilih
+    const filteredSessions = Utils.filterSessionsByRange(allSessions, state.analyticsRange, tz);
 
-    for (const s of sessions) {
-      totalDurationMs += Utils.getSessionDurationMs(s);
-      if (!s.left_at) hasActiveSession = true;
-    }
+    // 1. Hitung Metrik Kesehatan & KPI Cards
+    const r1Mins =
+      state.userSettings?.reminder_1_minutes ?? CONFIG.DEFAULT_USER_SETTINGS.reminder_1_minutes;
+    const metrics = Utils.buildHealthMetrics(filteredSessions, r1Mins, tz);
 
-    // 1. Update 4 Summary Cards
-    els.statTotalSessions.textContent = totalSessions.toLocaleString('id-ID');
+    els.statTotalSessions.textContent = metrics.totalSessions.toLocaleString('id-ID');
+    els.statActiveDays.textContent = `${metrics.activeDaysCount} hari aktif`;
+
     els.statTotalDuration.textContent =
-      totalSessions > 0 ? Utils.formatDurationMs(totalDurationMs) : '0m';
+      metrics.totalSessions > 0 ? Utils.formatDurationMs(metrics.totalDurationMs) : '0m';
+    els.statDailyAvg.textContent = `Rata-rata: ${Utils.formatDurationMs(metrics.avgPerActiveDayMs)} / hari aktif`;
 
-    if (totalSessions > 0) {
-      const avgMs = Math.floor(totalDurationMs / totalSessions);
-      els.statAvgDuration.textContent = Utils.formatDurationMs(avgMs);
-    } else {
-      els.statAvgDuration.textContent = '0m';
-    }
+    els.statAvgDuration.textContent =
+      metrics.totalSessions > 0 ? Utils.formatDurationMs(metrics.avgSessionMs) : '0m';
+    els.statLongestSession.textContent = `Terpanjang: ${Utils.formatDurationMs(metrics.longestSessionMs)}`;
 
-    // 2. Update Live VC Indicator di Header
-    els.liveVcIndicator.classList.toggle('hidden', !hasActiveSession);
+    // 2. Hitung Pola Jam Aktif 24 Jam & Update Health Insights Strip
+    const hourlyStats = Utils.buildHourlyActivityStats(filteredSessions, tz);
+    els.insightPeakHour.textContent =
+      hourlyStats.peakRangeLabel === '-' ? '-' : `${hourlyStats.peakRangeLabel} ${tzAbbr}`;
+    els.insightBusiestDay.textContent = metrics.busiestDay;
+    els.insightOverR1.textContent = `${metrics.overR1Count} sesi (${100 - metrics.healthyPct}%)`;
+    els.insightLateNight.textContent = `${hourlyStats.lateNightSessions} sesi`;
 
-    // 3. Render Bar Chart 7 Hari Terakhir (sesuai timezone user)
-    const weeklyBuckets = Utils.buildLast7DaysStats(sessions, tz);
-    const weeklyTotalMs = weeklyBuckets.reduce((sum, b) => sum + b.durationMs, 0);
-    els.weeklyTotalBadge.textContent = `Total: ${Utils.formatDurationMs(weeklyTotalMs)}`;
-    Charts.renderWeeklyBarChart(els.chartWeeklyCanvas, weeklyBuckets, animateCharts);
+    // 3. Render Bar Chart Tren Multi-Periode
+    const trendBuckets = Utils.buildDurationTrendStats(filteredSessions, state.analyticsRange, tz);
+    const trendTotalMs = trendBuckets.reduce((sum, b) => sum + b.durationMs, 0);
+    els.weeklyTotalBadge.textContent = `Total: ${Utils.formatDurationMs(trendTotalMs)}`;
+    Charts.renderDurationTrendChart(els.chartWeeklyCanvas, trendBuckets, animateCharts);
 
     // 4. Render Doughnut Chart & Top Server List
-    const { servers } = Utils.buildServerStats(sessions);
+    const { servers } = Utils.buildServerStats(filteredSessions);
     if (servers.length === 0) {
       els.serverChartEmpty.classList.remove('hidden');
       els.serverChartContent.classList.add('hidden');
@@ -634,93 +1008,12 @@
       renderTopServersList(servers);
     }
 
-    // 5. Render Tabel Histori Sesi (dengan label WIB/WITA/WIT)
-    els.sessionsTableBody.innerHTML = '';
+    // 5. Render Bar Chart Pola Jam Aktif 24 Jam
+    Charts.renderHourlyActivityChart(els.chartHourlyCanvas, hourlyStats.hours, animateCharts);
 
-    if (totalSessions === 0) {
-      els.sessionsEmpty.classList.remove('hidden');
-    } else {
-      els.sessionsEmpty.classList.add('hidden');
-      const fragment = document.createDocumentFragment();
-
-      for (const s of sessions) {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/35 transition-colors';
-
-        const isOngoing = !s.left_at;
-        const durationMs = Utils.getSessionDurationMs(s);
-        const serverName = Utils.getServerDisplayName(s);
-
-        // Kolom 1: Tanggal (sesuai timezone user)
-        const tdDate = document.createElement('td');
-        tdDate.className = 'py-3.5 px-5 text-slate-200 whitespace-nowrap font-medium';
-        tdDate.textContent = Utils.formatDate(s.joined_at, tz);
-
-        // Kolom 2: Server
-        const tdServer = document.createElement('td');
-        tdServer.className = 'py-3.5 px-4 whitespace-nowrap';
-        const serverWrap = document.createElement('div');
-        serverWrap.className = 'flex items-center gap-2.5 max-w-[200px]';
-
-        const serverAvatar = Utils.createServerAvatarElement(
-          serverName,
-          s.guild_icon_url,
-          'w-6 h-6 text-[10px]'
-        );
-        const serverText = document.createElement('span');
-        serverText.className = 'text-xs sm:text-sm text-slate-200 truncate';
-        serverText.textContent = serverName;
-        serverText.title = serverName;
-
-        serverWrap.appendChild(serverAvatar);
-        serverWrap.appendChild(serverText);
-        tdServer.appendChild(serverWrap);
-
-        // Kolom 3: Jam Masuk + Label Zona Waktu
-        const tdIn = document.createElement('td');
-        tdIn.className = 'py-3.5 px-4 text-slate-300 font-mono text-xs whitespace-nowrap';
-        tdIn.textContent = Utils.formatTime(s.joined_at, tz, true);
-
-        // Kolom 4: Jam Keluar + Label Zona Waktu / Badge "Sedang di VC"
-        const tdOut = document.createElement('td');
-        tdOut.className = 'py-3.5 px-4 whitespace-nowrap';
-
-        if (isOngoing) {
-          const badge = document.createElement('span');
-          badge.className =
-            'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-
-          const dot = document.createElement('span');
-          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-
-          const label = document.createElement('span');
-          label.textContent = 'Sedang di VC';
-
-          badge.appendChild(dot);
-          badge.appendChild(label);
-          tdOut.appendChild(badge);
-        } else {
-          tdOut.classList.add('text-slate-300', 'font-mono', 'text-xs');
-          tdOut.textContent = Utils.formatTime(s.left_at, tz, true);
-        }
-
-        // Kolom 5: Durasi
-        const tdDur = document.createElement('td');
-        tdDur.className = `py-3.5 px-5 text-right font-mono text-xs whitespace-nowrap ${
-          isOngoing ? 'text-emerald-300 font-semibold' : 'text-slate-200'
-        }`;
-        tdDur.textContent = Utils.formatDurationMs(durationMs);
-
-        tr.appendChild(tdDate);
-        tr.appendChild(tdServer);
-        tr.appendChild(tdIn);
-        tr.appendChild(tdOut);
-        tr.appendChild(tdDur);
-        fragment.appendChild(tr);
-      }
-
-      els.sessionsTableBody.appendChild(fragment);
-    }
+    // 6. Sinkronkan dropdown server & render tabel histori
+    syncHistoryServerFilterOptions(filteredSessions);
+    renderHistoryTableRows(filteredSessions);
 
     manageLiveDurationTimer(hasActiveSession);
   }
@@ -758,7 +1051,16 @@
       renderSettingsForm(userSettings);
 
       showView('dashboard');
-      setActiveTab('analytics');
+      state.activeTab = 'analytics';
+      els.tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tabTarget === 'analytics';
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      Object.entries(els.tabPanels).forEach(([key, panel]) => {
+        panel.classList.toggle('hidden', key !== 'analytics');
+      });
+
       renderVoiceSessionsAndAnalytics(sessions, true);
     } catch (err) {
       console.error('[N.A.N.A] Dashboard load error:', err);
@@ -766,7 +1068,6 @@
       renderUserProfile(profile);
       renderSettingsForm(userSettings);
       showView('dashboard');
-      setActiveTab('analytics');
       showDashboardError(
         `${err.message}. Pastikan RLS policy Supabase mengizinkan akses untuk pengguna terautentikasi.`
       );
@@ -820,6 +1121,7 @@
     Charts.destroyAll();
     closeConsentModal();
     closeWithdrawModal();
+    closeUnsavedModal();
 
     state.session = null;
     state.profile = null;
@@ -827,6 +1129,8 @@
     state.pendingExistingUser = null;
     state.voiceSessions = [];
     state.loadedDiscordId = null;
+    state.isSettingsDirty = false;
+    updateFloatingSaveBarVisibility();
 
     setLoginButtonsLoading(false);
     showDashboardError('');
@@ -852,7 +1156,7 @@
     }
   }
 
-  async function handleLogoutClick() {
+  async function performLogout() {
     els.btnLogout.disabled = true;
     try {
       await API.signOut();
@@ -864,6 +1168,14 @@
     } finally {
       els.btnLogout.disabled = false;
     }
+  }
+
+  function handleLogoutClick() {
+    if (state.isSettingsDirty) {
+      openUnsavedModal(() => performLogout());
+      return;
+    }
+    performLogout();
   }
 
   function updateConsentAcceptState() {
@@ -919,13 +1231,12 @@
     }
   }
 
-  async function handleSaveSettings(event) {
-    event.preventDefault();
+  async function saveSettingsNow() {
     showFormError('');
 
     if (!state.profile?.discordId) {
       showToast('Sesi pengguna tidak valid. Silakan login ulang.', 'error');
-      return;
+      return false;
     }
 
     const validation = Utils.validateReminderInputs(
@@ -936,12 +1247,11 @@
 
     if (!validation.valid) {
       showFormError(validation.error);
-      return;
+      els.formValidationError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
     }
 
-    els.btnSaveSettings.disabled = true;
-    els.btnSaveSpinner.classList.remove('hidden');
-    els.btnSaveText.textContent = 'Menyimpan...';
+    setSaveButtonsLoading(true);
 
     try {
       const updated = await API.updateUserSettings(state.profile.discordId, {
@@ -964,18 +1274,28 @@
 
       state.userSettings = updated;
       renderSettingsForm(updated);
-      // Sinkronkan ulang grafik & tabel histori dengan timezone terbaru
       renderVoiceSessionsAndAnalytics(state.voiceSessions, false);
       showToast('Pengaturan reminder berhasil disimpan!', 'success');
+      return true;
     } catch (err) {
       console.error('[N.A.N.A] Save settings error:', err);
       showFormError(err.message);
       showToast('Gagal menyimpan pengaturan.', 'error');
+      return false;
     } finally {
-      els.btnSaveSettings.disabled = false;
-      els.btnSaveSpinner.classList.add('hidden');
-      els.btnSaveText.textContent = 'Simpan Pengaturan';
+      setSaveButtonsLoading(false);
     }
+  }
+
+  async function handleSaveSettingsSubmit(event) {
+    event.preventDefault();
+    await saveSettingsNow();
+  }
+
+  function handleResetUnsavedSettings() {
+    if (!state.userSettings) return;
+    renderSettingsForm(state.userSettings);
+    showToast('Perubahan dibatalkan.', 'info');
   }
 
   async function handleRefreshSessions() {
@@ -1046,7 +1366,7 @@
   }
 
   function bindEvents() {
-    // Login buttons (Navbar & Hero)
+    // Login buttons
     els.loginButtons.forEach((btn) => {
       btn.addEventListener('click', handleLoginClick);
     });
@@ -1082,11 +1402,58 @@
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tabTarget));
     });
 
+    // Analytics Range Pills, Server Filter, Pagination
+    els.rangeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setAnalyticsRange(btn.dataset.range));
+    });
+
+    els.historyServerFilter.addEventListener('change', () => {
+      state.historyServerFilter = els.historyServerFilter.value;
+      state.historyVisibleLimit = CONFIG.HISTORY_PAGE_SIZE;
+      const filtered = Utils.filterSessionsByRange(
+        state.voiceSessions,
+        state.analyticsRange,
+        getActiveTimezone()
+      );
+      renderHistoryTableRows(filtered);
+    });
+
+    els.btnLoadMoreSessions.addEventListener('click', () => {
+      state.historyVisibleLimit += CONFIG.HISTORY_PAGE_SIZE;
+      const filtered = Utils.filterSessionsByRange(
+        state.voiceSessions,
+        state.analyticsRange,
+        getActiveTimezone()
+      );
+      renderHistoryTableRows(filtered);
+    });
+
     // Dashboard Actions
     els.btnLogout.addEventListener('click', handleLogoutClick);
-    els.settingsForm.addEventListener('submit', handleSaveSettings);
+    els.settingsForm.addEventListener('submit', handleSaveSettingsSubmit);
     els.btnRefreshSessions.addEventListener('click', handleRefreshSessions);
     els.btnExportCsv.addEventListener('click', handleExportCsv);
+
+    // Floating Save Bar Actions
+    els.btnFloatingSave.addEventListener('click', () => saveSettingsNow());
+    els.btnFloatingReset.addEventListener('click', handleResetUnsavedSettings);
+
+    // Unsaved Changes Guard Modal Actions
+    els.btnUnsavedStay.addEventListener('click', closeUnsavedModal);
+    els.btnUnsavedDiscard.addEventListener('click', () => {
+      const nextAction = state.pendingNavigationAction;
+      closeUnsavedModal();
+      if (state.userSettings) renderSettingsForm(state.userSettings);
+      if (typeof nextAction === 'function') nextAction();
+    });
+    els.btnUnsavedSaveContinue.addEventListener('click', async () => {
+      const nextAction = state.pendingNavigationAction;
+      closeUnsavedModal();
+      const saved = await saveSettingsNow();
+      if (saved && typeof nextAction === 'function') {
+        nextAction();
+      }
+    });
 
     // Preset Interval Cepat
     els.presetButtons.forEach((btn) => {
@@ -1099,39 +1466,48 @@
         showFormError('');
         updateMinutePreviews();
         renderDiscordLivePreview();
+        checkSettingsDirty();
       });
     });
 
-    // Interval Inputs -> live preview
+    // Interval Inputs -> live preview & dirty check
     [els.inputR1, els.inputR2, els.inputR3].forEach((input) => {
       input.addEventListener('input', () => {
         updateMinutePreviews();
         showFormError('');
         renderDiscordLivePreview();
+        checkSettingsDirty();
       });
     });
 
-    // Timezone select -> live preview
+    // Timezone select -> live preview & dirty check
     els.selectTimezone.addEventListener('change', () => {
       renderDiscordLivePreview();
+      checkSettingsDirty();
     });
 
     // Toggle Active & Toggle AI
-    els.toggleIsActive.addEventListener('change', updateActiveVisualState);
+    els.toggleIsActive.addEventListener('change', () => {
+      updateActiveVisualState();
+      checkSettingsDirty();
+    });
+
     els.toggleAiReminder.addEventListener('change', () => {
       setPreviewMode('reminder');
       updateAiVsCustomVisibility();
+      checkSettingsDirty();
     });
 
-    // 6 AI Persona Cards -> live preview
+    // 6 AI Persona Cards -> live preview & dirty check
     els.personaCards.forEach((card) => {
       card.addEventListener('click', () => {
         setSelectedPersona(card.dataset.persona);
         setPreviewMode('reminder');
+        checkSettingsDirty();
       });
     });
 
-    // 3 Custom Message Textareas -> auto switch stage & live preview
+    // 3 Custom Message Textareas
     [
       [els.inputCustomMsg1, 1],
       [els.inputCustomMsg2, 2],
@@ -1145,20 +1521,28 @@
         if (state.previewMode !== 'reminder') setPreviewMode('reminder');
         if (state.previewStage !== stage) setPreviewStage(stage);
         else renderDiscordLivePreview();
+        checkSettingsDirty();
       });
     });
 
-    // Silent DM Toggles -> update preview jika sedang melihat contoh Silent DM
-    [
-      els.toggleNotifyVcActivity,
-      els.toggleNotifyScreenShare,
-      els.toggleNotifyCamera,
-      els.toggleNotifyMute,
-      els.toggleNotifyDeafen,
-    ].forEach((toggle) => {
+    // Silent DM Toggles -> auto preview contoh embed terkait & dirty check
+    const silentToggleToExample = [
+      [els.toggleNotifyVcActivity, 'vc_join'],
+      [els.toggleNotifyScreenShare, 'share_on'],
+      [els.toggleNotifyCamera, 'cam_on'],
+      [els.toggleNotifyMute, 'self_mute'],
+      [els.toggleNotifyDeafen, 'deafen'],
+    ];
+
+    silentToggleToExample.forEach(([toggle, exampleId]) => {
       toggle.addEventListener('change', () => {
-        if (state.previewMode === 'silent') {
-          renderDiscordLivePreview();
+        checkSettingsDirty();
+        if (toggle.checked) {
+          state.selectedSilentId = exampleId;
+          renderSilentPickerChips();
+          if (state.previewMode === 'silent') {
+            renderDiscordLivePreview();
+          }
         }
       });
     });
@@ -1181,11 +1565,23 @@
       }
     });
 
-    // Keyboard ESC handler: hanya menutup withdraw modal, TIDAK menutup consent modal
+    // Browser beforeunload guard saat ada pengaturan belum disimpan
+    window.addEventListener('beforeunload', (e) => {
+      if (state.isSettingsDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Keyboard ESC handler
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (state.isConsentModalOpen) {
           e.preventDefault();
+          return;
+        }
+        if (state.isUnsavedModalOpen) {
+          closeUnsavedModal();
           return;
         }
         if (state.isWithdrawModalOpen && !els.btnWithdrawConfirm.disabled) {
@@ -1201,6 +1597,7 @@
 
   async function bootstrap() {
     syncRetentionLabels();
+    renderSilentPickerChips();
     bindEvents();
 
     const urlParams = new URLSearchParams(window.location.search);

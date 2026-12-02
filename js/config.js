@@ -1,6 +1,6 @@
 /**
  * N.A.N.A Configuration
- * Pusat konfigurasi Supabase, zona waktu, preset interval, persona AI, dan nilai default aplikasi.
+ * Pusat konfigurasi Supabase, zona waktu, rentang analitik, preset interval, persona AI, dan preview Discord.
  */
 window.NANA = window.NANA || {};
 
@@ -11,6 +11,20 @@ window.NANA.CONFIG = {
   // Metadata kebijakan privasi & persetujuan (consent)
   CONSENT_VERSION: 'v1.0',
   DATA_RETENTION_LABEL: '1 tahun (365 hari)',
+
+  // Aset & warna autentik Discord
+  BOT_AVATAR_URL: 'nana%20pfp%20white%20500x500.jpg',
+  DISCORD_EMBED_COLOR_DEC: 5793266,
+  DISCORD_EMBED_COLOR_HEX: '#5865F2',
+
+  // Rentang periode analitik (mendukung retensi data hingga 1 tahun)
+  ANALYTICS_RANGES: {
+    '7d': { label: '7 Hari', title: 'Durasi VC 7 Hari Terakhir' },
+    '30d': { label: '1 Bulan', title: 'Durasi VC 30 Hari Terakhir' },
+    '90d': { label: '3 Bulan', title: 'Durasi VC 3 Bulan Terakhir (Mingguan)' },
+    '1y': { label: '1 Tahun', title: 'Durasi VC 1 Tahun Terakhir (Bulanan)' },
+    all: { label: 'Semua', title: 'Tren Durasi VC Keseluruhan (Bulanan)' },
+  },
 
   // Zona waktu Indonesia yang didukung
   DEFAULT_TIMEZONE: 'Asia/Makassar',
@@ -27,58 +41,71 @@ window.NANA.CONFIG = {
     maraton: [90, 240, 360],
   },
 
-  // Daftar 6 Persona AI beserta contoh teks untuk Live Preview Discord
+  // Daftar 6 Persona AI (format chat biasa / non-embed sesuai DM asli N.A.N.A)
   AI_PERSONAS: {
     default: {
       name: 'N.A.N.A Standar',
       desc: 'Ramah & suportif',
       badge: 'Standar',
       sample:
-        'Halo {user}! Kamu sudah berada di Voice Channel selama {menit} menit. Yuk istirahat sejenak, minum air putih, dan regangkan bahumu ya! 🌿',
+        '{user}, kamu sudah {menit} menit berada di voice channel. Saatnya istirahat sejenak, regangkan badan, dan minum air putih ya.',
     },
     kuudere: {
       name: 'Kuudere',
       desc: 'Dingin, singkat, tapi peduli',
       badge: 'Kuudere',
       sample:
-        '{user}. Sudah {menit} menit di Voice Channel. Istirahat sebentar dan minum air. Jangan abaikan kesehatanmu.',
+        '{user}. Sudah {menit} menit di voice channel. Berdiri sebentar, minum air. Jangan abaikan kesehatanmu.',
     },
     dandere: {
       name: 'Dandere',
       desc: 'Pemalu & lembut',
       badge: 'Dandere',
       sample:
-        'U-umm... permisi {user}... kamu sudah {menit} menit di Voice Channel... kalau tidak keberatan, ayo istirahat dan minum air dulu ya... 🌸',
+        'U-umm... {user}, kamu sudah {menit} menit di voice channel... kalau tidak keberatan, istirahat sebentar dan minum air putih dulu ya...',
     },
     tsundere: {
       name: 'Tsundere',
       desc: 'Galak tapi perhatian',
       badge: 'Tsundere',
       sample:
-        'Hei {user}! Sudah {menit} menit di VC tahu! B-bukan karena aku khawatir, tapi cepat istirahat dan minum air sekarang sebelum matamu lelah!',
+        'Hei {user}! Kamu sudah {menit} menit di voice channel tahu! B-bukan karena aku khawatir, tapi cepat istirahat dan minum air sekarang!',
     },
     alim: {
       name: 'Alim',
       desc: 'Sopan & islami',
       badge: 'Alim',
       sample:
-        "Assalamu'alaikum {user}, masyaAllah sudah {menit} menit di Voice Channel. Yuk rehat sejenak, minum air putih, dan jaga amanah kesehatan tubuh ya. 🤲",
+        '{user}, kamu sudah {menit} menit di voice channel, saatnya istirahat sejenak. Rasulullah ﷺ bersabda, "Sesungguhnya bagi jasadmu ada hak atas dirimu" (HR. Bukhari), jadi berdirilah, regangkan badan, dan minum air putih ya.',
     },
     jawa: {
       name: 'Jawa',
       desc: 'Medok & santai pakai bahasa Jawa',
       badge: 'Jawa',
       sample:
-        'Weh {user}, wis {menit} menit nang VC lho! Ayo leren disik, ngombe banyu putih ben ora kesel lan awake tetep seger, monggo~ ☕',
+        'Weh {user}, wis {menit} menit nang voice channel lho. Ayo leren disik, ngombe banyu putih lan nglemeske awak ben tetep seger ya.',
     },
   },
 
   // Pesan bawaan sistem bila mode Statis Custom dikosongkan
   DEFAULT_STATIC_MESSAGES: {
-    1: 'Halo {user}, kamu sudah berada di Voice Channel selama {menit} menit. Yuk minum air putih dan istirahatkan matamu sebentar!',
-    2: 'Hai {user}, durasimu di Voice Channel sudah mencapai {menit} menit. Saatnya berdiri, peregangan singkat, dan jeda aktivitas sejenak.',
-    3: 'Perhatian {user}! Kamu sudah {menit} menit di Voice Channel. Sebaiknya segera beristirahat yang cukup demi kesehatanmu.',
+    1: '{user}, kamu sudah {menit} menit di voice channel. Yuk istirahatkan mata sebentar dan minum air putih.',
+    2: '{user}, durasimu di voice channel sudah mencapai {menit} menit. Luangkan waktu untuk berdiri dan peregangan singkat ya.',
+    3: '{user}, kamu sudah {menit} menit berada di voice channel. Sebaiknya segera beristirahat yang cukup demi kesehatanmu.',
   },
+
+  // Daftar contoh pesan Silent DM Embed (border color: 5793266 / #5865F2)
+  SILENT_EMBED_EXAMPLES: [
+    { id: 'self_unmute', toggleKey: 'notify_mute', label: 'Self Unmute', title: '🔊 {user} self unmute', kind: 'status' },
+    { id: 'self_mute', toggleKey: 'notify_mute', label: 'Self Mute', title: '🔇 {user} self mute', kind: 'status' },
+    { id: 'share_on', toggleKey: 'notify_screen_share', label: 'Share Screen On', title: '🍿 {user} turn on share screen', kind: 'status' },
+    { id: 'share_off', toggleKey: 'notify_screen_share', label: 'Share Screen Off', title: '🛁 {user} turn off share screen', kind: 'status' },
+    { id: 'cam_on', toggleKey: 'notify_camera', label: 'Camera On', title: '🎥 {user} turn on camera', kind: 'status' },
+    { id: 'cam_off', toggleKey: 'notify_camera', label: 'Camera Off', title: '🛌 {user} turn off camera', kind: 'status' },
+    { id: 'deafen', toggleKey: 'notify_deafen', label: 'Self Deafen', title: '💤 {user} self deafen', kind: 'status' },
+    { id: 'undeafen', toggleKey: 'notify_deafen', label: 'Self Undeafen', title: '🎧 {user} self undeafen', kind: 'status' },
+    { id: 'vc_join', toggleKey: 'notify_vc_activity', label: 'Join VC', title: '{user} join VC', descServer: 'Server Discord', descChannel: 'General-vc', kind: 'vc' },
+  ],
 
   // Nilai default saat user Discord pertama kali menyetujui dan masuk ke dashboard
   DEFAULT_USER_SETTINGS: {
@@ -98,6 +125,9 @@ window.NANA.CONFIG = {
     notify_mute: false,
     notify_deafen: false,
   },
+
+  // Pagination tabel histori
+  HISTORY_PAGE_SIZE: 15,
 
   // Interval pembaruan tampilan durasi sesi aktif (dalam milidetik)
   LIVE_DURATION_TICK_MS: 30000,

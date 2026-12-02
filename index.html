@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N.A.N.A — Voice Channel Monitoring &amp; Rest Reminder</title>
+  <title>N.A.N.A — Voice Channel Health Monitoring &amp; Rest Reminder</title>
   <meta name="description"
-    content="N.A.N.A (Nightingale Autonomous Nursing Assistant) — Sistem monitoring durasi sesi Voice Channel Discord dan pengingat istirahat otomatis via DM." />
+    content="N.A.N.A (Nightingale Autonomous Nursing Assistant) — Sistem monitoring durasi sesi Voice Channel Discord dan pengingat istirahat otomatis untuk menjaga kesehatan pengguna." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="nana%20bg%20white-01favicon%2032p.jpg" />
@@ -30,16 +30,21 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
+            clinical: {
+              DEFAULT: '#14B8A6',
+              hover: '#0D9488',
+              light: '#2DD4BF',
+              soft: 'rgba(20, 184, 166, 0.14)',
+            },
             discord: {
               DEFAULT: '#5865F2',
               hover: '#4752C4',
-              soft: 'rgba(88, 101, 242, 0.14)',
             },
             surface: {
-              950: '#0B0F19',
-              900: '#111827',
-              850: '#171F2E',
-              800: '#1E293B',
+              950: '#080D14',
+              900: '#0F1724',
+              850: '#141F30',
+              800: '#1B283C',
             }
           }
         }
@@ -55,16 +60,17 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 
-<body class="bg-surface-950 text-slate-100 min-h-screen antialiased selection:bg-discord/30 selection:text-white">
-  <!-- Subtle Background Glow -->
+<body class="bg-surface-950 text-slate-100 min-h-screen antialiased selection:bg-clinical/30 selection:text-white">
+  <!-- Subtle Clinical Background Glow -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-    <div class="absolute -top-44 left-1/2 -translate-x-1/2 w-[48rem] h-[24rem] rounded-full bg-discord/10 blur-[130px]">
+    <div
+      class="absolute -top-44 left-1/2 -translate-x-1/2 w-[50rem] h-[24rem] rounded-full bg-teal-500/10 blur-[140px]">
     </div>
-    <div class="absolute bottom-0 right-0 w-[28rem] h-[20rem] rounded-full bg-emerald-500/5 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 w-[28rem] h-[20rem] rounded-full bg-cyan-500/5 blur-[130px]"></div>
   </div>
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)]"
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)]"
     aria-live="polite"></div>
 
   <!-- =========================================================
@@ -72,8 +78,8 @@
        ========================================================= -->
   <section id="loading-view" class="min-h-screen flex flex-col items-center justify-center p-6">
     <div class="flex flex-col items-center gap-4">
-      <div class="w-12 h-12 rounded-2xl bg-discord/15 border border-discord/30 flex items-center justify-center">
-        <svg class="w-5 h-5 text-discord animate-spin" viewBox="0 0 24 24" fill="none">
+      <div class="w-12 h-12 rounded-2xl bg-clinical/15 border border-clinical/30 flex items-center justify-center">
+        <svg class="w-5 h-5 text-teal-400 animate-spin" viewBox="0 0 24 24" fill="none">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
           <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
         </svg>
@@ -87,11 +93,11 @@
        ========================================================= -->
   <div id="landing-view" class="hidden min-h-screen flex flex-col fade-in">
     <!-- Landing Navbar -->
-    <header class="sticky top-0 z-30 bg-surface-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <header class="sticky top-0 z-30 bg-surface-950/85 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a href="#" class="flex items-center gap-2.5">
           <div
-            class="w-9 h-9 rounded-xl bg-gradient-to-br from-discord to-indigo-500 flex items-center justify-center shadow-md shadow-discord/20">
+            class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-md shadow-teal-500/20">
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -100,14 +106,16 @@
           <div class="flex items-center gap-2">
             <span class="font-bold text-base tracking-tight text-white">N.A.N.A</span>
             <span
-              class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded bg-discord/15 text-indigo-300 border border-discord/25">Beta</span>
+              class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded bg-clinical/15 text-teal-300 border border-clinical/30">Health
+              Monitor</span>
           </div>
         </a>
 
         <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-400">
-          <a href="#cara-kerja" class="hover:text-white transition-colors">Cara Kerja</a>
-          <a href="#privasi-data" class="hover:text-white transition-colors">Privasi &amp; Data</a>
-          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+          <a href="#tentang-nana" class="hover:text-teal-300 transition-colors">Tentang N.A.N.A</a>
+          <a href="#cara-kerja" class="hover:text-teal-300 transition-colors">Cara Kerja</a>
+          <a href="#privasi-data" class="hover:text-teal-300 transition-colors">Privasi &amp; Data</a>
+          <a href="#faq" class="hover:text-teal-300 transition-colors">FAQ</a>
         </nav>
 
         <button type="button" data-discord-login
@@ -126,23 +134,21 @@
       <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
         <div class="max-w-3xl mx-auto text-center">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-discord/10 border border-discord/30 text-indigo-300 text-xs font-medium mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-clinical/10 border border-clinical/30 text-teal-300 text-xs font-medium mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
             <span>Nightingale Autonomous Nursing Assistant</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
-            Jaga Ritme Istirahat Saat Aktif di
-            <span
-              class="bg-gradient-to-r from-indigo-400 via-discord to-emerald-400 bg-clip-text text-transparent">Voice
-              Channel Discord</span>
+            Asisten Kesehatan Digital untuk
+            <span class="bg-gradient-to-r from-teal-300 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">Ritme
+              Istirahat di Discord</span>
           </h1>
 
           <p class="mt-5 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto">
-            <strong class="text-slate-200 font-semibold">N.A.N.A</strong> membantu memantau durasi sesi Voice Channel
-            kamu secara otomatis dan mengirimkan pengingat istirahat berkala langsung melalui <strong
-              class="text-slate-200 font-semibold">DM Discord</strong>, lengkap dengan analitik riwayat pribadi yang
-            transparan.
+            <strong class="text-slate-200 font-semibold">N.A.N.A</strong> memantau durasi sesi Voice Channel kamu secara
+            otomatis dan mengirimkan pengingat istirahat berkala melalui <strong class="text-slate-200 font-semibold">DM
+              Discord</strong> — membantu mencegah kelelahan mata, dehidrasi, dan begadang berlebih.
           </p>
 
           <!-- Error Banner (jika OAuth gagal / dibatalkan) -->
@@ -160,26 +166,25 @@
               </svg>
               <span data-login-label>Login with Discord</span>
             </button>
-            <a href="#cara-kerja"
+            <a href="#tentang-nana"
               class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-surface-900 hover:bg-surface-800 border border-slate-800 text-slate-200 font-medium text-sm transition-colors text-center">
-              Pelajari Cara Kerja
+              Kenali N.A.N.A
             </a>
           </div>
 
           <!-- Highlight Strip -->
           <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-left">
-            <div class="p-4 rounded-2xl bg-surface-900/75 border border-slate-800/90">
-              <div class="w-8 h-8 rounded-lg bg-discord/15 text-indigo-300 flex items-center justify-center mb-3">
+            <div class="p-4 rounded-2xl bg-surface-900/80 border border-slate-800/90">
+              <div class="w-8 h-8 rounded-lg bg-clinical/15 text-teal-300 flex items-center justify-center mb-3">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
                 </svg>
               </div>
-              <h3 class="text-sm font-semibold text-white">Pencatatan Otomatis</h3>
-              <p class="mt-1 text-xs text-slate-400 leading-relaxed">Durasi masuk &amp; keluar Voice Channel tercatat
-                otomatis tanpa perlu input manual.</p>
+              <h3 class="text-sm font-semibold text-white">Monitoring Kesehatan Sesi</h3>
+              <p class="mt-1 text-xs text-slate-400 leading-relaxed">Analisis durasi, pola jam aktif hingga larut malam,
+                serta riwayat multi-periode hingga 1 tahun.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-surface-900/75 border border-slate-800/90">
+            <div class="p-4 rounded-2xl bg-surface-900/80 border border-slate-800/90">
               <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -187,87 +192,170 @@
                 </svg>
               </div>
               <h3 class="text-sm font-semibold text-white">Pengingat Bertahap via DM</h3>
-              <p class="mt-1 text-xs text-slate-400 leading-relaxed">3 tahap interval pengingat istirahat yang bisa
-                dikustomisasi, termasuk opsi pesan AI.</p>
+              <p class="mt-1 text-xs text-slate-400 leading-relaxed">3 tahap interval istirahat dengan pilihan 6 Persona
+                AI atau pesan personal buatanmu sendiri.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-surface-900/75 border border-slate-800/90">
+            <div class="p-4 rounded-2xl bg-surface-900/80 border border-slate-800/90">
               <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
               </div>
               <h3 class="text-sm font-semibold text-white">Privasi Berbasis Consent</h3>
-              <p class="mt-1 text-xs text-slate-400 leading-relaxed">Data sepenuhnya milikmu. Tarik persetujuan dan
-                hapus seluruh riwayat kapan saja.</p>
+              <p class="mt-1 text-xs text-slate-400 leading-relaxed">Data sepenuhnya milikmu. Ekspor CSV, tarik
+                persetujuan, dan hapus riwayat kapan saja.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section: Cara Kerja -->
-      <section id="cara-kerja" class="border-t border-slate-800/70 bg-surface-900/30 py-16 sm:py-20">
+      <!-- Section: Tentang N.A.N.A (Dengan Foto nana.jpg) -->
+      <section id="tentang-nana" class="border-t border-slate-800/70 bg-surface-900/40 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left: Portrait Image -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-sm">
+                <div
+                  class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-teal-500/30 via-cyan-400/20 to-emerald-400/20 blur-xl opacity-75">
+                </div>
+                <div
+                  class="relative overflow-hidden rounded-2xl border border-teal-500/30 bg-surface-900 shadow-2xl shadow-black/50">
+                  <img src="nana.jpg" alt="N.A.N.A — Nightingale Autonomous Nursing Assistant"
+                    class="w-full aspect-square object-cover object-top" />
+                  <div
+                    class="px-4 py-3 bg-surface-950/90 border-t border-slate-800/80 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-semibold text-white">N.A.N.A</p>
+                      <p class="text-[11px] text-teal-300/90">Nightingale Autonomous Nursing Assistant</p>
+                    </div>
+                    <span
+                      class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-teal-500/15 text-teal-300 border border-teal-500/30">ACTIVE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Description -->
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Mengenal N.A.N.A</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Siapa itu N.A.N.A?
+              </h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                <strong>N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong> adalah sistem asisten kesehatan
+                digital berbasis Discord dan otomasi n8n yang dirancang untuk menemani pengguna saat beraktivitas lama
+                di Voice Channel — baik saat belajar kelompok, bekerja jarak jauh, maupun bermain gim bersama komunitas.
+              </p>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Nama dan karakter visual N.A.N.A terinspirasi dari sosok robot perawat dalam gim <em>Wuthering
+                  Waves</em>, yang dipadukan dengan semangat keperawatan modern Florence Nightingale. Alih-alih sekadar
+                mencatat waktu, N.A.N.A membantu kamu membangun kesadaran terhadap durasi duduk di depan layar melalui
+                pengingat istirahat yang ramah, personal, dan terukur.
+              </p>
+
+              <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-surface-900/90 border border-slate-800">
+                  <p class="text-xs font-semibold text-teal-300">Pencegahan Kelelahan Digital</p>
+                  <p class="mt-1 text-xs text-slate-400 leading-relaxed">Mengingatkan hidrasi, peregangan otot, dan jeda
+                    mata secara berkala di setiap tahap sesi.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface-900/90 border border-slate-800">
+                  <p class="text-xs font-semibold text-cyan-300">Pemantauan Pola Aktivitas</p>
+                  <p class="mt-1 text-xs text-slate-400 leading-relaxed">Membantu mengenali kebiasaan jam begadang dan
+                    tren durasi Voice Channel dari minggu ke bulan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Cara Kerja + Prasyarat Penting -->
+      <section id="cara-kerja" class="border-t border-slate-800/70 py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="text-center max-w-xl mx-auto mb-12">
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Alur Penggunaan</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Alur Penggunaan</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">Cara Kerja N.A.N.A</h2>
             <p class="mt-2.5 text-sm text-slate-400">Empat langkah sederhana untuk mulai memantau durasi Voice Channel
-              dan menjaga kesehatan istirahatmu.</p>
+              dan menjaga pola istirahatmu.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="relative p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
+            <div class="p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
               <div
-                class="w-8 h-8 rounded-full bg-discord/20 border border-discord/40 text-indigo-300 text-xs font-bold flex items-center justify-center mb-4">
+                class="w-8 h-8 rounded-full bg-clinical/15 border border-clinical/40 text-teal-300 text-xs font-bold flex items-center justify-center mb-4">
                 1</div>
               <h3 class="text-sm font-semibold text-white">Login &amp; Setuju</h3>
               <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Masuk menggunakan akun Discord, lalu baca dan
                 setujui ketentuan pencatatan data secara transparan.</p>
             </div>
 
-            <div class="relative p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
+            <div class="p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
               <div
-                class="w-8 h-8 rounded-full bg-discord/20 border border-discord/40 text-indigo-300 text-xs font-bold flex items-center justify-center mb-4">
+                class="w-8 h-8 rounded-full bg-clinical/15 border border-clinical/40 text-teal-300 text-xs font-bold flex items-center justify-center mb-4">
                 2</div>
-              <h3 class="text-sm font-semibold text-white">Atur Interval</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Sesuaikan 3 tahap waktu pengingat istirahat dalam
-                menit serta pilih gaya pesan standar atau AI.</p>
+              <h3 class="text-sm font-semibold text-white">Atur Interval &amp; Gaya</h3>
+              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Pilih preset atau sesuaikan 3 tahap waktu
+                pengingat, zona waktu, serta Persona AI pilihanmu.</p>
             </div>
 
-            <div class="relative p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
+            <div class="p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
               <div
-                class="w-8 h-8 rounded-full bg-discord/20 border border-discord/40 text-indigo-300 text-xs font-bold flex items-center justify-center mb-4">
+                class="w-8 h-8 rounded-full bg-clinical/15 border border-clinical/40 text-teal-300 text-xs font-bold flex items-center justify-center mb-4">
                 3</div>
-              <h3 class="text-sm font-semibold text-white">Masuk VC</h3>
+              <h3 class="text-sm font-semibold text-white">Masuk VC di Server Terhubung</h3>
               <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Bergabung ke Voice Channel di server Discord yang
-                terhubung dengan bot N.A.N.A seperti biasa.</p>
+                <strong>sudah memiliki bot N.A.N.A</strong> dengan izin melihat Voice Channel.</p>
             </div>
 
-            <div class="relative p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
+            <div class="p-5 rounded-2xl bg-surface-900/90 border border-slate-800">
               <div
                 class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center mb-4">
                 4</div>
-              <h3 class="text-sm font-semibold text-white">Terima Pengingat &amp; Pantau Riwayat</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Terima notifikasi istirahat via DM Discord dan
+              <h3 class="text-sm font-semibold text-white">Terima Pengingat &amp; Pantau</h3>
+              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Terima pengingat istirahat via DM Discord dan
                 evaluasi analitik kebiasaan VC kamu di dashboard.</p>
+            </div>
+          </div>
+
+          <!-- Prasyarat Penting Banner -->
+          <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3.5">
+            <div
+              class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-amber-200">Prasyarat Penting Agar Bot Bekerja</h3>
+              <p class="mt-1 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                Bot N.A.N.A <strong>hanya dapat memantau durasi dan mengirim pengingat</strong> apabila bot tersebut
+                <strong>sudah bergabung (join) di server Discord kamu</strong> serta <strong>memiliki izin untuk melihat
+                  (View Channel) Voice Channel</strong> yang kamu masuki. Jika kamu masuk Voice Channel di server tanpa
+                bot N.A.N.A atau di channel privat yang tidak dapat dilihat bot, sesi tidak akan tercatat.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Section: Privasi & Transparansi Data -->
-      <section id="privasi-data" class="border-t border-slate-800/70 py-16 sm:py-20">
+      <section id="privasi-data" class="border-t border-slate-800/70 bg-surface-900/30 py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Transparansi</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">Privasi &amp; Transparansi Data
             </h2>
             <p class="mt-2.5 text-sm text-slate-400">Kami hanya mencatat metadata minimal yang benar-benar dibutuhkan
-              agar fitur monitoring durasi dan pengingat bekerja optimal.</p>
+              agar fitur monitoring kesehatan dan pengingat bekerja optimal.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-6 rounded-2xl bg-surface-900/90 border border-slate-800 flex gap-4">
-              <div class="w-10 h-10 rounded-xl bg-discord/15 text-indigo-300 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-clinical/15 text-teal-300 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <ellipse cx="12" cy="5" rx="9" ry="3" />
                   <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
@@ -316,7 +404,8 @@
                 <h3 class="text-sm font-semibold text-white">Masa Retensi Data</h3>
                 <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
                   Riwayat sesi Voice Channel disimpan dengan masa retensi maksimal <strong class="text-slate-200"
-                    data-retention-text>1 tahun (365 hari)</strong> untuk keperluan analitik pribadi dan evaluasi sistem.
+                    data-retention-text>1 tahun (365 hari)</strong> untuk keperluan analitik pribadi dan evaluasi
+                  sistem.
                 </p>
               </div>
             </div>
@@ -331,11 +420,10 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-sm font-semibold text-white">Hak Menarik Persetujuan</h3>
+                <h3 class="text-sm font-semibold text-white">Hak Ekspor &amp; Menarik Persetujuan</h3>
                 <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Kamu berhak menarik persetujuan kapan saja melalui menu <strong class="text-slate-200">Privasi &amp;
-                    Akun</strong> untuk menghentikan pencatatan sekaligus menghapus seluruh riwayat sesimu secara
-                  permanen.
+                  Kamu dapat mengunduh riwayat sesimu (CSV) atau menarik persetujuan kapan saja melalui menu <strong
+                    class="text-slate-200">Privasi &amp; Akun</strong> untuk menghapus seluruh riwayat secara permanen.
                 </p>
               </div>
             </div>
@@ -344,15 +432,35 @@
       </section>
 
       <!-- Section: FAQ Accordion -->
-      <section id="faq" class="border-t border-slate-800/70 bg-surface-900/30 py-16 sm:py-20">
+      <section id="faq" class="border-t border-slate-800/70 py-16 sm:py-20">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
           <div class="text-center mb-10">
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Pertanyaan Umum</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Pertanyaan Umum</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">Frequently Asked Questions</h2>
           </div>
 
           <div id="faq-list" class="space-y-3">
-            <!-- FAQ 1 -->
+            <!-- FAQ 1: Syarat Bot Join Server -->
+            <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
+              <button type="button"
+                class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                <span class="text-sm font-semibold text-slate-100">Kenapa sesi Voice Channel saya belum tercatat? Apa
+                  syarat agar N.A.N.A bekerja?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div
+                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+                N.A.N.A <strong>hanya bekerja</strong> apabila bot N.A.N.A sudah bergabung di server Discord tempat kamu
+                berada <strong>dan</strong> memiliki izin untuk melihat (<em>View Channel</em>) Voice Channel yang kamu
+                masuki. Selain itu, pastikan kamu sudah menyetujui consent di dashboard dan mengaktifkan DM dari anggota
+                server Discord.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
             <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
               <button type="button"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
@@ -370,7 +478,7 @@
               </div>
             </div>
 
-            <!-- FAQ 2 -->
+            <!-- FAQ 3 -->
             <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
               <button type="button"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
@@ -389,7 +497,7 @@
               </div>
             </div>
 
-            <!-- FAQ 3 -->
+            <!-- FAQ 4 -->
             <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
               <button type="button"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
@@ -404,24 +512,6 @@
                 class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
                 Tidak. Dashboard N.A.N.A bersifat privat dan menerapkan Row Level Security (RLS) di database sehingga
                 setiap pengguna hanya dapat melihat dan mengelola riwayat miliknya sendiri.
-              </div>
-            </div>
-
-            <!-- FAQ 4 -->
-            <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
-              <button type="button"
-                class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
-                <span class="text-sm font-semibold text-slate-100">Bisakah saya menonaktifkan pengingat sementara tanpa
-                  menghapus riwayat?</span>
-                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
-                Bisa! Cukup matikan toggle <strong>Aktifkan Reminder</strong> pada tab <em>Pengaturan Reminder</em> lalu
-                simpan. Riwayat durasi dan preferensi intervalmu tetap tersimpan dengan aman.
               </div>
             </div>
 
@@ -443,7 +533,7 @@
               </div>
             </div>
 
-            <!-- FAQ 6: Lore / Inspirasi Nama -->
+            <!-- FAQ 6: Lore -->
             <div class="faq-item rounded-2xl bg-surface-900/90 border border-slate-800 overflow-hidden">
               <button type="button"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
@@ -456,9 +546,8 @@
               <div
                 class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
                 Nama <strong>N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong> terinspirasi dari karakter
-                robot perawat dalam gim <em>Wuthering Waves</em>, yang kemudian diadaptasi menjadi asisten pengingat
-                istirahat otomatis berbasis Discord untuk menemani dan menjaga ritme istirahat pengguna di Voice
-                Channel.
+                robot perawat dalam gim <em>Wuthering Waves</em>, yang diadaptasi menjadi asisten pengingat istirahat
+                otomatis berbasis Discord untuk menjaga kesehatan pengguna di Voice Channel.
               </div>
             </div>
           </div>
@@ -471,7 +560,8 @@
       <div
         class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-        <span class="text-center sm:text-right">Terinspirasi dari karakter robot perawat <em>Wuthering Waves</em> &bull; Diadaptasi untuk Discord</span>
+        <span class="text-center sm:text-right">Terinspirasi dari karakter robot perawat <em>Wuthering Waves</em> &bull;
+          Diadaptasi untuk Discord</span>
       </div>
     </footer>
   </div>
@@ -487,7 +577,7 @@
       <!-- Header -->
       <div class="flex items-start gap-3.5 pb-4 border-b border-slate-800">
         <div
-          class="w-10 h-10 rounded-xl bg-discord/15 border border-discord/30 text-indigo-300 flex items-center justify-center shrink-0">
+          class="w-10 h-10 rounded-xl bg-clinical/15 border border-clinical/30 text-teal-300 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
@@ -516,17 +606,17 @@
             serta waktu masuk dan keluar Voice Channel (tanpa merekam suara).
           </li>
           <li>
-            <strong class="text-slate-200">Tujuan:</strong> Menghitung durasi sesi Voice Channel, menampilkan analitik
-            pribadi, dan mengirim pengingat istirahat otomatis via DM Discord.
+            <strong class="text-slate-200">Cakupan kerja bot:</strong> Sistem hanya mencatat sesi dan mengirim pengingat
+            pada server Discord yang sudah dimasuki bot N.A.N.A serta pada Voice Channel yang dapat dilihat oleh bot.
           </li>
           <li>
             <strong class="text-slate-200">Masa retensi data:</strong> Riwayat sesi disimpan maksimal <strong
-              class="text-slate-200" data-retention-text>1 tahun (365 hari)</strong> dan hanya dapat diakses oleh akun kamu
-            sendiri.
+              class="text-slate-200" data-retention-text>1 tahun (365 hari)</strong> dan hanya dapat diakses oleh akun
+            kamu sendiri.
           </li>
           <li>
-            <strong class="text-slate-200">Hak penarikan persetujuan:</strong> Kamu dapat menarik persetujuan dan
-            menghapus seluruh riwayat data kapan saja melalui tab <em>Privasi &amp; Akun</em>.
+            <strong class="text-slate-200">Hak penarikan persetujuan:</strong> Kamu dapat mengunduh data, menarik
+            persetujuan, dan menghapus seluruh riwayat kapan saja melalui tab <em>Privasi &amp; Akun</em>.
           </li>
         </ul>
       </div>
@@ -536,7 +626,7 @@
         <label
           class="flex items-start gap-3 p-3 rounded-xl bg-surface-850/70 border border-slate-800 hover:border-slate-700 cursor-pointer transition-colors">
           <input id="consent-check-age" type="checkbox"
-            class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-surface-950 text-discord focus:ring-discord cursor-pointer accent-[#5865F2]" />
+            class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-surface-950 cursor-pointer accent-[#14B8A6]" />
           <span class="text-xs sm:text-sm text-slate-200 leading-snug">
             Saya berusia minimal 18 tahun.
           </span>
@@ -545,7 +635,7 @@
         <label
           class="flex items-start gap-3 p-3 rounded-xl bg-surface-850/70 border border-slate-800 hover:border-slate-700 cursor-pointer transition-colors">
           <input id="consent-check-agree" type="checkbox"
-            class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-surface-950 text-discord focus:ring-discord cursor-pointer accent-[#5865F2]" />
+            class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-surface-950 cursor-pointer accent-[#14B8A6]" />
           <span class="text-xs sm:text-sm text-slate-200 leading-snug">
             Saya memahami dan menyetujui pencatatan durasi sesi Voice Channel serta pengiriman pengingat otomatis.
           </span>
@@ -564,7 +654,7 @@
           Tolak &amp; Keluar
         </button>
         <button id="btn-consent-accept" type="button" disabled
-          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-discord hover:bg-discord-hover text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-discord/20 inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-clinical hover:bg-clinical-hover text-slate-950 text-xs sm:text-sm font-bold transition-all shadow-lg shadow-teal-500/20 inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
           <svg id="consent-accept-spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
             <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
@@ -623,16 +713,61 @@
   </div>
 
   <!-- =========================================================
-       5. DASHBOARD VIEW (Setelah Login & Consent Disetujui)
+       5. UNSAVED CHANGES GUARD MODAL
+       ========================================================= -->
+  <div id="unsaved-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-950/85 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="unsaved-modal-title">
+    <div
+      class="w-full max-w-md bg-surface-900 border border-amber-500/40 rounded-2xl p-6 shadow-2xl shadow-black/60 fade-in">
+      <div class="flex items-start gap-3.5">
+        <div
+          class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="unsaved-modal-title" class="text-base font-bold text-white">Pengaturan Belum Disimpan</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Kamu memiliki perubahan di <strong class="text-slate-200">Pengaturan Reminder</strong> yang belum disimpan.
+            Simpan perubahan terlebih dahulu atau batalkan perubahan sebelum berpindah halaman.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-2">
+        <button id="btn-unsaved-save-continue" type="button"
+          class="w-full px-4 py-2.5 rounded-xl bg-clinical hover:bg-clinical-hover text-slate-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          Simpan Perubahan &amp; Lanjutkan
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-unsaved-stay" type="button"
+            class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium transition-colors cursor-pointer">
+            Tetap di Sini
+          </button>
+          <button id="btn-unsaved-discard" type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium transition-colors cursor-pointer">
+            Batalkan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. DASHBOARD VIEW (Setelah Login & Consent Disetujui)
        ========================================================= -->
   <div id="dashboard-view" class="hidden min-h-screen flex flex-col fade-in">
     <!-- Top Navbar -->
-    <header class="sticky top-0 z-30 bg-surface-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <header class="sticky top-0 z-30 bg-surface-950/88 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Left: Brand -->
         <div class="flex items-center gap-3 min-w-0">
           <div
-            class="w-9 h-9 rounded-xl bg-gradient-to-br from-discord to-indigo-500 flex items-center justify-center shrink-0 shadow-md shadow-discord/20">
+            class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shrink-0 shadow-md shadow-teal-500/20">
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -642,7 +777,7 @@
             <div class="flex items-center gap-2">
               <span class="font-bold text-base tracking-tight text-white">N.A.N.A</span>
               <span
-                class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded bg-discord/15 text-indigo-300 border border-discord/25">Beta</span>
+                class="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded bg-clinical/15 text-teal-300 border border-clinical/30">Health</span>
             </div>
             <p class="text-[11px] text-slate-400 truncate hidden md:block">Nightingale Autonomous Nursing Assistant</p>
           </div>
@@ -666,7 +801,7 @@
             <img id="user-avatar" src="" alt="Avatar pengguna"
               class="w-7 h-7 rounded-full object-cover bg-slate-800 hidden" />
             <div id="user-avatar-fallback"
-              class="w-7 h-7 rounded-full bg-discord/25 text-indigo-200 text-xs font-bold flex items-center justify-center">
+              class="w-7 h-7 rounded-full bg-clinical/20 text-teal-200 text-xs font-bold flex items-center justify-center">
               ?
             </div>
             <div class="hidden sm:flex flex-col leading-tight">
@@ -710,6 +845,8 @@
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
             <span>Pengaturan Reminder</span>
+            <span id="nav-unsaved-dot" class="hidden w-2 h-2 rounded-full bg-amber-400"
+              title="Ada perubahan belum disimpan"></span>
           </button>
 
           <button type="button" role="tab" data-tab-target="privacy" aria-selected="false"
@@ -724,7 +861,7 @@
     </header>
 
     <!-- Main Dashboard Container -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6 pb-24">
       <!-- Global Dashboard Error Banner -->
       <div id="dashboard-error"
         class="hidden p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-start gap-3">
@@ -738,31 +875,51 @@
       </div>
 
       <!-- =====================================================
-           TAB 1: RINGKASAN & ANALITIK
+           TAB 1: RINGKASAN & ANALITIK (UPGRADED MULTI-PERIODE)
            ===================================================== -->
       <div id="tab-panel-analytics" class="space-y-6 fade-in">
-        <!-- Greeting -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <!-- Greeting + Multi-Range Period Switcher -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Halo, <span id="greeting-name" class="text-indigo-300">Pengguna</span>
+              Halo, <span id="greeting-name" class="text-teal-300">Pengguna</span>
             </h2>
             <p class="text-sm text-slate-400 mt-0.5">
-              Pantau statistik durasi Voice Channel dan histori aktivitasmu di sini.
+              Pantau tren durasi, pola jam istirahat, dan riwayat Voice Channel kamu.
             </p>
+          </div>
+
+          <!-- Period Filter (7 Hari / 1 Bulan / 3 Bulan / 1 Tahun / Semua) -->
+          <div
+            class="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-900 border border-slate-800 self-start md:self-auto overflow-x-auto max-w-full"
+            role="group" aria-label="Filter Periode Analitik">
+            <button type="button" data-range="7d"
+              class="range-pill is-active px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold whitespace-nowrap transition-all cursor-pointer">7
+              Hari</button>
+            <button type="button" data-range="30d"
+              class="range-pill px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold whitespace-nowrap transition-all cursor-pointer">1
+              Bulan</button>
+            <button type="button" data-range="90d"
+              class="range-pill px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold whitespace-nowrap transition-all cursor-pointer">3
+              Bulan</button>
+            <button type="button" data-range="1y"
+              class="range-pill px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold whitespace-nowrap transition-all cursor-pointer">1
+              Tahun</button>
+            <button type="button" data-range="all"
+              class="range-pill px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold whitespace-nowrap transition-all cursor-pointer">Semua</button>
           </div>
         </div>
 
-        <!-- 4 Summary Stat Cards -->
+        <!-- 4 Summary KPI Cards -->
         <section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Card 1: Total Sesi -->
           <div class="bg-surface-900/90 border border-slate-800 rounded-2xl p-5 flex items-start justify-between">
             <div>
               <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Sesi</p>
               <p id="stat-total-sessions" class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">-</p>
-              <p class="mt-1 text-xs text-slate-500">Sesi VC tercatat</p>
+              <p id="stat-active-days" class="mt-1 text-xs text-slate-500">0 hari aktif</p>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-discord/15 text-indigo-300 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-clinical/15 text-teal-300 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
@@ -777,10 +934,9 @@
             <div>
               <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Durasi VC</p>
               <p id="stat-total-duration" class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">-</p>
-              <p class="mt-1 text-xs text-slate-500">Akumulasi keseluruhan</p>
+              <p id="stat-daily-avg" class="mt-1 text-xs text-slate-500">Rata-rata: 0m / hari aktif</p>
             </div>
-            <div
-              class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
@@ -788,12 +944,12 @@
             </div>
           </div>
 
-          <!-- Card 3: Rata-rata Durasi/Sesi -->
+          <!-- Card 3: Rata-rata & Sesi Terpanjang -->
           <div class="bg-surface-900/90 border border-slate-800 rounded-2xl p-5 flex items-start justify-between">
             <div>
               <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Rata-rata / Sesi</p>
               <p id="stat-avg-duration" class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight">-</p>
-              <p class="mt-1 text-xs text-slate-500">Durasi rata-rata</p>
+              <p id="stat-longest-session" class="mt-1 text-xs text-slate-500">Terpanjang: 0m</p>
             </div>
             <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -819,19 +975,59 @@
           </div>
         </section>
 
-        <!-- Charts Grid (2 Infografik Chart.js) -->
-        <section aria-label="Grafik Analitik" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Chart 1: Bar Chart 7 Hari Terakhir (7 cols) -->
+        <!-- Health Insight Strip (Indikator Ritme Istirahat) -->
+        <section aria-label="Ringkasan Kesehatan Sesi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div
+            class="px-4 py-3 rounded-xl bg-surface-900/80 border border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] text-slate-400">Jam Paling Aktif</p>
+              <p id="insight-peak-hour" class="text-xs sm:text-sm font-mono font-semibold text-teal-300 mt-0.5">-</p>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          </div>
+
+          <div
+            class="px-4 py-3 rounded-xl bg-surface-900/80 border border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] text-slate-400">Hari Paling Aktif</p>
+              <p id="insight-busiest-day" class="text-xs sm:text-sm font-semibold text-slate-100 mt-0.5">-</p>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          </div>
+
+          <div
+            class="px-4 py-3 rounded-xl bg-surface-900/80 border border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] text-slate-400">Sesi Melebihi Batas R1</p>
+              <p id="insight-over-r1" class="text-xs sm:text-sm font-semibold text-amber-300 mt-0.5">0 sesi</p>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </div>
+
+          <div
+            class="px-4 py-3 rounded-xl bg-surface-900/80 border border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] text-slate-400">Sesi Larut Malam (22–05)</p>
+              <p id="insight-late-night" class="text-xs sm:text-sm font-semibold text-rose-300 mt-0.5">0 sesi</p>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          </div>
+        </section>
+
+        <!-- Charts Row 1: Duration Trend + Server Distribution -->
+        <section aria-label="Grafik Tren & Server" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Chart 1: Bar Chart Multi-Periode (7 cols) -->
           <div class="lg:col-span-7 bg-surface-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-base font-semibold text-white">Durasi VC 7 Hari Terakhir</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Total durasi harian berdasarkan waktu masuk sesi (<span id="analytics-weekly-tz" class="font-mono text-slate-300">WITA</span>).</p>
+                <h3 id="trend-chart-title" class="text-base font-semibold text-white">Durasi VC 7 Hari Terakhir</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Total durasi berdasarkan waktu masuk sesi (<span
+                    id="analytics-weekly-tz" class="font-mono text-teal-300">WITA</span>).</p>
               </div>
               <span id="weekly-total-badge"
-                class="px-2.5 py-1 rounded-lg bg-discord/10 border border-discord/25 text-indigo-300 font-mono text-xs shrink-0">0m</span>
+                class="px-2.5 py-1 rounded-lg bg-clinical/10 border border-clinical/30 text-teal-300 font-mono text-xs shrink-0">0m</span>
             </div>
-            <div class="relative flex-1 min-h-[240px]">
+            <div class="relative flex-1 min-h-[250px]">
               <canvas id="chart-weekly-duration"></canvas>
             </div>
           </div>
@@ -840,12 +1036,12 @@
           <div class="lg:col-span-5 bg-surface-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col">
             <div class="mb-4">
               <h3 class="text-base font-semibold text-white">Distribusi per Server</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Proporsi waktu di Voice Channel berdasarkan server Discord.</p>
+              <p class="text-xs text-slate-400 mt-0.5">Proporsi waktu di Voice Channel pada periode terpilih.</p>
             </div>
 
             <div id="server-chart-empty"
               class="hidden flex-1 flex flex-col items-center justify-center py-8 text-center">
-              <p class="text-xs text-slate-500">Belum ada data server untuk ditampilkan.</p>
+              <p class="text-xs text-slate-500">Belum ada data server pada periode ini.</p>
             </div>
 
             <div id="server-chart-content" class="flex-1 flex flex-col justify-between gap-5">
@@ -856,32 +1052,64 @@
               <!-- Top Server List -->
               <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Top Server</p>
-                <div id="top-servers-list" class="space-y-2 max-h-44 overflow-y-auto pr-1">
-                  <!-- Diisi secara dinamis oleh js/app.js -->
-                </div>
+                <div id="top-servers-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- Charts Row 2: Hourly Activity Distribution (Pola Jam Aktif & Begadang) -->
+        <section class="bg-surface-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">Pola Jam Aktif Harian (00:00 – 23:00)</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Membantu melihat jam favorit di Voice Channel serta potensi
+                kebiasaan begadang.</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-sky-400/80"></span> Jam Normal (05–21)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-rose-400/80"></span> Larut Malam (22–04)
+              </span>
+            </div>
+          </div>
+          <div class="relative h-[200px]">
+            <canvas id="chart-hourly-activity"></canvas>
+          </div>
+        </section>
+
         <!-- Sessions History Table -->
         <section class="bg-surface-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="p-5 sm:p-6 pb-4 flex items-center justify-between gap-3 border-b border-slate-800/80">
+          <div
+            class="p-5 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80">
             <div>
               <h3 class="text-base font-semibold text-white">Histori Voice Channel</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Riwayat sesi terbaru dalam zona waktu <span id="analytics-history-tz" class="font-mono text-indigo-300">WITA</span>.</p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Menampilkan riwayat periode terpilih dalam zona waktu <span id="analytics-history-tz"
+                  class="font-mono text-teal-300">WITA</span>.
+              </p>
             </div>
-            <button id="btn-refresh-sessions" type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-surface-850 hover:bg-slate-800 border border-slate-700/70 transition-colors cursor-pointer disabled:opacity-50"
-              title="Muat ulang data histori">
-              <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10" />
-                <polyline points="1 20 1 14 7 14" />
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-              </svg>
-              <span>Refresh</span>
-            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="history-server-filter" aria-label="Filter berdasarkan server"
+                class="rounded-lg bg-surface-950 border border-slate-700/80 focus:border-clinical px-3 py-1.5 text-xs text-slate-200 outline-none cursor-pointer max-w-[180px]">
+                <option value="all">Semua Server</option>
+              </select>
+
+              <button id="btn-refresh-sessions" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-surface-850 hover:bg-slate-800 border border-slate-700/70 transition-colors cursor-pointer disabled:opacity-50"
+                title="Muat ulang data histori">
+                <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10" />
+                  <polyline points="1 20 1 14 7 14" />
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                </svg>
+                <span>Refresh</span>
+              </button>
+            </div>
           </div>
 
           <div class="overflow-x-auto">
@@ -896,10 +1124,18 @@
                   <th class="py-3 px-5 text-right">Durasi</th>
                 </tr>
               </thead>
-              <tbody id="sessions-table-body" class="divide-y divide-slate-800/60 text-sm">
-                <!-- Diisi secara dinamis oleh js/app.js -->
-              </tbody>
+              <tbody id="sessions-table-body" class="divide-y divide-slate-800/60 text-sm"></tbody>
             </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="sessions-pagination"
+            class="hidden px-5 py-3.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-surface-950/30">
+            <span id="sessions-count-label" class="text-xs text-slate-400">Menampilkan 0 dari 0 sesi</span>
+            <button id="btn-load-more-sessions" type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-teal-300 transition-colors cursor-pointer">
+              Tampilkan Lebih Banyak
+            </button>
           </div>
 
           <!-- Empty State -->
@@ -913,9 +1149,10 @@
                 <line x1="8" y1="23" x2="16" y2="23" />
               </svg>
             </div>
-            <p class="text-sm font-medium text-slate-300">Belum ada histori sesi Voice Channel</p>
-            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-              Masuk ke Voice Channel di server Discord yang terhubung dengan N.A.N.A untuk mulai mencatat durasi.
+            <p class="text-sm font-medium text-slate-300">Belum ada histori sesi Voice Channel pada periode ini</p>
+            <p class="text-xs text-slate-500 mt-1.5 max-w-md mx-auto leading-relaxed">
+              Pastikan bot <strong class="text-slate-300">N.A.N.A sudah bergabung di server Discord kamu</strong> dan
+              memiliki izin untuk melihat Voice Channel yang kamu masuki.
             </p>
           </div>
         </section>
@@ -925,13 +1162,35 @@
            TAB 2: PENGATURAN REMINDER
            ===================================================== -->
       <div id="tab-panel-settings" class="hidden fade-in">
+        <!-- Prasyarat Bot Info Strip -->
+        <div
+          class="mb-6 p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-start gap-3 text-xs text-teal-100/90 leading-relaxed">
+          <svg class="w-4 h-4 shrink-0 mt-0.5 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>
+            <strong>Catatan Sistem:</strong> N.A.N.A <strong>hanya bekerja</strong> pada server Discord yang sudah
+            memiliki bot N.A.N.A serta Voice Channel yang dapat dilihat oleh bot. Pastikan juga izin DM dari anggota
+            server Discord kamu aktif.
+          </span>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- LEFT: Settings Form (7 cols) -->
           <section class="lg:col-span-7 bg-surface-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
-            <div class="pb-4 border-b border-slate-800/80">
-              <h2 class="text-lg font-semibold text-white">Pengaturan Reminder</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Konfigurasi interval pengingat istirahat, gaya pesan, zona
-                waktu, dan notifikasi Voice Channel.</p>
+            <div class="pb-4 border-b border-slate-800/80 flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Pengaturan Reminder</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Konfigurasi interval pengingat istirahat, gaya pesan, zona
+                  waktu, dan notifikasi Voice Channel.</p>
+              </div>
+              <span id="settings-dirty-badge"
+                class="hidden px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-semibold shrink-0">
+                Belum disimpan
+              </span>
             </div>
 
             <form id="settings-form" class="mt-5 space-y-6" novalidate>
@@ -959,13 +1218,13 @@
                     Zona Waktu (Timezone)
                   </label>
                   <span id="timezone-abbr-badge"
-                    class="px-2 py-0.5 rounded-md bg-discord/15 border border-discord/30 text-[11px] font-mono text-indigo-300">WITA</span>
+                    class="px-2 py-0.5 rounded-md bg-clinical/15 border border-clinical/30 text-[11px] font-mono text-teal-300">WITA</span>
                 </div>
                 <p class="text-xs text-slate-400">
                   Digunakan untuk tampilan jam histori Voice Channel dan pengelompokan grafik harian.
                 </p>
                 <select id="select-timezone"
-                  class="w-full mt-1 rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 text-sm text-white outline-none transition cursor-pointer">
+                  class="w-full mt-1 rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 text-sm text-white outline-none transition cursor-pointer">
                   <option value="Asia/Jakarta">WIB — Waktu Indonesia Barat (Asia/Jakarta)</option>
                   <option value="Asia/Makassar">WITA — Waktu Indonesia Tengah (Asia/Makassar)</option>
                   <option value="Asia/Jayapura">WIT — Waktu Indonesia Timur (Asia/Jayapura)</option>
@@ -1009,11 +1268,11 @@
                     <label for="input-reminder-1" class="text-xs font-medium text-slate-300">
                       Reminder 1 <span class="text-slate-500">(Pengingat Awal)</span>
                     </label>
-                    <span id="preview-r1" class="text-[11px] font-mono text-indigo-300">1 jam</span>
+                    <span id="preview-r1" class="text-[11px] font-mono text-teal-300">1 jam</span>
                   </div>
                   <div class="relative">
                     <input id="input-reminder-1" type="number" min="1" step="1" required placeholder="60"
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
                     <span
                       class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 pointer-events-none">menit</span>
                   </div>
@@ -1025,11 +1284,11 @@
                     <label for="input-reminder-2" class="text-xs font-medium text-slate-300">
                       Reminder 2 <span class="text-slate-500">(Pengingat Lanjutan)</span>
                     </label>
-                    <span id="preview-r2" class="text-[11px] font-mono text-indigo-300">3 jam</span>
+                    <span id="preview-r2" class="text-[11px] font-mono text-teal-300">3 jam</span>
                   </div>
                   <div class="relative">
                     <input id="input-reminder-2" type="number" min="2" step="1" required placeholder="180"
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
                     <span
                       class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 pointer-events-none">menit</span>
                   </div>
@@ -1041,11 +1300,11 @@
                     <label for="input-reminder-3" class="text-xs font-medium text-slate-300">
                       Reminder 3 <span class="text-slate-500">(Peringatan Istirahat)</span>
                     </label>
-                    <span id="preview-r3" class="text-[11px] font-mono text-indigo-300">5 jam</span>
+                    <span id="preview-r3" class="text-[11px] font-mono text-teal-300">5 jam</span>
                   </div>
                   <div class="relative">
                     <input id="input-reminder-3" type="number" min="3" step="1" required placeholder="300"
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 pr-16 text-sm text-white font-mono outline-none transition" />
                     <span
                       class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 pointer-events-none">menit</span>
                   </div>
@@ -1062,7 +1321,7 @@
                       Gunakan Pesan AI
                     </label>
                     <p class="text-xs text-slate-400 mt-0.5">
-                      Aktifkan untuk memilih Persona AI, atau matikan untuk menulis pesan statis custom.
+                      Aktifkan untuk memilih Persona AI, atau matikan untuk menulis pesan statis sendiri.
                     </p>
                   </div>
                   <label class="toggle-switch shrink-0">
@@ -1074,10 +1333,10 @@
                 <!-- Mode AI ON: 6 Persona AI Cards -->
                 <div id="ai-persona-section" class="hidden space-y-3 fade-in">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-teal-300">
                       Pilih Persona AI
                     </span>
-                    <span class="text-[11px] text-slate-500">Klik untuk melihat preview langsung</span>
+                    <span class="text-[11px] text-slate-500">Klik untuk melihat contoh chat</span>
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1119,18 +1378,14 @@
                   </div>
                 </div>
 
-                <!-- Mode AI OFF: 3 Textarea Pesan Statis Custom -->
+                <!-- Mode AI OFF: 3 Textarea Pesan Statis Custom (Placeholder dibuat sangat opsional/subtle) -->
                 <div id="custom-messages-section" class="space-y-3.5 fade-in">
                   <div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
                       Pesan Statis Custom (Opsional)
                     </span>
-                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                      Gunakan placeholder
-                      <code class="px-1.5 py-0.5 rounded bg-surface-950 border border-slate-700 font-mono text-[11px] text-indigo-300">{user}</code>
-                      dan
-                      <code class="px-1.5 py-0.5 rounded bg-surface-950 border border-slate-700 font-mono text-[11px] text-emerald-300">{menit}</code>.
-                      Jika dikosongkan, sistem akan memakai pesan bawaan.
+                    <p class="text-xs text-slate-400 mt-0.5">
+                      Tulis kalimat pengingat versimu sendiri. Biarkan kosong jika ingin memakai pesan bawaan sistem.
                     </p>
                   </div>
 
@@ -1139,8 +1394,8 @@
                       Pesan Reminder 1
                     </label>
                     <textarea id="input-custom-msg-1" rows="2" maxlength="500"
-                      placeholder="Contoh: Halo {user}, sudah {menit} menit di VC! Yuk minum air dulu."
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
+                      placeholder="Contoh: Waktunya istirahat sebentar, minum air putih dan regangkan bahu."
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
                   </div>
 
                   <div>
@@ -1148,8 +1403,8 @@
                       Pesan Reminder 2
                     </label>
                     <textarea id="input-custom-msg-2" rows="2" maxlength="500"
-                      placeholder="Contoh: Hai {user}, durasi VC sudah {menit} menit. Peregangan sebentar yuk!"
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
+                      placeholder="Contoh: Sudah cukup lama di depan layar, yuk berdiri dan istirahatkan mata."
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
                   </div>
 
                   <div>
@@ -1157,9 +1412,14 @@
                       Pesan Reminder 3
                     </label>
                     <textarea id="input-custom-msg-3" rows="2" maxlength="500"
-                      placeholder="Contoh: {user}, kamu sudah {menit} menit di VC. Saatnya istirahat yang cukup!"
-                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-discord focus:ring-2 focus:ring-discord/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
+                      placeholder="Contoh: Sesi sudah terlalu panjang, segera akhiri dan istirahat yang cukup ya."
+                      class="w-full rounded-xl bg-surface-950 border border-slate-700/80 focus:border-clinical focus:ring-2 focus:ring-clinical/25 px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none transition resize-y"></textarea>
                   </div>
+
+                  <p class="text-[11px] text-slate-500">
+                    Opsional: variabel <span class="font-mono text-slate-400">{user}</span> dan <span
+                      class="font-mono text-slate-400">{menit}</span> tetap didukung jika ingin disisipkan.
+                  </p>
                 </div>
               </div>
 
@@ -1222,8 +1482,7 @@
                   <div
                     class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-surface-850/80 border border-slate-800">
                     <div>
-                      <label for="toggle-notify-screen-share"
-                        class="text-sm font-medium text-slate-100 cursor-pointer">
+                      <label for="toggle-notify-screen-share" class="text-sm font-medium text-slate-100 cursor-pointer">
                         Notifikasi Share Screen (On/Off)
                       </label>
                       <p class="text-xs text-slate-400 mt-0.5">
@@ -1294,9 +1553,9 @@
                 class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs leading-relaxed">
               </div>
 
-              <!-- Submit Button -->
+              <!-- Submit Button (Bawah form) -->
               <button id="btn-save-settings" type="submit"
-                class="w-full py-3 px-4 rounded-xl bg-discord hover:bg-discord-hover active:scale-[0.99] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-discord/15 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                class="w-full py-3 px-4 rounded-xl bg-clinical hover:bg-clinical-hover active:scale-[0.99] text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-teal-500/15 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                 <svg id="btn-save-spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                   <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
@@ -1312,15 +1571,15 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-semibold text-white">Live Preview Pesan Discord</h3>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Simulasi tampilan DM N.A.N.A secara real-time.</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Tampilan DM asli dari bot N.A.N.A secara real-time.</p>
                 </div>
                 <span id="preview-mode-badge"
-                  class="px-2 py-0.5 rounded-md bg-discord/15 border border-discord/30 text-[10px] font-semibold text-indigo-300">
-                  Statis
+                  class="px-2 py-0.5 rounded-md bg-clinical/15 border border-clinical/30 text-[10px] font-semibold text-teal-300">
+                  Chat Biasa
                 </span>
               </div>
 
-              <!-- Switcher: Pesan Reminder vs Contoh Silent DM -->
+              <!-- Switcher: Pesan Reminder (Non-Embed) vs Contoh Silent DM (Embed) -->
               <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surface-950 border border-slate-800">
                 <button type="button" data-preview-mode="reminder"
                   class="preview-tab is-active px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 transition-colors cursor-pointer">
@@ -1328,7 +1587,7 @@
                 </button>
                 <button type="button" data-preview-mode="silent"
                   class="preview-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 transition-colors cursor-pointer">
-                  🔇 Contoh Silent DM
+                  🔇 Silent DM (Embed)
                 </button>
               </div>
 
@@ -1337,7 +1596,7 @@
                 <span class="text-slate-400">Tahap preview:</span>
                 <div class="inline-flex items-center gap-1">
                   <button type="button" data-preview-stage="1"
-                    class="preview-stage-btn px-2 py-0.5 rounded bg-discord/20 text-indigo-200 border border-discord/40 font-mono cursor-pointer">R1</button>
+                    class="preview-stage-btn px-2 py-0.5 rounded bg-clinical/20 text-teal-200 border border-clinical/40 font-mono cursor-pointer">R1</button>
                   <button type="button" data-preview-stage="2"
                     class="preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-slate-400 border border-slate-800 font-mono cursor-pointer">R2</button>
                   <button type="button" data-preview-stage="3"
@@ -1345,19 +1604,19 @@
                 </div>
               </div>
 
-              <!-- Discord Dark Mode Message Mockup (Murni HTML/CSS) -->
+              <!-- Sub-switcher Event Silent DM (Muncul saat mode Silent DM) -->
+              <div id="preview-silent-picker" class="hidden flex flex-wrap gap-1.5">
+                <!-- Diisi dinamis oleh js/app.js dari CONFIG.SILENT_EMBED_EXAMPLES -->
+              </div>
+
+              <!-- Discord Authentic Dark Mode Message Surface -->
               <div class="discord-preview-surface rounded-xl p-4 shadow-inner">
                 <div class="flex items-start gap-3">
-                  <!-- Bot Avatar -->
-                  <div
-                    class="w-10 h-10 rounded-full bg-gradient-to-br from-discord to-indigo-500 flex items-center justify-center shrink-0 shadow-md">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                    </svg>
-                  </div>
+                  <!-- Bot Avatar (nana pfp white 500x500.jpg) -->
+                  <img src="nana%20pfp%20white%20500x500.jpg" alt="N.A.N.A Avatar"
+                    class="w-10 h-10 rounded-full object-cover bg-white shrink-0 shadow" />
 
-                  <!-- Message Body -->
+                  <!-- Message Column -->
                   <div class="min-w-0 flex-1">
                     <!-- Author Line -->
                     <div class="flex flex-wrap items-center gap-1.5 leading-none">
@@ -1369,36 +1628,51 @@
                         </svg>
                         APP
                       </span>
-                      <span id="preview-discord-time" class="text-[11px] text-[#949BA4] ml-0.5">Hari ini pukul 20:00 WITA</span>
+                      <span id="preview-discord-time" class="text-[11px] text-[#949BA4] ml-0.5">Hari ini pukul 20:00
+                        WITA</span>
+                      <!-- Ikon Silent DM kecil khas Discord (lonceng senyap) -->
+                      <span id="preview-silent-bell" class="hidden text-[#949BA4]"
+                        title="Silent Message (tanpa suara notifikasi)">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                          <path d="M18.63 13A17.89 17.89 0 0 1 18 8" />
+                          <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14" />
+                          <path d="M18 8a6 6 0 0 0-9.33-5" />
+                          <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                      </span>
                     </div>
 
-                    <!-- Optional Silent Tag -->
-                    <div id="preview-silent-pill"
-                      class="hidden mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#232428] text-[#B5BAC1] text-[10px] font-medium">
-                      <span>🔇 Pesan Senyap (Tidak memicu notifikasi suara)</span>
-                    </div>
+                    <!-- A) NON-EMBED: Chat Biasa untuk Pesan Reminder (AI & Statis) -->
+                    <p id="preview-plain-message"
+                      class="mt-1.5 text-[13px] text-[#DBDEE1] leading-[1.45] whitespace-pre-line break-words">
+                      Discord User, kamu sudah 60 menit di voice channel.
+                    </p>
 
-                    <!-- Discord Embed Card -->
-                    <div id="preview-embed-card" class="discord-embed-card mt-2 rounded-md p-3.5 space-y-2">
-                      <p id="preview-embed-title" class="text-xs sm:text-[13px] font-semibold text-white">
-                        ⏱️ Pengingat Istirahat — Tahap 1
-                      </p>
-                      <p id="preview-embed-body" class="text-xs text-[#DBDEE1] leading-relaxed whitespace-pre-line">
-                        Halo Discord User, kamu sudah berada di Voice Channel selama 60 menit.
-                      </p>
-                      <div id="preview-embed-meta"
-                        class="pt-1.5 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#949BA4]">
-                        <span id="preview-embed-footer">N.A.N.A &bull; Mode Pesan Standar</span>
-                        <span id="preview-embed-duration" class="font-mono">Durasi: 60 menit</span>
+                    <!-- B) EMBED COMPACT: Hanya untuk Silent DM Status / Log VC (border #5865F2 / 5793266) -->
+                    <div id="preview-embed-box"
+                      class="hidden mt-1.5 inline-block min-w-[210px] max-w-full discord-embed-compact rounded-[4px] px-3.5 py-2.5">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <p id="preview-embed-title" class="text-[13px] font-semibold text-white leading-snug">
+                            🔊 Discord User self unmute
+                          </p>
+                          <p id="preview-embed-desc" class="hidden mt-1.5 text-xs text-[#DBDEE1] leading-snug"></p>
+                        </div>
+                        <div id="preview-embed-thumb"
+                          class="hidden w-12 h-12 rounded-md bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold flex items-center justify-center shrink-0">
+                          VC
+                        </div>
                       </div>
+                      <p id="preview-embed-footer" class="mt-2 text-[11px] text-[#949BA4]">Hari ini pukul 20:00 WITA</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                Preview ini membantu memeriksa gaya bahasa &amp; variabel sebelum kamu klik <strong
-                  class="text-slate-300">Simpan Pengaturan</strong>.
+              <p id="preview-caption" class="text-[11px] text-slate-500 leading-relaxed">
+                Pesan reminder AI &amp; statis dikirim sebagai <strong>chat biasa (non-embed)</strong> agar terasa
+                natural seperti asisten pribadi.
               </p>
             </div>
           </aside>
@@ -1442,7 +1716,8 @@
 
             <div class="p-4 rounded-xl bg-surface-850/70 border border-slate-800">
               <dt class="text-xs text-slate-400">Masa Retensi Data</dt>
-              <dd id="privacy-retention" class="mt-1 font-medium text-slate-100" data-retention-text>1 tahun (365 hari)</dd>
+              <dd id="privacy-retention" class="mt-1 font-medium text-slate-100" data-retention-text>1 tahun (365 hari)
+              </dd>
             </div>
           </dl>
 
@@ -1459,13 +1734,14 @@
               <h3 class="text-base font-semibold text-white">Ekspor Data Pribadi</h3>
               <p class="mt-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
                 Unduh salinan seluruh riwayat sesi Voice Channel milikmu dalam format <strong
-                  class="text-slate-200">.csv</strong> (<span class="font-mono text-[11px] text-slate-300">tanggal, server, jam_masuk, jam_keluar, durasi_menit</span>) langsung dari browser.
+                  class="text-slate-200">.csv</strong> (<span class="font-mono text-[11px] text-slate-300">tanggal,
+                  server, jam_masuk, jam_keluar, durasi_menit</span>) langsung dari browser.
               </p>
             </div>
             <button id="btn-export-csv" type="button"
-              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-850 hover:bg-discord/20 border border-slate-700 hover:border-discord/50 text-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
-              <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-850 hover:bg-clinical/15 border border-slate-700 hover:border-clinical/50 text-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              <svg class="w-4 h-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
@@ -1510,12 +1786,39 @@
       </div>
     </main>
 
+    <!-- Floating Sticky Save Bar (Muncul otomatis saat ada perubahan belum disimpan di Pengaturan) -->
+    <div id="floating-save-bar" class="hidden fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none">
+      <div id="floating-save-card"
+        class="pointer-events-auto max-w-3xl mx-auto rounded-2xl bg-surface-900/95 backdrop-blur-md border border-teal-500/45 shadow-2xl shadow-black/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 save-bar-slide">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span class="text-xs sm:text-sm font-medium text-slate-100">
+            Ada perubahan pengaturan yang belum disimpan.
+          </span>
+        </div>
+        <div class="flex items-center justify-end gap-2 shrink-0">
+          <button id="btn-floating-reset" type="button"
+            class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-colors cursor-pointer">
+            Batalkan
+          </button>
+          <button id="btn-floating-save" type="button"
+            class="px-4 py-2 rounded-xl bg-clinical hover:bg-clinical-hover text-slate-950 text-xs sm:text-sm font-bold transition-all shadow-md shadow-teal-500/20 inline-flex items-center gap-2 cursor-pointer disabled:opacity-60">
+            <svg id="btn-floating-spinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+            </svg>
+            <span id="btn-floating-save-text">Simpan Perubahan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Dashboard Footer -->
     <footer class="border-t border-slate-800/60 py-4 mt-8">
       <div
         class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-        <span>Beta Dashboard &bull; Powered by Supabase &amp; n8n</span>
+        <span>Voice Channel Health Dashboard &bull; Powered by Supabase &amp; n8n</span>
       </div>
     </footer>
   </div>

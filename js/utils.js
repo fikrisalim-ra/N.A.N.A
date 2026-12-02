@@ -1,30 +1,22 @@
 /**
  * N.A.N.A Utility Functions
- * Fungsi bantu untuk formatting waktu (berbasis timezone), durasi, analitik, validasi, avatar, & ekspor CSV.
+ * Formatting waktu berbasis timezone, durasi, analitik multi-periode (7H/1B/3B/1T/Semua),
+ * metrik kesehatan, pola jam aktif 24 jam, validasi, avatar server, & ekspor CSV.
  */
 window.NANA = window.NANA || {};
 
 window.NANA.Utils = {
-  /**
-   * Pastikan timezone valid; fallback ke Asia/Makassar (WITA).
-   */
   resolveTimezone(tz) {
     const map = window.NANA.CONFIG?.TIMEZONES || {};
     if (tz && map[tz]) return tz;
     return window.NANA.CONFIG?.DEFAULT_TIMEZONE || 'Asia/Makassar';
   },
 
-  /**
-   * Ambil singkatan zona waktu (WIB / WITA / WIT).
-   */
   getTimezoneAbbr(tz) {
     const resolved = this.resolveTimezone(tz);
     return window.NANA.CONFIG?.TIMEZONES?.[resolved]?.abbr || 'WITA';
   },
 
-  /**
-   * Format durasi dari milidetik menjadi teks mudah dibaca (contoh: "2j 15m", "45m", "30d").
-   */
   formatDurationMs(ms) {
     if (!Number.isFinite(ms) || ms < 0) return '0m';
 
@@ -46,9 +38,6 @@ window.NANA.Utils = {
     return parts.join(' ');
   },
 
-  /**
-   * Format angka menit menjadi teks ringkas (contoh: 95 -> "1j 35m", 45 -> "45m").
-   */
   formatMinutesShort(minutes) {
     const val = Math.round(Number(minutes) || 0);
     if (val <= 0) return '0m';
@@ -59,9 +48,6 @@ window.NANA.Utils = {
     return `${hours}j ${rem}m`;
   },
 
-  /**
-   * Format angka menit untuk preview input reminder (contoh: 60 -> "1 jam", 90 -> "1 jam 30 mnt").
-   */
   formatMinutesPreview(minutes) {
     const val = Number(minutes);
     if (!Number.isFinite(val) || val <= 0) return '—';
@@ -74,9 +60,6 @@ window.NANA.Utils = {
     return `${hours} jam ${rem} mnt`;
   },
 
-  /**
-   * Format ISO timestamp menjadi Tanggal lokal Indonesia sesuai timezone user (contoh: "26 Nov 2026").
-   */
   formatDate(isoString, timeZone) {
     if (!isoString) return '-';
     const date = new Date(isoString);
@@ -91,9 +74,6 @@ window.NANA.Utils = {
     });
   },
 
-  /**
-   * Format ISO timestamp menjadi Tanggal & Waktu lengkap sesuai timezone user.
-   */
   formatDateTime(isoString, timeZone) {
     if (!isoString) return '-';
     const date = new Date(isoString);
@@ -117,9 +97,6 @@ window.NANA.Utils = {
     return `${datePart}, ${timePart} ${abbr}`;
   },
 
-  /**
-   * Format ISO timestamp menjadi Jam sesuai timezone user (contoh: "21:30" atau "21:30 WITA").
-   */
   formatTime(isoString, timeZone, includeTzAbbr = false) {
     if (!isoString) return '-';
     const date = new Date(isoString);
@@ -136,28 +113,36 @@ window.NANA.Utils = {
     return includeTzAbbr ? `${formatted} ${this.getTimezoneAbbr(tz)}` : formatted;
   },
 
-  /**
-   * Kunci tanggal YYYY-MM-DD sesuai timezone target.
-   */
-  getDateKeyInTimezone(dateObj, timeZone) {
+  getDatePartsInTimezone(dateObj, timeZone) {
     const tz = this.resolveTimezone(timeZone);
     const parts = new Intl.DateTimeFormat('en-CA', {
       timeZone: tz,
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
+      hour: '2-digit',
+      hourCycle: 'h23',
     }).formatToParts(dateObj);
 
-    const y = parts.find((p) => p.type === 'year')?.value;
-    const m = parts.find((p) => p.type === 'month')?.value;
-    const d = parts.find((p) => p.type === 'day')?.value;
-    return `${y}-${m}-${d}`;
+    const get = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
+    return {
+      year: get('year'),
+      month: get('month'),
+      day: get('day'),
+      hour: get('hour') % 24,
+    };
   },
 
-  /**
-   * Hitung durasi sesi dalam milidetik.
-   * Jika left_at null (masih di VC), hitung dari joined_at sampai waktu sekarang.
-   */
+  getDateKeyInTimezone(dateObj, timeZone) {
+    const p = this.getDatePartsInTimezone(dateObj, timeZone);
+    return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+  },
+
+  getMonthKeyInTimezone(dateObj, timeZone) {
+    const p = this.getDatePartsInTimezone(dateObj, timeZone);
+    return `${p.year}-${String(p.month).padStart(2, '0')}`;
+  },
+
   getSessionDurationMs(session) {
     if (!session || !session.joined_at) return 0;
     const start = new Date(session.joined_at).getTime();
@@ -166,9 +151,6 @@ window.NANA.Utils = {
     return Math.max(0, end - start);
   },
 
-  /**
-   * Validasi nilai input Reminder 1, 2, dan 3.
-   */
   validateReminderInputs(rawR1, rawR2, rawR3) {
     const r1 = Number(rawR1);
     const r2 = Number(rawR2);
@@ -204,9 +186,6 @@ window.NANA.Utils = {
     };
   },
 
-  /**
-   * Ambil inisial nama untuk fallback avatar.
-   */
   getInitials(name) {
     if (!name) return '?';
     const cleaned = String(name).trim();
@@ -216,9 +195,6 @@ window.NANA.Utils = {
     return (parts[0][0] + parts[1][0]).toUpperCase();
   },
 
-  /**
-   * Nama tampilan server: gunakan guild_name, fallback ke guild_id jika null/kosong.
-   */
   getServerDisplayName(session) {
     if (session?.guild_name && String(session.guild_name).trim()) {
       return String(session.guild_name).trim();
@@ -229,17 +205,14 @@ window.NANA.Utils = {
     return 'Server Tidak Diketahui';
   },
 
-  /**
-   * Warna deterministik untuk avatar inisial bulat server saat guild_icon_url kosong.
-   */
   getAvatarColorClass(seed) {
     const palette = [
-      'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+      'bg-teal-500/20 text-teal-300 border-teal-500/30',
+      'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
       'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
       'bg-sky-500/20 text-sky-300 border-sky-500/30',
+      'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
       'bg-amber-500/20 text-amber-300 border-amber-500/30',
-      'bg-violet-500/20 text-violet-300 border-violet-500/30',
-      'bg-rose-500/20 text-rose-300 border-rose-500/30',
     ];
     const str = String(seed || 'server');
     let hash = 0;
@@ -249,9 +222,6 @@ window.NANA.Utils = {
     return palette[Math.abs(hash) % palette.length];
   },
 
-  /**
-   * Buat elemen DOM ikon server bulat (guild_icon_url atau fallback avatar inisial bulat).
-   */
   createServerAvatarElement(name, iconUrl, sizeClass = 'w-7 h-7 text-[10px]') {
     const wrapper = document.createElement('div');
     wrapper.className = `${sizeClass} rounded-full shrink-0 overflow-hidden flex items-center justify-center border ${this.getAvatarColorClass(name)} font-bold select-none`;
@@ -276,42 +246,140 @@ window.NANA.Utils = {
   },
 
   /**
-   * Hitung total durasi VC per hari selama 7 hari terakhir (dalam menit) sesuai timezone user.
+   * Filter array voice_sessions berdasarkan rentang periode (7d, 30d, 90d, 1y, all) sesuai timezone user.
    */
-  buildLast7DaysStats(sessions, timeZone) {
+  filterSessionsByRange(sessions, rangeKey, timeZone) {
+    if (!Array.isArray(sessions) || sessions.length === 0) return [];
+    if (rangeKey === 'all') return sessions.slice();
+
     const tz = this.resolveTimezone(timeZone);
+    const nowParts = this.getDatePartsInTimezone(new Date(), tz);
+    let cutoffDateKey = null;
+
+    if (rangeKey === '7d' || rangeKey === '30d' || rangeKey === '90d') {
+      const days = rangeKey === '7d' ? 6 : rangeKey === '30d' ? 29 : 89;
+      const ref = new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day - days, 12, 0, 0));
+      cutoffDateKey = this.getDateKeyInTimezone(ref, tz);
+    } else if (rangeKey === '1y') {
+      const ref = new Date(Date.UTC(nowParts.year, nowParts.month - 12, 1, 12, 0, 0));
+      cutoffDateKey = this.getDateKeyInTimezone(ref, tz);
+    }
+
+    if (!cutoffDateKey) return sessions.slice();
+
+    return sessions.filter((s) => {
+      if (!s.joined_at) return false;
+      const d = new Date(s.joined_at);
+      if (Number.isNaN(d.getTime())) return false;
+      return this.getDateKeyInTimezone(d, tz) >= cutoffDateKey;
+    });
+  },
+
+  /**
+   * Bangun bucket tren durasi sesuai rentang periode:
+   * - 7d  -> 7 batang harian
+   * - 30d -> 30 batang harian
+   * - 90d -> 13 batang mingguan (7 hari per bucket)
+   * - 1y  -> 12 batang bulanan
+   * - all -> bulanan dari bulan paling awal hingga bulan ini (min 6 bulan)
+   */
+  buildDurationTrendStats(sessions, rangeKey, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
+    const nowParts = this.getDatePartsInTimezone(new Date(), tz);
     const buckets = [];
     const bucketMap = new Map();
 
-    // Tentukan tanggal "hari ini" menurut zona waktu target
-    const todayKey = this.getDateKeyInTimezone(new Date(), tz);
-    const [ty, tm, td] = todayKey.split('-').map(Number);
+    if (rangeKey === '7d' || rangeKey === '30d') {
+      const totalDays = rangeKey === '7d' ? 7 : 30;
+      for (let i = totalDays - 1; i >= 0; i--) {
+        const refUtc = new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day - i, 12, 0, 0));
+        const key = this.getDateKeyInTimezone(refUtc, tz);
+        const label =
+          i === 0
+            ? 'Hari ini'
+            : rangeKey === '7d'
+            ? refUtc.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', timeZone: tz })
+            : refUtc.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: tz });
+        const entry = { key, label, durationMs: 0, minutes: 0, sessions: 0 };
+        buckets.push(entry);
+        bucketMap.set(key, entry);
+      }
 
-    for (let i = 6; i >= 0; i--) {
-      // Gunakan jam 12:00 UTC pada tanggal kalender target agar tidak pernah tergeser DST/offset
-      const refUtc = new Date(Date.UTC(ty, tm - 1, td - i, 12, 0, 0));
-      const key = this.getDateKeyInTimezone(refUtc, tz);
-      const label =
-        i === 0
-          ? 'Hari ini'
-          : refUtc.toLocaleDateString('id-ID', {
-              weekday: 'short',
-              day: 'numeric',
-              timeZone: tz,
-            });
-      const entry = { key, label, durationMs: 0, minutes: 0 };
-      buckets.push(entry);
-      bucketMap.set(key, entry);
-    }
+      for (const s of sessions || []) {
+        if (!s.joined_at) continue;
+        const d = new Date(s.joined_at);
+        if (Number.isNaN(d.getTime())) continue;
+        const bucket = bucketMap.get(this.getDateKeyInTimezone(d, tz));
+        if (bucket) {
+          bucket.durationMs += this.getSessionDurationMs(s);
+          bucket.sessions += 1;
+        }
+      }
+    } else if (rangeKey === '90d') {
+      // 13 minggu (91 hari)
+      const numWeeks = 13;
+      const startDayOffset = numWeeks * 7 - 1;
+      for (let w = 0; w < numWeeks; w++) {
+        const offsetStart = startDayOffset - w * 7;
+        const offsetEnd = Math.max(0, offsetStart - 6);
+        const startUtc = new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day - offsetStart, 12, 0, 0));
+        const endUtc = new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day - offsetEnd, 12, 0, 0));
+        const startKey = this.getDateKeyInTimezone(startUtc, tz);
+        const endKey = this.getDateKeyInTimezone(endUtc, tz);
+        const label = startUtc.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: tz });
+        buckets.push({ startKey, endKey, label, durationMs: 0, minutes: 0, sessions: 0 });
+      }
 
-    for (const s of sessions || []) {
-      if (!s.joined_at) continue;
-      const joinedDate = new Date(s.joined_at);
-      if (Number.isNaN(joinedDate.getTime())) continue;
-      const key = this.getDateKeyInTimezone(joinedDate, tz);
-      const bucket = bucketMap.get(key);
-      if (bucket) {
-        bucket.durationMs += this.getSessionDurationMs(s);
+      for (const s of sessions || []) {
+        if (!s.joined_at) continue;
+        const d = new Date(s.joined_at);
+        if (Number.isNaN(d.getTime())) continue;
+        const dk = this.getDateKeyInTimezone(d, tz);
+        const bucket = buckets.find((b) => dk >= b.startKey && dk <= b.endKey);
+        if (bucket) {
+          bucket.durationMs += this.getSessionDurationMs(s);
+          bucket.sessions += 1;
+        }
+      }
+    } else {
+      // '1y' (12 bulan terakhir) atau 'all' (bulanan dari data paling awal hingga bulan ini)
+      let monthsCount = 12;
+      if (rangeKey === 'all' && sessions && sessions.length > 0) {
+        let earliestKey = this.getMonthKeyInTimezone(new Date(), tz);
+        for (const s of sessions) {
+          if (!s.joined_at) continue;
+          const d = new Date(s.joined_at);
+          if (Number.isNaN(d.getTime())) continue;
+          const mk = this.getMonthKeyInTimezone(d, tz);
+          if (mk < earliestKey) earliestKey = mk;
+        }
+        const [ey, em] = earliestKey.split('-').map(Number);
+        const diffMonths = (nowParts.year - ey) * 12 + (nowParts.month - em) + 1;
+        monthsCount = Math.min(24, Math.max(6, diffMonths));
+      }
+
+      for (let i = monthsCount - 1; i >= 0; i--) {
+        const refUtc = new Date(Date.UTC(nowParts.year, nowParts.month - 1 - i, 15, 12, 0, 0));
+        const key = this.getMonthKeyInTimezone(refUtc, tz);
+        const label = refUtc.toLocaleDateString('id-ID', {
+          month: 'short',
+          year: '2-digit',
+          timeZone: tz,
+        });
+        const entry = { key, label, durationMs: 0, minutes: 0, sessions: 0 };
+        buckets.push(entry);
+        bucketMap.set(key, entry);
+      }
+
+      for (const s of sessions || []) {
+        if (!s.joined_at) continue;
+        const d = new Date(s.joined_at);
+        if (Number.isNaN(d.getTime())) continue;
+        const bucket = bucketMap.get(this.getMonthKeyInTimezone(d, tz));
+        if (bucket) {
+          bucket.durationMs += this.getSessionDurationMs(s);
+          bucket.sessions += 1;
+        }
       }
     }
 
@@ -323,8 +391,112 @@ window.NANA.Utils = {
   },
 
   /**
-   * Agregasi total durasi berdasarkan Server (guild_id), urut dari yang terbesar.
+   * Distribusi jam aktif harian (00:00 - 23:00) berdasarkan jam masuk sesi pada timezone user.
    */
+  buildHourlyActivityStats(sessions, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
+    const hours = Array.from({ length: 24 }, (_, h) => ({
+      hour: h,
+      label: `${String(h).padStart(2, '0')}:00`,
+      durationMs: 0,
+      minutes: 0,
+      sessions: 0,
+      isLateNight: h >= 22 || h <= 4,
+    }));
+
+    let lateNightSessions = 0;
+
+    for (const s of sessions || []) {
+      if (!s.joined_at) continue;
+      const d = new Date(s.joined_at);
+      if (Number.isNaN(d.getTime())) continue;
+      const { hour } = this.getDatePartsInTimezone(d, tz);
+      const bucket = hours[hour];
+      if (bucket) {
+        bucket.durationMs += this.getSessionDurationMs(s);
+        bucket.sessions += 1;
+        if (bucket.isLateNight) lateNightSessions += 1;
+      }
+    }
+
+    let peakBucket = null;
+    for (const h of hours) {
+      h.minutes = Math.round((h.durationMs / 60000) * 10) / 10;
+      if (h.durationMs > 0 && (!peakBucket || h.durationMs > peakBucket.durationMs)) {
+        peakBucket = h;
+      }
+    }
+
+    const peakRangeLabel = peakBucket
+      ? `${String(peakBucket.hour).padStart(2, '0')}:00 – ${String((peakBucket.hour + 1) % 24).padStart(2, '0')}:00`
+      : '-';
+
+    return {
+      hours,
+      peakRangeLabel,
+      lateNightSessions,
+    };
+  },
+
+  /**
+   * Metrik kesehatan & ringkasan untuk periode terpilih.
+   */
+  buildHealthMetrics(sessions, reminder1Minutes, timeZone) {
+    const tz = this.resolveTimezone(timeZone);
+    const list = sessions || [];
+    const totalSessions = list.length;
+    const r1Ms = (Number(reminder1Minutes) > 0 ? Number(reminder1Minutes) : 60) * 60000;
+
+    let totalDurationMs = 0;
+    let longestSessionMs = 0;
+    let overR1Count = 0;
+    const activeDayKeys = new Set();
+    const weekdayDuration = new Map();
+
+    for (const s of list) {
+      const dur = this.getSessionDurationMs(s);
+      totalDurationMs += dur;
+      if (dur > longestSessionMs) longestSessionMs = dur;
+      if (dur >= r1Ms) overR1Count += 1;
+
+      if (s.joined_at) {
+        const d = new Date(s.joined_at);
+        if (!Number.isNaN(d.getTime())) {
+          activeDayKeys.add(this.getDateKeyInTimezone(d, tz));
+          const dayName = d.toLocaleDateString('id-ID', { weekday: 'long', timeZone: tz });
+          weekdayDuration.set(dayName, (weekdayDuration.get(dayName) || 0) + dur);
+        }
+      }
+    }
+
+    const activeDaysCount = activeDayKeys.size;
+    const avgSessionMs = totalSessions > 0 ? Math.floor(totalDurationMs / totalSessions) : 0;
+    const avgPerActiveDayMs = activeDaysCount > 0 ? Math.floor(totalDurationMs / activeDaysCount) : 0;
+    const healthyPct =
+      totalSessions > 0 ? Math.round(((totalSessions - overR1Count) / totalSessions) * 100) : 100;
+
+    let busiestDay = '-';
+    let maxDayDur = 0;
+    for (const [dayName, dur] of weekdayDuration.entries()) {
+      if (dur > maxDayDur) {
+        maxDayDur = dur;
+        busiestDay = dayName;
+      }
+    }
+
+    return {
+      totalSessions,
+      totalDurationMs,
+      avgSessionMs,
+      avgPerActiveDayMs,
+      longestSessionMs,
+      activeDaysCount,
+      overR1Count,
+      healthyPct,
+      busiestDay,
+    };
+  },
+
   buildServerStats(sessions) {
     const serverMap = new Map();
     let grandTotalMs = 0;
@@ -372,18 +544,12 @@ window.NANA.Utils = {
     };
   },
 
-  /**
-   * Ganti placeholder {user} dan {menit} pada template pesan reminder.
-   */
   renderTemplateText(template, username, minutes) {
     return String(template || '')
       .replace(/\{user\}/gi, username || 'Discord User')
       .replace(/\{menit\}/gi, String(minutes || 60));
   },
 
-  /**
-   * Escape satu sel CSV sesuai RFC 4180.
-   */
   escapeCsvCell(value) {
     const str = value === null || value === undefined ? '' : String(value);
     if (/[",\n\r]/.test(str)) {
@@ -392,10 +558,6 @@ window.NANA.Utils = {
     return str;
   },
 
-  /**
-   * Ekspor seluruh data voice_sessions user menjadi file .csv langsung di browser.
-   * Kolom: tanggal, server, jam_masuk, jam_keluar, durasi_menit
-   */
   exportSessionsToCsv(sessions, timeZone) {
     const tz = this.resolveTimezone(timeZone);
     const headers = ['tanggal', 'server', 'jam_masuk', 'jam_keluar', 'durasi_menit'];
@@ -415,7 +577,6 @@ window.NANA.Utils = {
       );
     }
 
-    // Tambahkan UTF-8 BOM agar dibuka rapi di Excel
     const csvContent = '\uFEFF' + rows.join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
