@@ -1,10 +1,10 @@
 /**
  * N.A.N.A Analytics Charts Module (Chart.js v4)
- * Tema Clinical Health-Tech Dark Mode (Medical Teal, Cyan, Emerald, Amber/Rose).
+ * Palet Low Eye-Strain Dark Charcoal + Desaturated Mint/Teal (#2D6A5B).
  * Merender:
  * 1) Bar Chart Tren Durasi (7H / 1B / 3B / 1T / Semua)
- * 2) Doughnut Chart Distribusi per Server
- * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00, menyorot jam begadang)
+ * 2) Doughnut Chart Distribusi per Server (cincin tipis & muted)
+ * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00)
  */
 window.NANA = window.NANA || {};
 
@@ -15,15 +15,16 @@ window.NANA = window.NANA || {};
   let serverChartInstance = null;
   let hourlyChartInstance = null;
 
+  // Palet desaturated yang tenang di mata pada background charcoal #141718
   const SERVER_COLORS = [
-    '#14B8A6', // Medical Teal
-    '#38BDF8', // Clinical Sky
-    '#5865F2', // Discord Blurple
-    '#10B981', // Emerald
-    '#F59E0B', // Amber
-    '#FB7185', // Soft Rose
-    '#A78BFA', // Violet
-    '#64748B', // Slate
+    '#2F7A6A', // Muted Teal
+    '#3B6E8C', // Muted Steel Blue
+    '#5260A8', // Muted Indigo
+    '#4A7C59', // Muted Sage
+    '#9A7B4F', // Muted Ochre
+    '#8C4F5C', // Muted Rose
+    '#6B5B8C', // Muted Violet
+    '#525B63', // Muted Slate
   ];
 
   window.NANA.Charts = {
@@ -39,7 +40,7 @@ window.NANA = window.NANA || {};
 
       const labels = buckets.map((b) => b.label);
       const dataMinutes = buckets.map((b) => b.minutes);
-      const maxThickness = buckets.length > 20 ? 14 : buckets.length > 10 ? 24 : 38;
+      const maxThickness = buckets.length > 20 ? 14 : buckets.length > 10 ? 22 : 34;
 
       if (trendChartInstance) {
         trendChartInstance.data.labels = labels;
@@ -58,11 +59,11 @@ window.NANA = window.NANA || {};
             {
               label: 'Durasi VC',
               data: dataMinutes,
-              backgroundColor: 'rgba(20, 184, 166, 0.72)',
-              hoverBackgroundColor: '#2DD4BF',
-              borderColor: '#2DD4BF',
+              backgroundColor: '#2A6F68',
+              hoverBackgroundColor: '#3A8B82',
+              borderColor: 'rgba(45, 212, 191, 0.25)',
               borderWidth: 1,
-              borderRadius: 6,
+              borderRadius: 4,
               borderSkipped: false,
               maxBarThickness: maxThickness,
             },
@@ -71,17 +72,17 @@ window.NANA = window.NANA || {};
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: animate ? { duration: 420 } : false,
+          animation: animate ? { duration: 380 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0B1320',
-              titleColor: '#F8FAFC',
-              bodyColor: '#CBD5E1',
-              borderColor: '#1E293B',
+              backgroundColor: '#1A1E20',
+              titleColor: '#E5E7EB',
+              bodyColor: '#9CA3AF',
+              borderColor: 'rgba(255, 255, 255, 0.1)',
               borderWidth: 1,
               padding: 10,
-              cornerRadius: 10,
+              cornerRadius: 8,
               displayColors: false,
               callbacks: {
                 label(context) {
@@ -96,7 +97,7 @@ window.NANA = window.NANA || {};
               grid: { display: false },
               border: { display: false },
               ticks: {
-                color: '#94A3B8',
+                color: '#8B949E',
                 autoSkip: true,
                 maxTicksLimit: 10,
                 font: { family: '"Plus Jakarta Sans", sans-serif', size: 11 },
@@ -105,10 +106,10 @@ window.NANA = window.NANA || {};
             y: {
               beginAtZero: true,
               suggestedMax: 60,
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
               border: { display: false },
               ticks: {
-                color: '#94A3B8',
+                color: '#8B949E',
                 font: { family: '"JetBrains Mono", monospace', size: 11 },
                 callback(value) {
                   return Utils.formatMinutesShort(value);
@@ -121,7 +122,7 @@ window.NANA = window.NANA || {};
     },
 
     /**
-     * 2) Doughnut Chart Distribusi Durasi per Server.
+     * 2) Doughnut Chart Distribusi Durasi per Server (cincin tipis 76%).
      */
     renderServerDoughnutChart(canvasEl, servers, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
@@ -161,27 +162,27 @@ window.NANA = window.NANA || {};
             {
               data: dataMinutes,
               backgroundColor: bgColors,
-              borderColor: '#0F1724',
+              borderColor: '#141718',
               borderWidth: 2,
-              hoverOffset: 6,
+              hoverOffset: 4,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '66%',
-          animation: animate ? { duration: 420 } : false,
+          cutout: '76%',
+          animation: animate ? { duration: 380 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0B1320',
-              titleColor: '#F8FAFC',
-              bodyColor: '#CBD5E1',
-              borderColor: '#1E293B',
+              backgroundColor: '#1A1E20',
+              titleColor: '#E5E7EB',
+              bodyColor: '#9CA3AF',
+              borderColor: 'rgba(255, 255, 255, 0.1)',
               borderWidth: 1,
               padding: 10,
-              cornerRadius: 10,
+              cornerRadius: 8,
               callbacks: {
                 label(context) {
                   const items = context.chart.$rawItems || chartItems;
@@ -201,17 +202,15 @@ window.NANA = window.NANA || {};
 
     /**
      * 3) Bar Chart Pola Jam Aktif Harian (00:00 - 23:00).
-     * Jam larut malam (22:00 - 04:59) ditandai dengan warna Soft Rose agar mudah memantau pola begadang.
+     * Jam normal memakai muted teal (#2D6A5B), jam larut malam memakai muted rose (#7F444E).
      */
     renderHourlyActivityChart(canvasEl, hourBuckets, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
 
       const labels = hourBuckets.map((h) => h.label);
       const dataMinutes = hourBuckets.map((h) => h.minutes);
-      const bgColors = hourBuckets.map((h) =>
-        h.isLateNight ? 'rgba(251, 113, 133, 0.72)' : 'rgba(56, 189, 248, 0.72)'
-      );
-      const hoverColors = hourBuckets.map((h) => (h.isLateNight ? '#FB7185' : '#38BDF8'));
+      const bgColors = hourBuckets.map((h) => (h.isLateNight ? '#7F444E' : '#2D6A5B'));
+      const hoverColors = hourBuckets.map((h) => (h.isLateNight ? '#A15865' : '#3C8876'));
 
       if (hourlyChartInstance) {
         hourlyChartInstance.data.labels = labels;
@@ -233,26 +232,26 @@ window.NANA = window.NANA || {};
               data: dataMinutes,
               backgroundColor: bgColors,
               hoverBackgroundColor: hoverColors,
-              borderRadius: 5,
+              borderRadius: 4,
               borderSkipped: false,
-              maxBarThickness: 22,
+              maxBarThickness: 20,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: animate ? { duration: 420 } : false,
+          animation: animate ? { duration: 380 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0B1320',
-              titleColor: '#F8FAFC',
-              bodyColor: '#CBD5E1',
-              borderColor: '#1E293B',
+              backgroundColor: '#1A1E20',
+              titleColor: '#E5E7EB',
+              bodyColor: '#9CA3AF',
+              borderColor: 'rgba(255, 255, 255, 0.1)',
               borderWidth: 1,
               padding: 10,
-              cornerRadius: 10,
+              cornerRadius: 8,
               displayColors: false,
               callbacks: {
                 title(items) {
@@ -273,7 +272,7 @@ window.NANA = window.NANA || {};
               grid: { display: false },
               border: { display: false },
               ticks: {
-                color: '#94A3B8',
+                color: '#8B949E',
                 autoSkip: true,
                 maxTicksLimit: 12,
                 font: { family: '"JetBrains Mono", monospace', size: 10 },
@@ -282,10 +281,10 @@ window.NANA = window.NANA || {};
             y: {
               beginAtZero: true,
               suggestedMax: 30,
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
               border: { display: false },
               ticks: {
-                color: '#94A3B8',
+                color: '#8B949E',
                 font: { family: '"JetBrains Mono", monospace', size: 10 },
                 callback(value) {
                   return Utils.formatMinutesShort(value);

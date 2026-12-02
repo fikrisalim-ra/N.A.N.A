@@ -75,13 +75,16 @@ window.NANA = window.NANA || {};
         user?.identities?.find((id) => id.provider === 'discord')?.id ||
         null;
 
-      const username = meta.full_name || meta.name || 'Discord User';
-
-      const displayName =
+      // Utamakan global_name (Display Name Discord) sebelum username biasa
+      const preferredName =
+        meta.custom_claims?.global_name ||
+        meta.global_name ||
         meta.full_name ||
         meta.name ||
-        meta.custom_claims?.global_name ||
         'Discord User';
+
+      const username = preferredName;
+      const displayName = preferredName;
 
       const avatarUrl = meta.avatar_url || meta.picture || '';
 

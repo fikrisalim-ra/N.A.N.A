@@ -1,21 +1,23 @@
 /* =========================================================
-   N.A.N.A Custom Styles — Clinical Health-Tech Dark Mode
-   Medical Teal (#14B8A6) + Obsidian Slate + Discord Authentic Preview
+   N.A.N.A Custom Styles — Low Eye-Strain Dark Charcoal Console
+   Main BG: #0D0F10 | Card: #141718 | Border: rgba(255,255,255,0.07)
+   Text: #E5E7EB | Secondary: #8B949E | Calm Mint/Teal Accent
    ========================================================= */
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 /* Smooth fade-in saat berpindah view / tab */
 .fade-in {
-  animation: fadeIn 0.24s ease-out;
+  animation: fadeIn 0.2s ease-out;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -25,13 +27,13 @@ html {
 
 /* Floating Unsaved Changes Bar animation */
 .save-bar-slide {
-  animation: saveBarUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: saveBarUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes saveBarUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -40,23 +42,23 @@ html {
 }
 
 .shake-attention {
-  animation: shakeX 0.38s ease-in-out;
+  animation: shakeX 0.36s ease-in-out;
 }
 
 @keyframes shakeX {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
 }
 
-/* Custom Toggle Switch (Medical Teal) */
+/* Custom Toggle Switch (Kalem, tidak menyilaukan) */
 .toggle-switch {
   position: relative;
   display: inline-block;
-  width: 44px;
-  height: 24px;
+  width: 40px;
+  height: 22px;
   cursor: pointer;
 }
 
@@ -69,7 +71,7 @@ html {
 .toggle-slider {
   position: absolute;
   inset: 0;
-  background-color: #293548;
+  background-color: #262B2E;
   border-radius: 9999px;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -77,26 +79,26 @@ html {
 .toggle-slider::before {
   content: "";
   position: absolute;
-  height: 18px;
-  width: 18px;
+  height: 16px;
+  width: 16px;
   left: 3px;
   bottom: 3px;
-  background-color: #f8fafc;
+  background-color: #E5E7EB;
   border-radius: 50%;
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background-color: #14b8a6; /* medical teal */
+  background-color: #2A7B6F; /* muted clinical teal */
 }
 
 .toggle-switch input:focus-visible + .toggle-slider {
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.35);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.3);
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
-  transform: translateX(20px);
+  transform: translateX(18px);
+  background-color: #F1F5F9;
 }
 
 /* Hilangkan tombol panah spinner bawaan browser pada input number */
@@ -112,95 +114,106 @@ input[type="number"] {
 
 /* FAQ Accordion chevron rotation */
 .faq-chevron {
-  transition: transform 0.22s ease;
+  transition: transform 0.2s ease;
 }
 
 .faq-item.is-open .faq-chevron {
   transform: rotate(180deg);
 }
 
-/* Dashboard Navigation Tabs */
+/* Dashboard Navigation Tabs (Minimalist Console) */
 .nav-tab {
-  color: #94a3b8;
+  color: #8B949E;
   border-color: transparent;
 }
 
 .nav-tab:hover {
-  color: #e2e8f0;
-  background-color: rgba(30, 41, 59, 0.55);
+  color: #E5E7EB;
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
 .nav-tab.is-active {
-  color: #ffffff;
-  background-color: rgba(20, 184, 166, 0.14);
-  border-color: rgba(20, 184, 166, 0.45);
+  color: #E5E7EB;
+  background-color: rgba(45, 212, 191, 0.08);
+  border-color: rgba(45, 212, 191, 0.28);
 }
 
 /* Range Filter Pills (7H / 1B / 3B / 1T / Semua) */
 .range-pill {
-  color: #94a3b8;
+  color: #8B949E;
 }
 
 .range-pill:hover {
-  color: #e2e8f0;
+  color: #E5E7EB;
 }
 
 .range-pill.is-active {
-  background-color: rgba(20, 184, 166, 0.18);
-  color: #5eead4;
-  border-color: rgba(20, 184, 166, 0.45);
+  background-color: #202528;
+  color: #E5E7EB;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Preset Interval Buttons & Persona Cards */
+/* Preset Interval Buttons & Persona Cards (Subtle Muted Active State) */
 .preset-btn.is-active {
-  background-color: rgba(20, 184, 166, 0.16);
-  border-color: rgba(20, 184, 166, 0.65);
-  color: #ffffff;
+  background-color: rgba(45, 212, 191, 0.08);
+  border-color: rgba(45, 212, 191, 0.4);
+  color: #E5E7EB;
 }
 
 .persona-card.is-selected {
-  background-color: rgba(20, 184, 166, 0.14);
-  border-color: rgba(20, 184, 166, 0.7);
-  box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.25);
+  background-color: rgba(45, 212, 191, 0.08);
+  border-color: rgba(45, 212, 191, 0.45);
 }
 
 .preview-tab.is-active {
-  background-color: #2b2d31;
-  color: #ffffff;
+  background-color: #202528;
+  color: #E5E7EB;
 }
 
 .silent-chip.is-active {
-  background-color: rgba(88, 101, 242, 0.22);
-  border-color: rgba(88, 101, 242, 0.6);
-  color: #e0e7ff;
+  background-color: rgba(88, 101, 242, 0.18);
+  border-color: rgba(88, 101, 242, 0.48);
+  color: #C9CDFB;
 }
 
 /* Discord Authentic Dark Mode Preview Surface */
 .discord-preview-surface {
   background-color: #313338;
-  border: 1px solid #1e1f22;
+  border: 1px solid #1E1F22;
 }
 
 /* Embed warna persis 5793266 (#5865F2) seperti bot N.A.N.A asli */
 .discord-embed-compact {
-  background-color: #2b2d31;
-  border-left: 4px solid #5865f2;
+  background-color: #2B2D31;
+  border-left: 4px solid #5865F2;
   max-width: 100%;
+}
+
+/* Highlight Channel/Server Mention biru autentik Discord */
+.discord-channel-mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background-color: rgba(88, 101, 242, 0.22);
+  color: #C9CDFB;
+  font-weight: 500;
 }
 
 /* Toast Notification Animation */
 .toast-item {
-  animation: toastSlideIn 0.22s ease-out;
+  animation: toastSlideIn 0.2s ease-out;
 }
 
 .toast-item.toast-exit {
-  animation: toastSlideOut 0.2s ease-in forwards;
+  animation: toastSlideOut 0.18s ease-in forwards;
 }
 
 @keyframes toastSlideIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(8px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -215,25 +228,25 @@ input[type="number"] {
   }
   to {
     opacity: 0;
-    transform: translateY(6px) scale(0.97);
+    transform: translateY(6px) scale(0.98);
   }
 }
 
-/* Custom Scrollbar untuk Dark Mode */
+/* Custom Scrollbar untuk Dark Charcoal */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080d14;
+  background: #0D0F10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #293548;
+  background: #272B2E;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b4b63;
+  background: #363C40;
 }

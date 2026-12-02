@@ -104,7 +104,8 @@ window.NANA.CONFIG = {
     { id: 'cam_off', toggleKey: 'notify_camera', label: 'Camera Off', title: '🛌 {user} turn off camera', kind: 'status' },
     { id: 'deafen', toggleKey: 'notify_deafen', label: 'Self Deafen', title: '💤 {user} self deafen', kind: 'status' },
     { id: 'undeafen', toggleKey: 'notify_deafen', label: 'Self Undeafen', title: '🎧 {user} self undeafen', kind: 'status' },
-    { id: 'vc_join', toggleKey: 'notify_vc_activity', label: 'Join VC', title: '{user} join VC', descServer: 'Server Discord', descChannel: 'General-vc', kind: 'vc' },
+    { id: 'vc_join', toggleKey: 'notify_vc_activity', label: 'Join VC', title: '{user} join VC', prefix: 'Di', descChannel: 'General-vc', kind: 'vc' },
+    { id: 'vc_leave', toggleKey: 'notify_vc_activity', label: 'Keluar VC', title: '{user} keluar VC', prefix: 'Dari', descChannel: 'General-vc', kind: 'vc' },
   ],
 
   // Nilai default saat user Discord pertama kali menyetujui dan masuk ke dashboard

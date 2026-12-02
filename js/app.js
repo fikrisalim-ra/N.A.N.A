@@ -140,6 +140,8 @@
     sessionsEmpty: document.getElementById('sessions-empty'),
 
     // Tab 2: Settings Form
+    settingsSystemNote: document.getElementById('settings-system-note'),
+    btnDismissSystemNote: document.getElementById('btn-dismiss-system-note'),
     settingsForm: document.getElementById('settings-form'),
     toggleIsActive: document.getElementById('toggle-is-active'),
     selectTimezone: document.getElementById('select-timezone'),
@@ -188,6 +190,8 @@
     previewEmbedTitle: document.getElementById('preview-embed-title'),
     previewEmbedDesc: document.getElementById('preview-embed-desc'),
     previewEmbedThumb: document.getElementById('preview-embed-thumb'),
+    previewEmbedThumbImg: document.getElementById('preview-embed-thumb-img'),
+    previewEmbedThumbFallback: document.getElementById('preview-embed-thumb-fallback'),
     previewEmbedFooter: document.getElementById('preview-embed-footer'),
     previewCaption: document.getElementById('preview-caption'),
 
@@ -305,16 +309,16 @@
     const isError = type === 'error';
 
     const colorClass = isSuccess
-      ? 'bg-surface-900 border-emerald-500/40 text-emerald-200'
+      ? 'bg-surface-900 border-emerald-500/30 text-emerald-300'
       : isError
-      ? 'bg-surface-900 border-rose-500/40 text-rose-200'
-      : 'bg-surface-900 border-teal-500/40 text-teal-200';
+      ? 'bg-surface-900 border-rose-500/30 text-rose-300'
+      : 'bg-surface-900 border-white/[0.12] text-ink-primary';
 
     const dotClass = isSuccess
       ? 'bg-emerald-400'
       : isError
       ? 'bg-rose-400'
-      : 'bg-teal-400';
+      : 'bg-mint';
 
     toast.className = `toast-item flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl shadow-black/40 text-xs sm:text-sm ${colorClass}`;
 
@@ -460,7 +464,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.silentId = item.id;
-      btn.className = `silent-chip px-2 py-1 rounded-lg bg-surface-950 border border-slate-800 text-[11px] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer ${
+      btn.className = `silent-chip px-2 py-1 rounded-md bg-surface-950 border border-white/[0.07] text-[11px] text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer ${
         item.id === state.selectedSilentId ? 'is-active' : ''
       }`;
       btn.textContent = item.label;
@@ -557,14 +561,39 @@
     els.previewStageButtons.forEach((btn) => {
       const active = Number(btn.dataset.previewStage) === stage;
       btn.className = active
-        ? 'preview-stage-btn px-2 py-0.5 rounded bg-clinical/20 text-teal-200 border border-clinical/40 font-mono cursor-pointer'
-        : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-slate-400 border border-slate-800 font-mono cursor-pointer';
+        ? 'preview-stage-btn px-2 py-0.5 rounded bg-surface-800 text-ink-primary border border-white/[0.14] font-mono cursor-pointer'
+        : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-white/[0.07] font-mono cursor-pointer';
     });
     renderDiscordLivePreview();
   }
 
+  function getMostVisitedServerName() {
+    const sessions = state.voiceSessions || [];
+    if (sessions.length === 0) return 'Server Discord';
+
+    const countMap = new Map();
+    for (const s of sessions) {
+      const key = s.guild_id ? String(s.guild_id) : '__unknown__';
+      const name = Utils.getServerDisplayName(s);
+      if (!countMap.has(key)) {
+        countMap.set(key, { name, count: 0, durationMs: 0 });
+      }
+      const entry = countMap.get(key);
+      entry.count += 1;
+      entry.durationMs += Utils.getSessionDurationMs(s);
+      if (s.guild_name && String(s.guild_name).trim() && entry.name === key) {
+        entry.name = String(s.guild_name).trim();
+      }
+    }
+
+    const sorted = Array.from(countMap.values()).sort(
+      (a, b) => b.count - a.count || b.durationMs - a.durationMs
+    );
+    return sorted[0]?.name || 'Server Discord';
+  }
+
   function renderDiscordLivePreview() {
-    const username = state.profile?.username || state.profile?.displayName || 'Discord User';
+    const displayName = state.profile?.displayName || state.profile?.username || 'Discord User';
     const tz = Utils.resolveTimezone(els.selectTimezone.value || getActiveTimezone());
     const nowTimeStr = Utils.formatTime(new Date().toISOString(), tz, true);
 
@@ -588,20 +617,46 @@
         CONFIG.SILENT_EMBED_EXAMPLES[0];
 
       els.previewModeBadge.textContent = 'Silent Embed';
-      els.previewEmbedTitle.textContent = Utils.renderTemplateText(item.title, username, 60);
+      els.previewEmbedTitle.textContent = Utils.renderTemplateText(item.title, displayName, 60);
       els.previewEmbedFooter.textContent = `Hari ini pukul ${nowTimeStr}`;
 
       if (item.kind === 'vc') {
+        const topServerName = getMostVisitedServerName();
+
+        // Render "Dari / Di [Server > 🔊 General-vc]" dengan highlight biru khas Discord
+        els.previewEmbedDesc.innerHTML = '';
+        const prefixText = document.createTextNode(`${item.prefix || 'Di'} `);
+        const mentionPill = document.createElement('span');
+        mentionPill.className = 'discord-channel-mention';
+        mentionPill.textContent = `${topServerName} › 🔊 ${item.descChannel || 'General-vc'}`;
+        els.previewEmbedDesc.appendChild(prefixText);
+        els.previewEmbedDesc.appendChild(mentionPill);
         els.previewEmbedDesc.classList.remove('hidden');
-        els.previewEmbedDesc.textContent = `Di ${item.descServer} › 🔊 ${item.descChannel}`;
+
+        // Thumbnail PFP User untuk Join VC & Keluar VC
         els.previewEmbedThumb.classList.remove('hidden');
+        const userAvatarUrl = state.profile?.avatarUrl;
+        if (userAvatarUrl) {
+          els.previewEmbedThumbImg.src = userAvatarUrl;
+          els.previewEmbedThumbImg.classList.remove('hidden');
+          els.previewEmbedThumbFallback.classList.add('hidden');
+          els.previewEmbedThumbImg.onerror = () => {
+            els.previewEmbedThumbImg.classList.add('hidden');
+            els.previewEmbedThumbFallback.textContent = Utils.getInitials(displayName);
+            els.previewEmbedThumbFallback.classList.remove('hidden');
+          };
+        } else {
+          els.previewEmbedThumbImg.classList.add('hidden');
+          els.previewEmbedThumbFallback.textContent = Utils.getInitials(displayName);
+          els.previewEmbedThumbFallback.classList.remove('hidden');
+        }
       } else {
         els.previewEmbedDesc.classList.add('hidden');
         els.previewEmbedThumb.classList.add('hidden');
       }
 
       els.previewCaption.innerHTML =
-        'Notifikasi status &amp; log aktivitas VC dikirim sebagai <strong>Silent DM Embed</strong> (tanpa ping/suara notifikasi).';
+        'Notifikasi status &amp; log aktivitas VC dikirim sebagai <strong class="text-ink-secondary">Silent DM Embed</strong> (tanpa ping/suara notifikasi).';
       return;
     }
 
@@ -618,11 +673,11 @@
       els.previewModeBadge.textContent = `AI • ${persona.badge}`;
       els.previewPlainMessage.textContent = Utils.renderTemplateText(
         persona.sample,
-        username,
+        displayName,
         r1Val
       );
       els.previewCaption.innerHTML =
-        'Pesan reminder AI dikirim sebagai <strong>chat teks biasa (non-embed)</strong> menyesuaikan gaya persona pilihanmu.';
+        'Pesan reminder AI dikirim sebagai <strong class="text-ink-secondary">chat teks biasa (non-embed)</strong> menyesuaikan gaya persona pilihanmu.';
     } else {
       const stage = state.previewStage;
       const minutesByStage = { 1: r1Val, 2: r2Val, 3: r3Val };
@@ -639,12 +694,12 @@
       els.previewModeBadge.textContent = usingCustom ? `Custom R${stage}` : `Bawaan R${stage}`;
       els.previewPlainMessage.textContent = Utils.renderTemplateText(
         template,
-        username,
+        displayName,
         stageMinutes
       );
       els.previewCaption.innerHTML = usingCustom
-        ? 'Menampilkan <strong>pesan statis buatanmu sendiri</strong> dalam format chat biasa.'
-        : 'Kolom pesan dikosongkan — menampilkan <strong>pesan bawaan sistem</strong>.';
+        ? 'Menampilkan <strong class="text-ink-secondary">pesan statis buatanmu sendiri</strong> dalam format chat biasa.'
+        : 'Kolom pesan dikosongkan — menampilkan <strong class="text-ink-secondary">pesan bawaan sistem</strong>.';
     }
   }
 
@@ -691,8 +746,8 @@
       CONFIG.AI_PERSONAS[settings.ai_persona]?.badge || CONFIG.AI_PERSONAS.default.badge;
 
     els.statReminderStatus.textContent = isActive ? 'Aktif' : 'Nonaktif';
-    els.statReminderStatus.className = `mt-2 text-2xl sm:text-3xl font-bold tracking-tight ${
-      isActive ? 'text-emerald-400' : 'text-slate-400'
+    els.statReminderStatus.className = `mt-2 text-2xl sm:text-[26px] font-semibold tracking-tight ${
+      isActive ? 'text-mint' : 'text-ink-secondary'
     }`;
 
     els.statReminderMode.textContent = isActive
@@ -701,8 +756,8 @@
         : 'Mode: Pesan Statis'
       : 'Pengingat sedang dijeda';
 
-    els.statReminderIconWrap.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-      isActive ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 text-slate-500'
+    els.statReminderIconWrap.className = `w-2 h-2 rounded-full shrink-0 ${
+      isActive ? 'bg-mint' : 'bg-ink-muted'
     }`;
   }
 
@@ -772,7 +827,7 @@
     servers.forEach((srv, idx) => {
       const row = document.createElement('div');
       row.className =
-        'flex items-center justify-between gap-3 p-2 rounded-xl bg-surface-950/60 border border-slate-800/70';
+        'flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg bg-surface-850 border border-white/[0.06]';
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-2.5 min-w-0';
@@ -781,18 +836,18 @@
       dot.className = 'w-2 h-2 rounded-full shrink-0';
       dot.style.backgroundColor = Charts.getServerColor(idx);
 
-      const avatar = Utils.createServerAvatarElement(srv.name, srv.iconUrl, 'w-7 h-7 text-[10px]');
+      const avatar = Utils.createServerAvatarElement(srv.name, srv.iconUrl, 'w-6 h-6 text-[10px]');
 
       const meta = document.createElement('div');
       meta.className = 'min-w-0';
 
       const nameEl = document.createElement('p');
-      nameEl.className = 'text-xs font-medium text-slate-200 truncate';
+      nameEl.className = 'text-xs font-medium text-ink-primary truncate';
       nameEl.textContent = srv.name;
       nameEl.title = srv.name;
 
       const subEl = document.createElement('p');
-      subEl.className = 'text-[10px] text-slate-500';
+      subEl.className = 'text-[10px] text-ink-muted';
       subEl.textContent = `${srv.sessionCount} sesi`;
 
       meta.appendChild(nameEl);
@@ -806,11 +861,11 @@
       right.className = 'text-right shrink-0';
 
       const durEl = document.createElement('p');
-      durEl.className = 'text-xs font-mono font-medium text-slate-200';
+      durEl.className = 'text-xs font-mono font-medium text-ink-primary';
       durEl.textContent = Utils.formatDurationMs(srv.durationMs);
 
       const pctEl = document.createElement('p');
-      pctEl.className = 'text-[10px] font-mono text-slate-500';
+      pctEl.className = 'text-[10px] font-mono text-ink-secondary';
       pctEl.textContent = `${srv.percentage}%`;
 
       right.appendChild(durEl);
@@ -856,7 +911,7 @@
 
     for (const s of visibleItems) {
       const tr = document.createElement('tr');
-      tr.className = 'hover:bg-slate-800/35 transition-colors';
+      tr.className = 'hover:bg-white/[0.025] transition-colors';
 
       const isOngoing = !s.left_at;
       const durationMs = Utils.getSessionDurationMs(s);
@@ -864,7 +919,7 @@
 
       // Kolom 1: Tanggal
       const tdDate = document.createElement('td');
-      tdDate.className = 'py-3.5 px-5 text-slate-200 whitespace-nowrap font-medium';
+      tdDate.className = 'py-3.5 px-5 text-ink-primary whitespace-nowrap font-medium text-xs sm:text-sm';
       tdDate.textContent = Utils.formatDate(s.joined_at, tz);
 
       // Kolom 2: Server
@@ -879,7 +934,7 @@
         'w-6 h-6 text-[10px]'
       );
       const serverText = document.createElement('span');
-      serverText.className = 'text-xs sm:text-sm text-slate-200 truncate';
+      serverText.className = 'text-xs sm:text-sm text-ink-primary truncate';
       serverText.textContent = serverName;
       serverText.title = serverName;
 
@@ -889,7 +944,7 @@
 
       // Kolom 3: Jam Masuk + Label Zona Waktu
       const tdIn = document.createElement('td');
-      tdIn.className = 'py-3.5 px-4 text-slate-300 font-mono text-xs whitespace-nowrap';
+      tdIn.className = 'py-3.5 px-4 text-ink-secondary font-mono text-xs whitespace-nowrap';
       tdIn.textContent = Utils.formatTime(s.joined_at, tz, true);
 
       // Kolom 4: Jam Keluar / Badge "Sedang di VC"
@@ -899,7 +954,7 @@
       if (isOngoing) {
         const badge = document.createElement('span');
         badge.className =
-          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
 
         const dot = document.createElement('span');
         dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
@@ -911,18 +966,18 @@
         badge.appendChild(label);
         tdOut.appendChild(badge);
       } else {
-        tdOut.classList.add('text-slate-300', 'font-mono', 'text-xs');
+        tdOut.classList.add('text-ink-secondary', 'font-mono', 'text-xs');
         tdOut.textContent = Utils.formatTime(s.left_at, tz, true);
       }
 
-      // Kolom 5: Durasi (+ pewarnaan kesehatan halus: hijau jika live, rose jika >= R3, amber jika >= R1)
+      // Kolom 5: Durasi (+ pewarnaan kesehatan halus)
       const durColor = isOngoing
-        ? 'text-emerald-300 font-semibold'
+        ? 'text-emerald-400 font-semibold'
         : durationMs >= r3Ms
-        ? 'text-rose-300 font-semibold'
+        ? 'text-rose-300/90 font-medium'
         : durationMs >= r1Ms
-        ? 'text-amber-300'
-        : 'text-slate-200';
+        ? 'text-amber-300/90'
+        : 'text-ink-primary';
 
       const tdDur = document.createElement('td');
       tdDur.className = `py-3.5 px-5 text-right font-mono text-xs whitespace-nowrap ${durColor}`;
@@ -1433,6 +1488,12 @@
     els.settingsForm.addEventListener('submit', handleSaveSettingsSubmit);
     els.btnRefreshSessions.addEventListener('click', handleRefreshSessions);
     els.btnExportCsv.addEventListener('click', handleExportCsv);
+
+    if (els.btnDismissSystemNote && els.settingsSystemNote) {
+      els.btnDismissSystemNote.addEventListener('click', () => {
+        els.settingsSystemNote.classList.add('hidden');
+      });
+    }
 
     // Floating Save Bar Actions
     els.btnFloatingSave.addEventListener('click', () => saveSettingsNow());
