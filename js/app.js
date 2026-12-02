@@ -309,10 +309,10 @@
     const isError = type === 'error';
 
     const colorClass = isSuccess
-      ? 'bg-surface-900 border-emerald-500/30 text-emerald-300'
+      ? 'bg-surface-900 border-emerald-500/35 text-emerald-300'
       : isError
-      ? 'bg-surface-900 border-rose-500/30 text-rose-300'
-      : 'bg-surface-900 border-white/[0.12] text-ink-primary';
+      ? 'bg-surface-900 border-rose-500/35 text-rose-300'
+      : 'bg-surface-900 border-line-hover text-ink-primary';
 
     const dotClass = isSuccess
       ? 'bg-emerald-400'
@@ -464,7 +464,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.silentId = item.id;
-      btn.className = `silent-chip px-2 py-1 rounded-md bg-surface-950 border border-white/[0.07] text-[11px] text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer ${
+      btn.className = `silent-chip px-2 py-1 rounded-md bg-surface-850 border border-line hover:border-line-hover text-[11px] text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer ${
         item.id === state.selectedSilentId ? 'is-active' : ''
       }`;
       btn.textContent = item.label;
@@ -561,8 +561,8 @@
     els.previewStageButtons.forEach((btn) => {
       const active = Number(btn.dataset.previewStage) === stage;
       btn.className = active
-        ? 'preview-stage-btn px-2 py-0.5 rounded bg-surface-800 text-ink-primary border border-white/[0.14] font-mono cursor-pointer'
-        : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-white/[0.07] font-mono cursor-pointer';
+        ? 'preview-stage-btn px-2 py-0.5 rounded bg-mint/15 text-[#5EEAD4] border border-mint/40 font-mono cursor-pointer'
+        : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-850 text-ink-secondary border border-line hover:border-line-hover font-mono cursor-pointer';
     });
     renderDiscordLivePreview();
   }
@@ -827,7 +827,7 @@
     servers.forEach((srv, idx) => {
       const row = document.createElement('div');
       row.className =
-        'flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg bg-surface-850 border border-white/[0.06]';
+        'flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg bg-surface-850 border border-line hover:border-line-hover transition-colors';
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-2.5 min-w-0';
@@ -911,7 +911,7 @@
 
     for (const s of visibleItems) {
       const tr = document.createElement('tr');
-      tr.className = 'hover:bg-white/[0.025] transition-colors';
+      tr.className = 'hover:bg-surface-850/60 transition-colors';
 
       const isOngoing = !s.left_at;
       const durationMs = Utils.getSessionDurationMs(s);

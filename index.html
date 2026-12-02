@@ -36,15 +36,20 @@
               hover: '#4752C4',
             },
             surface: {
-              950: '#0D0F10',
-              900: '#141718',
-              850: '#191D1F',
-              800: '#202528',
+              950: '#121518',
+              900: '#1A1E22',
+              850: '#21262B',
+              800: '#282E35',
+            },
+            line: {
+              DEFAULT: '#2C3238',
+              hover: '#363E46',
+              subtle: '#252A30',
             },
             ink: {
-              primary: '#E5E7EB',
-              secondary: '#8B949E',
-              muted: '#6E7681',
+              primary: '#EDF2F7',
+              secondary: '#9AA5B1',
+              muted: '#7B8794',
             }
           }
         }
@@ -69,7 +74,7 @@
        ========================================================= -->
   <section id="loading-view" class="min-h-screen flex flex-col items-center justify-center p-6">
     <div class="flex flex-col items-center gap-3.5">
-      <div class="w-11 h-11 rounded-xl bg-surface-900 border border-white/[0.08] flex items-center justify-center">
+      <div class="w-11 h-11 rounded-xl bg-surface-900 border border-line flex items-center justify-center">
         <svg class="w-5 h-5 text-mint animate-spin" viewBox="0 0 24 24" fill="none">
           <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
           <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
@@ -84,17 +89,17 @@
        ========================================================= -->
   <div id="landing-view" class="hidden min-h-screen flex flex-col fade-in">
     <!-- Landing Navbar -->
-    <header class="sticky top-0 z-30 bg-surface-950/90 backdrop-blur-md border-b border-white/[0.07]">
+    <header class="sticky top-0 z-30 bg-surface-950/90 backdrop-blur-md border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <a href="#" class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-surface-850 border border-white/[0.08] flex items-center justify-center">
+          <div class="w-8 h-8 rounded-lg bg-surface-850 border border-line flex items-center justify-center">
             <svg class="w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
             </svg>
           </div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-sm tracking-tight text-ink-primary">N.A.N.A</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-surface-850 text-ink-secondary border border-white/[0.07]">Health Monitor</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-surface-850 text-ink-secondary border border-line">Health Monitor</span>
           </div>
         </a>
 
@@ -122,7 +127,7 @@
       <!-- Hero Section -->
       <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
         <div class="max-w-3xl mx-auto text-center">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-900 border border-white/[0.08] text-ink-secondary text-xs font-medium mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-900 border border-line text-ink-secondary text-xs font-medium mb-6">
             <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
             <span>Nightingale Autonomous Nursing Assistant</span>
           </div>
@@ -153,7 +158,7 @@
             </button>
             <a
               href="#tentang-nana"
-              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface-900 hover:bg-surface-850 border border-white/[0.08] text-ink-primary font-medium text-sm transition-colors text-center"
+              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface-900 hover:bg-surface-850 border border-line text-ink-primary font-medium text-sm transition-colors text-center"
             >
               Kenali N.A.N.A
             </a>
@@ -161,15 +166,15 @@
 
           <!-- Highlight Strip -->
           <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Monitoring Kesehatan Sesi</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Analisis durasi, pola jam aktif hingga larut malam, serta riwayat multi-periode hingga 1 tahun.</p>
             </div>
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Pengingat Bertahap via DM</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">3 tahap interval istirahat dengan pilihan 6 Persona AI atau pesan personal buatanmu sendiri.</p>
             </div>
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Privasi Berbasis Consent</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Data sepenuhnya milikmu. Ekspor CSV, tarik persetujuan, dan hapus riwayat kapan saja.</p>
             </div>
@@ -178,18 +183,18 @@
       </section>
 
       <!-- Section: Tentang N.A.N.A (Dengan Foto nana.jpg) -->
-      <section id="tentang-nana" class="border-t border-white/[0.07] py-16 sm:py-20">
+      <section id="tentang-nana" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Left: Portrait Image -->
             <div class="lg:col-span-5 flex justify-center">
-              <div class="w-full max-w-sm overflow-hidden rounded-xl border border-white/[0.08] bg-surface-900">
+              <div class="w-full max-w-sm overflow-hidden rounded-xl border border-line bg-surface-900">
                 <img
                   src="nana.jpg"
                   alt="N.A.N.A — Nightingale Autonomous Nursing Assistant"
                   class="w-full aspect-square object-cover object-top"
                 />
-                <div class="px-4 py-3 bg-surface-900 border-t border-white/[0.07] flex items-center justify-between">
+                <div class="px-4 py-3 bg-surface-900 border-t border-line flex items-center justify-between">
                   <div>
                     <p class="text-xs font-semibold text-ink-primary">N.A.N.A</p>
                     <p class="text-[11px] text-ink-secondary">Nightingale Autonomous Nursing Assistant</p>
@@ -213,11 +218,11 @@
               </p>
 
               <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="p-4 rounded-xl bg-surface-900 border border-white/[0.07]">
+                <div class="p-4 rounded-xl bg-surface-900 border border-line">
                   <p class="text-xs font-semibold text-ink-primary">Pencegahan Kelelahan Digital</p>
                   <p class="mt-1 text-xs text-ink-secondary leading-relaxed">Mengingatkan hidrasi, peregangan otot, dan jeda mata secara berkala di setiap tahap sesi.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-surface-900 border border-white/[0.07]">
+                <div class="p-4 rounded-xl bg-surface-900 border border-line">
                   <p class="text-xs font-semibold text-ink-primary">Pemantauan Pola Aktivitas</p>
                   <p class="mt-1 text-xs text-ink-secondary leading-relaxed">Membantu mengenali kebiasaan jam begadang dan tren durasi Voice Channel dari minggu ke bulan.</p>
                 </div>
@@ -228,7 +233,7 @@
       </section>
 
       <!-- Section: Cara Kerja + Prasyarat Penting -->
-      <section id="cara-kerja" class="border-t border-white/[0.07] py-16 sm:py-20">
+      <section id="cara-kerja" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="text-center max-w-xl mx-auto mb-12">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Alur Penggunaan</span>
@@ -237,25 +242,25 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
-              <div class="w-7 h-7 rounded-md bg-surface-850 border border-white/[0.08] text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">01</div>
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+              <div class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">01</div>
               <h3 class="text-sm font-semibold text-ink-primary">Login &amp; Setuju</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Masuk menggunakan akun Discord, lalu baca dan setujui ketentuan pencatatan data secara transparan.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
-              <div class="w-7 h-7 rounded-md bg-surface-850 border border-white/[0.08] text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">02</div>
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+              <div class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">02</div>
               <h3 class="text-sm font-semibold text-ink-primary">Atur Interval &amp; Gaya</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Pilih preset atau sesuaikan 3 tahap waktu pengingat, zona waktu, serta Persona AI pilihanmu.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
-              <div class="w-7 h-7 rounded-md bg-surface-850 border border-white/[0.08] text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">03</div>
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+              <div class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">03</div>
               <h3 class="text-sm font-semibold text-ink-primary">Masuk VC di Server Terhubung</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Bergabung ke Voice Channel di server Discord yang <strong class="text-ink-primary">sudah memiliki bot N.A.N.A</strong> dengan izin melihat Voice Channel.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-5 rounded-xl bg-surface-900 border border-line">
               <div class="w-7 h-7 rounded-md bg-mint/10 border border-mint/25 text-mint text-xs font-mono font-semibold flex items-center justify-center mb-4">04</div>
               <h3 class="text-sm font-semibold text-ink-primary">Terima Pengingat &amp; Pantau</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Terima pengingat istirahat via DM Discord dan evaluasi analitik kebiasaan VC kamu di dashboard.</p>
@@ -277,7 +282,7 @@
       </section>
 
       <!-- Section: Privasi & Transparansi Data -->
-      <section id="privasi-data" class="border-t border-white/[0.07] py-16 sm:py-20">
+      <section id="privasi-data" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Transparansi</span>
@@ -286,28 +291,28 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-6 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Data yang Dicatat</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Sistem hanya mencatat <strong class="text-ink-primary">Discord ID</strong>, identitas <strong class="text-ink-primary">server &amp; channel</strong>, serta stempel <strong class="text-ink-primary">waktu masuk dan keluar</strong> Voice Channel. N.A.N.A <em>tidak pernah</em> merekam suara, chat, atau layar.
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Akses Khusus Pribadi</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Riwayat durasi VC dilindungi Row Level Security (RLS) berbasis akun Discord. <strong class="text-ink-primary">Admin server tidak dapat melihat riwayat individu</strong> pengguna lain.
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Masa Retensi Data</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Riwayat sesi Voice Channel disimpan dengan masa retensi maksimal <strong class="text-ink-primary" data-retention-text>1 tahun (365 hari)</strong> untuk keperluan analitik pribadi dan evaluasi sistem.
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-white/[0.07]">
+            <div class="p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Hak Ekspor &amp; Menarik Persetujuan</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Kamu dapat mengunduh riwayat sesimu (CSV) atau menarik persetujuan kapan saja melalui menu <strong class="text-ink-primary">Privasi &amp; Akun</strong> untuk menghapus seluruh riwayat secara permanen.
@@ -318,7 +323,7 @@
       </section>
 
       <!-- Section: FAQ Accordion -->
-      <section id="faq" class="border-t border-white/[0.07] py-16 sm:py-20">
+      <section id="faq" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
           <div class="text-center mb-10">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Pertanyaan Umum</span>
@@ -327,79 +332,79 @@
 
           <div id="faq-list" class="space-y-2.5">
             <!-- FAQ 1 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Kenapa sesi Voice Channel saya belum tercatat? Apa syarat agar N.A.N.A bekerja?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 N.A.N.A <strong class="text-ink-primary">hanya bekerja</strong> apabila bot N.A.N.A sudah bergabung di server Discord tempat kamu berada <strong class="text-ink-primary">dan</strong> memiliki izin untuk melihat (<em>View Channel</em>) Voice Channel yang kamu masuki. Pastikan juga kamu sudah menyetujui consent di dashboard dan mengaktifkan DM dari anggota server Discord.
               </div>
             </div>
 
             <!-- FAQ 2 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apakah N.A.N.A merekam suara atau percakapan di Voice Channel?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 Tidak sama sekali. N.A.N.A tidak bergabung ke saluran audio dan tidak merekam suara apa pun. Sistem hanya membaca event status masuk/keluar Voice Channel untuk menghitung durasi sesi.
               </div>
             </div>
 
             <!-- FAQ 3 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Bagaimana cara N.A.N.A mengirimkan pengingat istirahat?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 Pengingat dikirim secara privat melalui Direct Message (DM) Discord saat durasi sesimu melewati batas Reminder 1, Reminder 2, dan Reminder 3 yang kamu atur. Pastikan pengaturan privasi DM dari anggota server Discord kamu dalam keadaan aktif.
               </div>
             </div>
 
             <!-- FAQ 4 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apakah admin server Discord bisa melihat riwayat durasi VC saya?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 Tidak. Dashboard N.A.N.A bersifat privat dan menerapkan Row Level Security (RLS) di database sehingga setiap pengguna hanya dapat melihat dan mengelola riwayat miliknya sendiri.
               </div>
             </div>
 
             <!-- FAQ 5 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apa yang terjadi jika saya menarik persetujuan (Withdraw Consent)?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 Seluruh riwayat sesi Voice Channel kamu akan langsung dihapus dari database, status pengingat dinonaktifkan, status persetujuan ditandai telah ditarik, dan akunmu otomatis keluar dari dashboard.
               </div>
             </div>
 
             <!-- FAQ 6 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-white/[0.07] overflow-hidden">
+            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
               <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Dari mana inspirasi nama N.A.N.A?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-white/[0.06] pt-3">
+              <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
                 Nama <strong class="text-ink-primary">N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong> terinspirasi dari karakter robot perawat dalam gim <em>Wuthering Waves</em>, yang diadaptasi menjadi asisten pengingat istirahat otomatis berbasis Discord untuk menjaga kesehatan pengguna di Voice Channel.
               </div>
             </div>
@@ -409,7 +414,7 @@
     </main>
 
     <!-- Landing Footer -->
-    <footer class="border-t border-white/[0.07] py-6">
+    <footer class="border-t border-line py-6">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
         <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
         <span class="text-center sm:text-right">Terinspirasi dari karakter robot perawat <em>Wuthering Waves</em> &bull; Diadaptasi untuk Discord</span>
@@ -427,10 +432,10 @@
     aria-modal="true"
     aria-labelledby="consent-modal-title"
   >
-    <div class="w-full max-w-lg bg-surface-900 border border-white/[0.09] rounded-xl p-6 sm:p-7 shadow-2xl shadow-black/70 my-auto fade-in">
+    <div class="w-full max-w-lg bg-surface-900 border border-line rounded-xl p-6 sm:p-7 shadow-2xl shadow-black/70 my-auto fade-in">
       <!-- Header -->
-      <div class="flex items-start gap-3.5 pb-4 border-b border-white/[0.07]">
-        <div class="w-9 h-9 rounded-lg bg-surface-850 border border-white/[0.08] text-mint flex items-center justify-center shrink-0">
+      <div class="flex items-start gap-3.5 pb-4 border-b border-line">
+        <div class="w-9 h-9 rounded-lg bg-surface-850 border border-line text-mint flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
@@ -438,7 +443,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h2 id="consent-modal-title" class="text-base font-bold text-ink-primary">Persetujuan Pemrosesan Data</h2>
-            <span id="consent-modal-version" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-surface-850 text-ink-secondary border border-white/[0.07]">v1.0</span>
+            <span id="consent-modal-version" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-surface-850 text-ink-secondary border border-line">v1.0</span>
           </div>
           <p class="text-xs text-ink-secondary mt-0.5">
             Masuk sebagai <strong id="consent-user-name" class="text-ink-primary">Pengguna</strong>
@@ -448,7 +453,7 @@
       </div>
 
       <!-- Summary Box -->
-      <div class="mt-4 p-4 rounded-xl bg-surface-950 border border-white/[0.06] text-xs sm:text-[13px] text-ink-secondary space-y-2.5 leading-relaxed">
+      <div class="mt-4 p-4 rounded-xl bg-surface-950 border border-line-subtle text-xs sm:text-[13px] text-ink-secondary space-y-2.5 leading-relaxed">
         <p class="text-ink-primary font-medium">Sebelum melanjutkan ke dashboard N.A.N.A, mohon pahami ringkasan berikut:</p>
         <ul class="list-disc pl-4 space-y-1.5">
           <li>
@@ -468,7 +473,7 @@
 
       <!-- Checkboxes -->
       <div class="mt-5 space-y-2.5">
-        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-850 border border-white/[0.07] hover:border-white/[0.14] cursor-pointer transition-colors">
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-850 border border-line hover:border-line-hover cursor-pointer transition-colors">
           <input
             id="consent-check-age"
             type="checkbox"
@@ -479,7 +484,7 @@
           </span>
         </label>
 
-        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-850 border border-white/[0.07] hover:border-white/[0.14] cursor-pointer transition-colors">
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-850 border border-line hover:border-line-hover cursor-pointer transition-colors">
           <input
             id="consent-check-agree"
             type="checkbox"
@@ -499,7 +504,7 @@
         <button
           id="btn-consent-decline"
           type="button"
-          class="w-full sm:w-auto px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.08] text-ink-secondary hover:text-ink-primary text-xs sm:text-sm font-medium transition-colors cursor-pointer disabled:opacity-50"
+          class="w-full sm:w-auto px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line text-ink-secondary hover:text-ink-primary text-xs sm:text-sm font-medium transition-colors cursor-pointer disabled:opacity-50"
         >
           Tolak &amp; Keluar
         </button>
@@ -552,7 +557,7 @@
         <button
           id="btn-withdraw-cancel"
           type="button"
-          class="w-full sm:w-auto px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.08] text-ink-primary text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+          class="w-full sm:w-auto px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line text-ink-primary text-xs sm:text-sm font-medium transition-colors cursor-pointer"
         >
           Batal
         </button>
@@ -581,7 +586,7 @@
     aria-modal="true"
     aria-labelledby="unsaved-modal-title"
   >
-    <div class="w-full max-w-md bg-surface-900 border border-white/[0.1] rounded-xl p-6 shadow-2xl shadow-black/70 fade-in">
+    <div class="w-full max-w-md bg-surface-900 border border-line-hover rounded-xl p-6 shadow-2xl shadow-black/70 fade-in">
       <div class="flex items-start gap-3">
         <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -610,7 +615,7 @@
           <button
             id="btn-unsaved-stay"
             type="button"
-            class="px-3.5 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.08] text-ink-primary text-xs font-medium transition-colors cursor-pointer"
+            class="px-3.5 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line text-ink-primary text-xs font-medium transition-colors cursor-pointer"
           >
             Tetap di Sini
           </button>
@@ -631,12 +636,12 @@
        ========================================================= -->
   <div id="dashboard-view" class="hidden min-h-screen flex flex-col fade-in">
     <!-- Compact Top Header + Navigation -->
-    <header class="sticky top-0 z-30 bg-surface-950/92 backdrop-blur-md border-b border-white/[0.07]">
+    <header class="sticky top-0 z-30 bg-surface-950/92 backdrop-blur-md border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <!-- Left: Brand + Inline Tabs on Desktop -->
         <div class="flex items-center gap-5 min-w-0">
           <div class="flex items-center gap-2.5 shrink-0">
-            <div class="w-8 h-8 rounded-lg bg-surface-900 border border-white/[0.08] flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-surface-900 border border-line flex items-center justify-center">
               <svg class="w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
               </svg>
@@ -690,7 +695,7 @@
             <span class="sm:hidden">Di VC</span>
           </div>
 
-          <div class="flex items-center gap-2 bg-surface-900 border border-white/[0.07] rounded-lg py-1 pl-1.5 pr-2.5">
+          <div class="flex items-center gap-2 bg-surface-900 border border-line rounded-lg py-1 pl-1.5 pr-2.5">
             <img id="user-avatar" src="" alt="Avatar pengguna" class="w-6 h-6 rounded-full object-cover bg-surface-850 hidden" />
             <div id="user-avatar-fallback" class="w-6 h-6 rounded-full bg-surface-800 text-ink-primary text-[11px] font-semibold flex items-center justify-center">
               ?
@@ -704,7 +709,7 @@
           <button
             id="btn-logout"
             type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink-secondary hover:text-ink-primary bg-surface-900 hover:bg-surface-850 border border-white/[0.07] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink-secondary hover:text-ink-primary bg-surface-900 hover:bg-surface-850 border border-line transition-colors cursor-pointer"
             title="Keluar dari akun"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -718,7 +723,7 @@
       </div>
 
       <!-- Mobile Tabs Row -->
-      <div class="md:hidden border-t border-white/[0.06] bg-surface-950">
+      <div class="md:hidden border-t border-line-subtle bg-surface-950">
         <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto" role="tablist" aria-label="Navigasi Dashboard Mobile">
           <button type="button" role="tab" data-tab-target="analytics" aria-selected="true" class="nav-tab is-active px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">
             Ringkasan &amp; Analitik
@@ -761,7 +766,7 @@
           </div>
 
           <!-- Period Filter (7 Hari / 1 Bulan / 3 Bulan / 1 Tahun / Semua) -->
-          <div class="inline-flex items-center gap-0.5 p-1 rounded-lg bg-surface-900 border border-white/[0.07] self-start md:self-auto overflow-x-auto max-w-full" role="group" aria-label="Filter Periode Analitik">
+          <div class="inline-flex items-center gap-0.5 p-1 rounded-lg bg-surface-900 border border-line self-start md:self-auto overflow-x-auto max-w-full" role="group" aria-label="Filter Periode Analitik">
             <button type="button" data-range="7d" class="range-pill is-active px-2.5 py-1 rounded-md border border-transparent text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">7 Hari</button>
             <button type="button" data-range="30d" class="range-pill px-2.5 py-1 rounded-md border border-transparent text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">1 Bulan</button>
             <button type="button" data-range="90d" class="range-pill px-2.5 py-1 rounded-md border border-transparent text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">3 Bulan</button>
@@ -837,13 +842,13 @@
         </section>
 
         <!-- Single Unified Horizontal Insight Strip -->
-        <section aria-label="Ringkasan Kesehatan Sesi" class="panel-surface rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07]">
+        <section aria-label="Ringkasan Kesehatan Sesi" class="panel-surface rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-line">
           <div class="px-5 py-3.5">
             <p class="text-[11px] text-ink-secondary">Jam Paling Aktif</p>
             <p id="insight-peak-hour" class="text-sm font-mono font-medium text-ink-primary mt-1">-</p>
           </div>
 
-          <div class="px-5 py-3.5 border-l border-white/[0.07] lg:border-l-0">
+          <div class="px-5 py-3.5 border-l border-line lg:border-l-0">
             <p class="text-[11px] text-ink-secondary">Hari Paling Aktif</p>
             <p id="insight-busiest-day" class="text-sm font-medium text-ink-primary mt-1">-</p>
           </div>
@@ -853,7 +858,7 @@
             <p id="insight-over-r1" class="text-sm font-medium text-amber-300/90 mt-1">0 sesi</p>
           </div>
 
-          <div class="px-5 py-3.5 border-l border-white/[0.07] lg:border-l-0">
+          <div class="px-5 py-3.5 border-l border-line lg:border-l-0">
             <p class="text-[11px] text-ink-secondary">Sesi Larut Malam (22–05)</p>
             <p id="insight-late-night" class="text-sm font-medium text-rose-300/90 mt-1">0 sesi</p>
           </div>
@@ -892,7 +897,7 @@
               </div>
 
               <!-- Top Server List -->
-              <div class="space-y-2 pt-3 border-t border-white/[0.07]">
+              <div class="space-y-2 pt-3 border-t border-line">
                 <p class="text-[11px] font-medium uppercase tracking-wider text-ink-secondary">Top Server</p>
                 <div id="top-servers-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
               </div>
@@ -923,7 +928,7 @@
 
         <!-- Sessions History Table -->
         <section class="panel-surface rounded-xl overflow-hidden">
-          <div class="p-5 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.07]">
+          <div class="p-5 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line">
             <div>
               <h2 class="text-sm font-semibold text-ink-primary">Histori Voice Channel</h2>
               <p class="text-xs text-ink-secondary mt-0.5">
@@ -935,7 +940,7 @@
               <select
                 id="history-server-filter"
                 aria-label="Filter berdasarkan server"
-                class="rounded-lg bg-surface-950 border border-white/[0.08] focus:border-mint/40 px-3 py-1.5 text-xs text-ink-primary outline-none cursor-pointer max-w-[180px]"
+                class="rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3 py-1.5 text-xs text-ink-primary outline-none transition-colors cursor-pointer max-w-[180px]"
               >
                 <option value="all">Semua Server</option>
               </select>
@@ -943,7 +948,7 @@
               <button
                 id="btn-refresh-sessions"
                 type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-ink-secondary hover:text-ink-primary bg-surface-850 hover:bg-surface-800 border border-white/[0.08] transition-colors cursor-pointer disabled:opacity-50"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-ink-secondary hover:text-ink-primary bg-surface-850 hover:bg-surface-800 border border-line transition-colors cursor-pointer disabled:opacity-50"
                 title="Muat ulang data histori"
               >
                 <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -959,7 +964,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-white/[0.07] bg-surface-950/50 text-[11px] font-medium uppercase tracking-wider text-ink-secondary">
+                <tr class="border-b border-line bg-surface-950/50 text-[11px] font-medium uppercase tracking-wider text-ink-secondary">
                   <th class="py-3 px-5">Tanggal</th>
                   <th class="py-3 px-4">Server</th>
                   <th class="py-3 px-4">Jam Masuk</th>
@@ -967,17 +972,17 @@
                   <th class="py-3 px-5 text-right">Durasi</th>
                 </tr>
               </thead>
-              <tbody id="sessions-table-body" class="divide-y divide-white/[0.05] text-sm"></tbody>
+              <tbody id="sessions-table-body" class="divide-y divide-line-subtle text-sm"></tbody>
             </table>
           </div>
 
           <!-- Pagination Footer -->
-          <div id="sessions-pagination" class="hidden px-5 py-3.5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 bg-surface-950/35">
+          <div id="sessions-pagination" class="hidden px-5 py-3.5 border-t border-line flex flex-wrap items-center justify-between gap-2 bg-surface-950/35">
             <span id="sessions-count-label" class="text-xs text-ink-secondary">Menampilkan 0 dari 0 sesi</span>
             <button
               id="btn-load-more-sessions"
               type="button"
-              class="px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.08] text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line text-xs font-medium text-ink-primary transition-colors cursor-pointer"
             >
               Tampilkan Lebih Banyak
             </button>
@@ -998,7 +1003,7 @@
            ===================================================== -->
       <div id="tab-panel-settings" class="hidden space-y-6 fade-in">
         <!-- Subtle Dismissible System Note -->
-        <div id="settings-system-note" class="px-4 py-2.5 rounded-xl bg-surface-900 border border-white/[0.07] flex items-center justify-between gap-3 text-xs text-ink-secondary">
+        <div id="settings-system-note" class="px-4 py-2.5 rounded-xl panel-surface flex items-center justify-between gap-3 text-xs text-ink-secondary">
           <div class="flex items-center gap-2.5 min-w-0">
             <svg class="w-4 h-4 shrink-0 text-ink-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
@@ -1025,8 +1030,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- LEFT: Settings Form (~60% / 7 cols) -->
-          <section class="lg:col-span-7 bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6">
-            <div class="pb-4 border-b border-white/[0.07] flex items-center justify-between gap-2">
+          <section class="lg:col-span-7 panel-surface rounded-xl p-5 sm:p-6">
+            <div class="pb-4 border-b border-line flex items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-semibold text-ink-primary">Pengaturan Reminder</h2>
                 <p class="text-xs text-ink-secondary mt-0.5">Kelola status, zona waktu, interval istirahat, persona AI, dan notifikasi VC.</p>
@@ -1044,7 +1049,7 @@
                 </h3>
 
                 <!-- Toggle: Aktifkan Reminder -->
-                <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+                <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-850 border border-line">
                   <div>
                     <label for="toggle-is-active" class="text-sm font-medium text-ink-primary cursor-pointer">
                       Aktifkan Reminder
@@ -1060,19 +1065,19 @@
                 </div>
 
                 <!-- Dropdown: Zona Waktu -->
-                <div class="p-4 rounded-xl bg-surface-850 border border-white/[0.07] space-y-2">
+                <div class="p-4 rounded-xl bg-[#171B1F] border border-line space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <label for="select-timezone" class="text-sm font-medium text-ink-primary">
                       Zona Waktu (Timezone)
                     </label>
-                    <span id="timezone-abbr-badge" class="px-2 py-0.5 rounded bg-surface-950 border border-white/[0.07] text-[11px] font-mono text-ink-secondary">WITA</span>
+                    <span id="timezone-abbr-badge" class="px-2 py-0.5 rounded bg-surface-850 border border-line text-[11px] font-mono text-ink-secondary">WITA</span>
                   </div>
                   <p class="text-xs text-ink-secondary">
                     Dipakai pada jam histori Voice Channel dan pengelompokan grafik harian.
                   </p>
                   <select
                     id="select-timezone"
-                    class="w-full mt-1 rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3.5 py-2 text-sm text-ink-primary outline-none transition cursor-pointer"
+                    class="w-full mt-1 rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3.5 py-2 text-sm text-ink-primary outline-none transition cursor-pointer"
                   >
                     <option value="Asia/Jakarta">WIB — Waktu Indonesia Barat (Asia/Jakarta)</option>
                     <option value="Asia/Makassar">WITA — Waktu Indonesia Tengah (Asia/Makassar)</option>
@@ -1082,7 +1087,7 @@
               </div>
 
               <!-- GRUP 2: Interval Pengingat -->
-              <div id="intervals-wrapper" class="pt-6 border-t border-white/[0.07] space-y-4 transition-opacity">
+              <div id="intervals-wrapper" class="pt-6 border-t border-line space-y-4 transition-opacity">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                     2. Interval Pengingat (Menit)
@@ -1092,15 +1097,15 @@
 
                 <!-- 3 Tombol Preset Interval Cepat -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <button type="button" data-preset="ringan" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                  <button type="button" data-preset="ringan" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                     <span class="block text-xs font-semibold text-ink-primary">Ringan</span>
                     <span class="block text-[11px] font-mono text-ink-secondary mt-0.5">30 / 60 / 120 mnt</span>
                   </button>
-                  <button type="button" data-preset="standar" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                  <button type="button" data-preset="standar" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                     <span class="block text-xs font-semibold text-ink-primary">Standar</span>
                     <span class="block text-[11px] font-mono text-ink-secondary mt-0.5">60 / 180 / 300 mnt</span>
                   </button>
-                  <button type="button" data-preset="maraton" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                  <button type="button" data-preset="maraton" class="preset-btn px-3 py-2.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                     <span class="block text-xs font-semibold text-ink-primary">Maraton</span>
                     <span class="block text-[11px] font-mono text-ink-secondary mt-0.5">90 / 240 / 360 mnt</span>
                   </button>
@@ -1122,7 +1127,7 @@
                         step="1"
                         required
                         placeholder="60"
-                        class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
+                        class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
                       />
                       <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-ink-muted pointer-events-none">mnt</span>
                     </div>
@@ -1142,7 +1147,7 @@
                         step="1"
                         required
                         placeholder="180"
-                        class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
+                        class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
                       />
                       <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-ink-muted pointer-events-none">mnt</span>
                     </div>
@@ -1162,7 +1167,7 @@
                         step="1"
                         required
                         placeholder="300"
-                        class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
+                        class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3 py-2 pr-12 text-sm text-ink-primary font-mono outline-none transition"
                       />
                       <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-ink-muted pointer-events-none">mnt</span>
                     </div>
@@ -1171,13 +1176,13 @@
               </div>
 
               <!-- GRUP 3: Persona AI / Pesan Statis -->
-              <div id="message-mode-wrapper" class="pt-6 border-t border-white/[0.07] space-y-4 transition-opacity">
+              <div id="message-mode-wrapper" class="pt-6 border-t border-line space-y-4 transition-opacity">
                 <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                   3. Persona AI &amp; Gaya Pesan
                 </h3>
 
                 <!-- Toggle: Gunakan Pesan AI -->
-                <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+                <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-850 border border-line">
                   <div>
                     <label for="toggle-ai-reminder" class="text-sm font-medium text-ink-primary cursor-pointer">
                       Gunakan Pesan AI
@@ -1200,32 +1205,32 @@
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                    <button type="button" data-persona="default" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="default" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">N.A.N.A Standar</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Ramah &amp; suportif</p>
                     </button>
 
-                    <button type="button" data-persona="kuudere" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="kuudere" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">Kuudere</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Dingin, singkat, tapi peduli</p>
                     </button>
 
-                    <button type="button" data-persona="dandere" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="dandere" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">Dandere</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Pemalu &amp; lembut</p>
                     </button>
 
-                    <button type="button" data-persona="tsundere" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="tsundere" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">Tsundere</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Galak tapi perhatian</p>
                     </button>
 
-                    <button type="button" data-persona="alim" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="alim" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">Alim</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Sopan &amp; islami</p>
                     </button>
 
-                    <button type="button" data-persona="jawa" class="persona-card p-3.5 rounded-xl bg-surface-950 hover:bg-surface-850 border border-white/[0.07] text-left transition-colors cursor-pointer">
+                    <button type="button" data-persona="jawa" class="persona-card p-3.5 rounded-xl bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-left transition-colors cursor-pointer">
                       <p class="text-xs font-semibold text-ink-primary">Jawa</p>
                       <p class="text-[11px] text-ink-secondary mt-1 leading-snug">Medok &amp; santai bahasa Jawa</p>
                     </button>
@@ -1250,7 +1255,7 @@
                       rows="2"
                       maxlength="500"
                       placeholder="Contoh: Waktunya istirahat sebentar, minum air putih dan regangkan bahu."
-                      class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary outline-none transition resize-y"
+                      class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary placeholder:text-ink-muted outline-none transition resize-y"
                     ></textarea>
                   </div>
 
@@ -1263,7 +1268,7 @@
                       rows="2"
                       maxlength="500"
                       placeholder="Contoh: Sudah cukup lama di depan layar, yuk berdiri dan istirahatkan mata."
-                      class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary outline-none transition resize-y"
+                      class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary placeholder:text-ink-muted outline-none transition resize-y"
                     ></textarea>
                   </div>
 
@@ -1276,7 +1281,7 @@
                       rows="2"
                       maxlength="500"
                       placeholder="Contoh: Sesi sudah terlalu panjang, segera akhiri dan istirahat yang cukup ya."
-                      class="w-full rounded-lg bg-surface-950 border border-white/[0.09] focus:border-mint/45 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary outline-none transition resize-y"
+                      class="w-full rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3.5 py-2.5 text-xs sm:text-sm text-ink-primary placeholder:text-ink-muted outline-none transition resize-y"
                     ></textarea>
                   </div>
 
@@ -1287,7 +1292,7 @@
               </div>
 
               <!-- GRUP 4: Notifikasi Status Voice Channel (DM) -->
-              <div id="vc-notify-wrapper" class="pt-6 border-t border-white/[0.07] space-y-3.5 transition-opacity">
+              <div id="vc-notify-wrapper" class="pt-6 border-t border-line space-y-3.5 transition-opacity">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
@@ -1297,7 +1302,7 @@
                       Catat perubahan aktivitas &amp; perangkat di Voice Channel lewat DM Discord.
                     </p>
                   </div>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-850 border border-white/[0.07] text-[11px] text-ink-secondary shrink-0">
+                  <span class="px-2 py-0.5 rounded-md bg-surface-850 border border-line text-[11px] text-ink-secondary shrink-0">
                     🔇 Silent DM (Tanpa Ping/Suara)
                   </span>
                 </div>
@@ -1313,7 +1318,7 @@
                 </div>
 
                 <!-- Unified Clean List (Consistent spacing & dividers) -->
-                <div class="rounded-xl bg-surface-850 border border-white/[0.07] divide-y divide-white/[0.06]">
+                <div class="rounded-xl bg-surface-850 border border-line divide-y divide-line-subtle">
                   <!-- 1: Log Aktivitas VC -->
                   <div class="flex items-center justify-between gap-4 px-4 py-3.5">
                     <div>
@@ -1421,19 +1426,19 @@
 
           <!-- RIGHT: Live Preview Pesan Discord (~40% / 5 cols, Sticky) -->
           <aside class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-            <div class="bg-surface-900 border border-white/[0.07] rounded-xl p-5 space-y-4">
+            <div class="panel-surface rounded-xl p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-semibold text-ink-primary">Live Preview Pesan Discord</h3>
                   <p class="text-[11px] text-ink-secondary mt-0.5">Simulasi tampilan DM asli N.A.N.A secara real-time.</p>
                 </div>
-                <span id="preview-mode-badge" class="px-2 py-0.5 rounded bg-surface-850 border border-white/[0.07] text-[10px] font-medium text-ink-secondary">
+                <span id="preview-mode-badge" class="px-2 py-0.5 rounded bg-surface-850 border border-line text-[10px] font-medium text-ink-secondary">
                   Chat Biasa
                 </span>
               </div>
 
               <!-- Switcher: Pesan Reminder vs Silent DM -->
-              <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-surface-950 border border-white/[0.07]">
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-surface-950 border border-line">
                 <button type="button" data-preview-mode="reminder" class="preview-tab is-active px-3 py-1.5 rounded-md text-xs font-medium text-ink-secondary transition-colors cursor-pointer">
                   Pesan Reminder
                 </button>
@@ -1446,9 +1451,9 @@
               <div id="preview-stage-bar" class="flex items-center justify-between gap-2 text-[11px]">
                 <span class="text-ink-secondary">Tahap preview:</span>
                 <div class="inline-flex items-center gap-1">
-                  <button type="button" data-preview-stage="1" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-800 text-ink-primary border border-white/[0.12] font-mono cursor-pointer">R1</button>
-                  <button type="button" data-preview-stage="2" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-white/[0.07] font-mono cursor-pointer">R2</button>
-                  <button type="button" data-preview-stage="3" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-white/[0.07] font-mono cursor-pointer">R3</button>
+                  <button type="button" data-preview-stage="1" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-800 text-ink-primary border border-line-hover font-mono cursor-pointer">R1</button>
+                  <button type="button" data-preview-stage="2" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-line font-mono cursor-pointer">R2</button>
+                  <button type="button" data-preview-stage="3" class="preview-stage-btn px-2 py-0.5 rounded bg-surface-950 text-ink-secondary border border-line font-mono cursor-pointer">R3</button>
                 </div>
               </div>
 
@@ -1534,8 +1539,8 @@
         </div>
 
         <!-- Consent Status Card -->
-        <section class="bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
+        <section class="panel-surface rounded-xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
             <div>
               <h2 class="text-sm font-semibold text-ink-primary">Status Persetujuan &amp; Privasi Data</h2>
               <p class="text-xs text-ink-secondary mt-0.5">Ringkasan izin pencatatan data yang berlaku pada akun Discord kamu.</p>
@@ -1547,22 +1552,22 @@
           </div>
 
           <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-            <div class="p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+            <div class="p-4 rounded-xl bg-surface-850 border border-line">
               <dt class="text-xs text-ink-secondary">Status Persetujuan</dt>
               <dd id="privacy-consent-status" class="mt-1 font-semibold text-emerald-400">Disetujui</dd>
             </div>
 
-            <div class="p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+            <div class="p-4 rounded-xl bg-surface-850 border border-line">
               <dt class="text-xs text-ink-secondary">Versi Persetujuan</dt>
               <dd id="privacy-consent-version" class="mt-1 font-mono font-semibold text-ink-primary">v1.0</dd>
             </div>
 
-            <div class="p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+            <div class="p-4 rounded-xl bg-surface-850 border border-line">
               <dt class="text-xs text-ink-secondary">Tanggal Disetujui</dt>
               <dd id="privacy-consented-at" class="mt-1 font-medium text-ink-primary">-</dd>
             </div>
 
-            <div class="p-4 rounded-xl bg-surface-850 border border-white/[0.07]">
+            <div class="p-4 rounded-xl bg-surface-850 border border-line">
               <dt class="text-xs text-ink-secondary">Masa Retensi Data</dt>
               <dd id="privacy-retention" class="mt-1 font-medium text-ink-primary" data-retention-text>1 tahun (365 hari)</dd>
             </div>
@@ -1574,7 +1579,7 @@
         </section>
 
         <!-- Data Portability / Export CSV Card -->
-        <section class="bg-surface-900 border border-white/[0.07] rounded-xl p-5 sm:p-6">
+        <section class="panel-surface rounded-xl p-5 sm:p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 class="text-sm font-semibold text-ink-primary">Ekspor Data Pribadi</h3>
@@ -1585,7 +1590,7 @@
             <button
               id="btn-export-csv"
               type="button"
-              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.1] text-ink-primary text-xs font-semibold transition-colors cursor-pointer"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line-hover text-ink-primary text-xs font-semibold transition-colors cursor-pointer"
             >
               <svg class="w-4 h-4 text-ink-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1634,7 +1639,7 @@
 
     <!-- Floating Sticky Save Bar (Muncul otomatis saat ada perubahan belum disimpan di Pengaturan) -->
     <div id="floating-save-bar" class="hidden fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none">
-      <div id="floating-save-card" class="pointer-events-auto max-w-3xl mx-auto rounded-xl bg-surface-900/95 backdrop-blur-md border border-white/[0.12] shadow-2xl shadow-black/75 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 save-bar-slide">
+      <div id="floating-save-card" class="pointer-events-auto max-w-3xl mx-auto rounded-xl bg-surface-900/95 backdrop-blur-md border border-line-hover shadow-2xl shadow-black/75 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 save-bar-slide">
         <div class="flex items-center gap-2.5">
           <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
           <span class="text-xs sm:text-sm font-medium text-ink-primary">
@@ -1645,7 +1650,7 @@
           <button
             id="btn-floating-reset"
             type="button"
-            class="px-3.5 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-white/[0.08] text-ink-secondary hover:text-ink-primary text-xs font-medium transition-colors cursor-pointer"
+            class="px-3.5 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line text-ink-secondary hover:text-ink-primary text-xs font-medium transition-colors cursor-pointer"
           >
             Batalkan
           </button>
@@ -1665,7 +1670,7 @@
     </div>
 
     <!-- Dashboard Footer -->
-    <footer class="border-t border-white/[0.06] py-4 mt-8">
+    <footer class="border-t border-line-subtle py-4 mt-8">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
         <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
         <span>Voice Channel Health Dashboard &bull; Powered by Supabase &amp; n8n</span>

@@ -1,7 +1,7 @@
 /* =========================================================
-   N.A.N.A Custom Styles — Balanced Health-Tech Dark Console
-   Charcoal Base (#0D0F10) + Ambient Depth + Subtle Inner Gradients
-   Low Eye-Strain with Living Teal/Mint Micro-Accents
+   N.A.N.A Custom Styles — Elevated Dark Charcoal/Slate Console
+   Main BG: #121518 | Card: #1A1E22 -> #171B1F | Nested/Input: #21262B
+   Border: #2C3238 (Hover: #363E46) | Text: #EDF2F7 / #9AA5B1
    ========================================================= */
 
 html {
@@ -9,35 +9,39 @@ html {
   color-scheme: dark;
 }
 
-/* 1. Ambient Background Glow (Depth halus tanpa silau) */
+/* 1. Ambient Background Glow di atas Dark Charcoal lembut (#121518) */
 body {
-  background-color: #0D0F10;
+  background-color: #121518;
   background-image:
-    radial-gradient(ellipse 68% 42% at 18% -6%, rgba(20, 184, 166, 0.065) 0%, rgba(20, 184, 166, 0.02) 45%, transparent 75%),
-    radial-gradient(ellipse 46% 36% at 88% 102%, rgba(45, 212, 191, 0.04) 0%, transparent 70%);
+    radial-gradient(ellipse 68% 42% at 18% -6%, rgba(20, 184, 166, 0.07) 0%, rgba(20, 184, 166, 0.02) 46%, transparent 76%),
+    radial-gradient(ellipse 46% 36% at 88% 102%, rgba(45, 212, 191, 0.045) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
-/* 2. Surface & KPI Card Depth (Subtle Inner Gradient + Smooth Hover) */
+/* Pastikan canvas grafik (terutama Donut Chart) selalu tajam tanpa drop-shadow */
+canvas {
+  filter: none !important;
+}
+
+/* 2. Surface & KPI Card Depth (#1A1E22 -> #171B1F + Border #2C3238) */
 .kpi-card {
-  background: linear-gradient(180deg, #181C1E 0%, #131618 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  background: linear-gradient(180deg, #1C2126 0%, #171B1F 100%);
+  border: 1px solid #2C3238;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .kpi-card:hover {
-  border-color: rgba(45, 212, 191, 0.24);
+  border-color: #363E46;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 10px 26px -14px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(45, 212, 191, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 10px 24px -14px rgba(0, 0, 0, 0.55);
   transform: translateY(-1px);
 }
 
 .panel-surface {
-  background: linear-gradient(180deg, #161A1C 0%, #131618 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, #1A1E22 0%, #171B1F 100%);
+  border: 1px solid #2C3238;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
@@ -123,7 +127,7 @@ body {
   80% { transform: translateX(3px); }
 }
 
-/* Custom Toggle Switch */
+/* Custom Toggle Switch (Proporsional di atas surface #21262B) */
 .toggle-switch {
   position: relative;
   display: inline-block;
@@ -141,9 +145,10 @@ body {
 .toggle-slider {
   position: absolute;
   inset: 0;
-  background-color: #262B2E;
+  background-color: #323941;
+  border: 1px solid #3C454E;
   border-radius: 9999px;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .toggle-slider::before {
@@ -151,24 +156,25 @@ body {
   position: absolute;
   height: 16px;
   width: 16px;
-  left: 3px;
-  bottom: 3px;
-  background-color: #E5E7EB;
+  left: 2px;
+  bottom: 2px;
+  background-color: #EDF2F7;
   border-radius: 50%;
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background-color: #1F8A7C;
+  background-color: #14B8A6;
+  border-color: #2DD4BF;
 }
 
 .toggle-switch input:focus-visible + .toggle-slider {
-  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.3);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.32);
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
   transform: translateX(18px);
-  background-color: #F1F5F9;
+  background-color: #FFFFFF;
 }
 
 /* Hilangkan tombol panah spinner bawaan browser pada input number */
@@ -191,49 +197,49 @@ input[type="number"] {
   transform: rotate(180deg);
 }
 
-/* 4. Micro-Accents: Dashboard Navigation Tabs */
+/* Micro-Accents: Dashboard Navigation Tabs */
 .nav-tab {
-  color: #8B949E;
+  color: #9AA5B1;
   border-color: transparent;
 }
 
 .nav-tab:hover {
-  color: #E5E7EB;
-  background-color: rgba(255, 255, 255, 0.04);
+  color: #EDF2F7;
+  background-color: #21262B;
 }
 
 .nav-tab.is-active {
   color: #5EEAD4;
   background-color: rgba(45, 212, 191, 0.12);
-  border-color: rgba(45, 212, 191, 0.32);
+  border-color: rgba(45, 212, 191, 0.36);
 }
 
-/* 4. Micro-Accents: Range Filter Pills (7H / 1B / 3B / 1T / Semua) */
+/* Micro-Accents: Range Filter Pills (7H / 1B / 3B / 1T / Semua) */
 .range-pill {
-  color: #8B949E;
+  color: #9AA5B1;
 }
 
 .range-pill:hover {
-  color: #E5E7EB;
-  background-color: rgba(255, 255, 255, 0.03);
+  color: #EDF2F7;
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
 .range-pill.is-active {
   background-color: rgba(45, 212, 191, 0.12);
   color: #5EEAD4;
-  border-color: rgba(45, 212, 191, 0.34);
+  border-color: rgba(45, 212, 191, 0.36);
 }
 
-/* Preset Interval Buttons & Persona Cards (Subtle Muted Active State) */
+/* Preset Interval Buttons & Persona Cards */
 .preset-btn.is-active {
-  background-color: rgba(45, 212, 191, 0.1);
-  border-color: rgba(45, 212, 191, 0.42);
+  background-color: rgba(45, 212, 191, 0.12) !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
   color: #5EEAD4;
 }
 
 .persona-card.is-selected {
-  background-color: rgba(45, 212, 191, 0.09);
-  border-color: rgba(45, 212, 191, 0.45);
+  background-color: rgba(45, 212, 191, 0.12) !important;
+  border-color: rgba(45, 212, 191, 0.48) !important;
 }
 
 .preview-tab.is-active {
@@ -242,15 +248,15 @@ input[type="number"] {
 }
 
 .silent-chip.is-active {
-  background-color: rgba(88, 101, 242, 0.2);
-  border-color: rgba(88, 101, 242, 0.5);
-  color: #C9CDFB;
+  background-color: rgba(88, 101, 242, 0.22) !important;
+  border-color: rgba(88, 101, 242, 0.55) !important;
+  color: #D6D9FD !important;
 }
 
 /* Discord Authentic Dark Mode Preview Surface */
 .discord-preview-surface {
   background-color: #313338;
-  border: 1px solid #1E1F22;
+  border: 1px solid #26282C;
 }
 
 /* Embed warna persis 5793266 (#5865F2) seperti bot N.A.N.A asli */
@@ -288,7 +294,7 @@ input[type="number"] {
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -303,21 +309,21 @@ input[type="number"] {
   }
 }
 
-/* Custom Scrollbar untuk Dark Charcoal */
+/* Custom Scrollbar selaras dengan palet #121518 / #2C3238 */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0D0F10;
+  background: #121518;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272B2E;
+  background: #2C3238;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #363C40;
+  background: #3B434B;
 }

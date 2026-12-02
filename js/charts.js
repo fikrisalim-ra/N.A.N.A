@@ -1,8 +1,8 @@
 /**
  * N.A.N.A Analytics Charts Module (Chart.js v4)
- * Balanced Health-Tech Dark Mode:
+ * Elevated Dark Charcoal/Slate Palette:
  * 1) Bar Chart Tren Durasi: vertical linear gradient segar (#2DD4BF -> rgba(20,184,166,0.15)), top rounded 6px
- * 2) Doughnut Chart: subtle drop-shadow + ringkasan total durasi & top server di tengah lubang donut
+ * 2) Doughnut Chart: tajam tanpa drop-shadow + ringkasan total durasi & top server di tengah lubang donut
  * 3) Hourly Activity Chart: vertical linear gradient teal (normal) vs soft rose (larut malam)
  */
 window.NANA = window.NANA || {};
@@ -14,16 +14,15 @@ window.NANA = window.NANA || {};
   let serverChartInstance = null;
   let hourlyChartInstance = null;
 
-  // Palet seimbang: hidup namun tetap kalem di atas surface charcoal
   const SERVER_COLORS = [
-    '#22B8A6', // Fresh Clinical Teal
+    '#22B8A6', // Clinical Teal
     '#38BDF8', // Soft Sky
     '#6366F1', // Calm Indigo
     '#34D399', // Soft Emerald
     '#EAB308', // Warm Amber
     '#FB7185', // Soft Rose
     '#A78BFA', // Soft Violet
-    '#64748B', // Slate
+    '#7B8794', // Slate
   ];
 
   function createVerticalGradient(ctx, chartArea, topColor, midColor, bottomColor) {
@@ -35,20 +34,9 @@ window.NANA = window.NANA || {};
     return gradient;
   }
 
-  // Custom Plugin untuk Donut Chart: subtle drop-shadow + center summary text
-  const donutDepthAndCenterPlugin = {
-    id: 'donutDepthAndCenter',
-    beforeDatasetDraw(chart) {
-      const { ctx } = chart;
-      ctx.save();
-      ctx.shadowColor = 'rgba(20, 184, 166, 0.22)';
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 3;
-    },
-    afterDatasetDraw(chart) {
-      chart.ctx.restore();
-    },
+  // Custom Plugin Donut Chart: murni teks ringkasan tajam di tengah (tanpa shadowBlur agar cincin tajam)
+  const donutCenterSummaryPlugin = {
+    id: 'donutCenterSummary',
     afterDraw(chart) {
       const meta = chart.$centerSummary;
       if (!meta) return;
@@ -64,12 +52,12 @@ window.NANA = window.NANA || {};
       ctx.textBaseline = 'middle';
 
       // Angka utama (Total durasi periode)
-      ctx.fillStyle = '#E5E7EB';
+      ctx.fillStyle = '#EDF2F7';
       ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillText(meta.primaryText, centerX, centerY - 8);
 
       // Subteks ringkas (persentase top server)
-      ctx.fillStyle = '#8B949E';
+      ctx.fillStyle = '#9AA5B1';
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.fillText(meta.secondaryText, centerX, centerY + 12);
 
@@ -115,8 +103,8 @@ window.NANA = window.NANA || {};
                   chart.ctx,
                   chart.chartArea,
                   'rgba(45, 212, 191, 0.88)',
-                  'rgba(20, 184, 166, 0.45)',
-                  'rgba(20, 184, 166, 0.14)'
+                  'rgba(20, 184, 166, 0.48)',
+                  'rgba(20, 184, 166, 0.15)'
                 );
               },
               hoverBackgroundColor(context) {
@@ -125,11 +113,11 @@ window.NANA = window.NANA || {};
                   chart.ctx,
                   chart.chartArea,
                   'rgba(94, 234, 212, 0.95)',
-                  'rgba(45, 212, 191, 0.6)',
-                  'rgba(20, 184, 166, 0.22)'
+                  'rgba(45, 212, 191, 0.62)',
+                  'rgba(20, 184, 166, 0.24)'
                 );
               },
-              borderColor: 'rgba(45, 212, 191, 0.45)',
+              borderColor: 'rgba(45, 212, 191, 0.48)',
               borderWidth: { top: 1, right: 0, bottom: 0, left: 0 },
               borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
               borderSkipped: 'bottom',
@@ -144,10 +132,10 @@ window.NANA = window.NANA || {};
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#181C1E',
-              titleColor: '#E5E7EB',
-              bodyColor: '#9CA3AF',
-              borderColor: 'rgba(45, 212, 191, 0.25)',
+              backgroundColor: '#21262B',
+              titleColor: '#EDF2F7',
+              bodyColor: '#CBD5E1',
+              borderColor: '#363E46',
               borderWidth: 1,
               padding: 10,
               cornerRadius: 8,
@@ -165,7 +153,7 @@ window.NANA = window.NANA || {};
               grid: { display: false },
               border: { display: false },
               ticks: {
-                color: '#8B949E',
+                color: '#9AA5B1',
                 autoSkip: true,
                 maxTicksLimit: 10,
                 font: { family: '"Plus Jakarta Sans", sans-serif', size: 11 },
@@ -174,10 +162,10 @@ window.NANA = window.NANA || {};
             y: {
               beginAtZero: true,
               suggestedMax: 60,
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              grid: { color: 'rgba(154, 165, 177, 0.1)' },
               border: { display: false },
               ticks: {
-                color: '#8B949E',
+                color: '#9AA5B1',
                 font: { family: '"JetBrains Mono", monospace', size: 11 },
                 callback(value) {
                   return Utils.formatMinutesShort(value);
@@ -190,7 +178,7 @@ window.NANA = window.NANA || {};
     },
 
     /**
-     * 2) Doughnut Chart Distribusi per Server + Drop-Shadow + Ringkasan di Tengah Donut.
+     * 2) Doughnut Chart Distribusi per Server (Crisp tanpa drop-shadow + Ringkasan di Tengah Donut).
      */
     renderServerDoughnutChart(canvasEl, servers, animate = true) {
       if (!canvasEl || typeof window.Chart === 'undefined') return;
@@ -232,16 +220,16 @@ window.NANA = window.NANA || {};
       const ctx = canvasEl.getContext('2d');
       serverChartInstance = new window.Chart(ctx, {
         type: 'doughnut',
-        plugins: [donutDepthAndCenterPlugin],
+        plugins: [donutCenterSummaryPlugin],
         data: {
           labels,
           datasets: [
             {
               data: dataMinutes,
               backgroundColor: bgColors,
-              borderColor: '#15191B',
+              borderColor: '#191D21',
               borderWidth: 2,
-              hoverOffset: 5,
+              hoverOffset: 4,
             },
           ],
         },
@@ -249,15 +237,15 @@ window.NANA = window.NANA || {};
           responsive: true,
           maintainAspectRatio: false,
           cutout: '73%',
-          layout: { padding: 8 },
+          layout: { padding: 4 },
           animation: animate ? { duration: 400 } : false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#181C1E',
-              titleColor: '#E5E7EB',
-              bodyColor: '#9CA3AF',
-              borderColor: 'rgba(255, 255, 255, 0.1)',
+              backgroundColor: '#21262B',
+              titleColor: '#EDF2F7',
+              bodyColor: '#CBD5E1',
+              borderColor: '#363E46',
               borderWidth: 1,
               padding: 10,
               cornerRadius: 8,
@@ -312,17 +300,17 @@ window.NANA = window.NANA || {};
                   return createVerticalGradient(
                     chart.ctx,
                     chart.chartArea,
-                    'rgba(244, 114, 134, 0.78)',
-                    'rgba(190, 75, 95, 0.42)',
-                    'rgba(190, 75, 95, 0.12)'
+                    'rgba(244, 114, 134, 0.8)',
+                    'rgba(190, 75, 95, 0.44)',
+                    'rgba(190, 75, 95, 0.14)'
                   );
                 }
                 return createVerticalGradient(
                   chart.ctx,
                   chart.chartArea,
-                  'rgba(45, 212, 191, 0.76)',
-                  'rgba(20, 184, 166, 0.38)',
-                  'rgba(20, 184, 166, 0.12)'
+                  'rgba(45, 212, 191, 0.78)',
+                  'rgba(20, 184, 166, 0.4)',
+                  'rgba(20, 184, 166, 0.14)'
                 );
               },
               hoverBackgroundColor(context) {
@@ -345,10 +333,10 @@ window.NANA = window.NANA || {};
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#181C1E',
-              titleColor: '#E5E7EB',
-              bodyColor: '#9CA3AF',
-              borderColor: 'rgba(255, 255, 255, 0.1)',
+              backgroundColor: '#21262B',
+              titleColor: '#EDF2F7',
+              bodyColor: '#CBD5E1',
+              borderColor: '#363E46',
               borderWidth: 1,
               padding: 10,
               cornerRadius: 8,
@@ -372,7 +360,7 @@ window.NANA = window.NANA || {};
               grid: { display: false },
               border: { display: false },
               ticks: {
-                color: '#8B949E',
+                color: '#9AA5B1',
                 autoSkip: true,
                 maxTicksLimit: 12,
                 font: { family: '"JetBrains Mono", monospace', size: 10 },
@@ -381,10 +369,10 @@ window.NANA = window.NANA || {};
             y: {
               beginAtZero: true,
               suggestedMax: 30,
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              grid: { color: 'rgba(154, 165, 177, 0.1)' },
               border: { display: false },
               ticks: {
-                color: '#8B949E',
+                color: '#9AA5B1',
                 font: { family: '"JetBrains Mono", monospace', size: 10 },
                 callback(value) {
                   return Utils.formatMinutesShort(value);
