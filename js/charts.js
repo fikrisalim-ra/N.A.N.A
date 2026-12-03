@@ -15,10 +15,10 @@ window.NANA = window.NANA || {};
   let hourlyChartInstance = null;
 
   const SERVER_COLORS = [
-    '#22B8A6', // Clinical Teal
+    '#3B82F6', // Primary Blue
     '#38BDF8', // Soft Sky
-    '#6366F1', // Calm Indigo
-    '#34D399', // Soft Emerald
+    '#818CF8', // Soft Indigo
+    '#2DD4BF', // Clinical Teal
     '#EAB308', // Warm Amber
     '#FB7185', // Soft Rose
     '#A78BFA', // Soft Violet
@@ -102,9 +102,9 @@ window.NANA = window.NANA || {};
                 return createVerticalGradient(
                   chart.ctx,
                   chart.chartArea,
-                  'rgba(45, 212, 191, 0.88)',
-                  'rgba(20, 184, 166, 0.48)',
-                  'rgba(20, 184, 166, 0.15)'
+                  'rgba(96, 165, 250, 0.88)',
+                  'rgba(59, 130, 246, 0.48)',
+                  'rgba(59, 130, 246, 0.14)'
                 );
               },
               hoverBackgroundColor(context) {
@@ -112,12 +112,12 @@ window.NANA = window.NANA || {};
                 return createVerticalGradient(
                   chart.ctx,
                   chart.chartArea,
-                  'rgba(94, 234, 212, 0.95)',
-                  'rgba(45, 212, 191, 0.62)',
-                  'rgba(20, 184, 166, 0.24)'
+                  'rgba(147, 197, 253, 0.95)',
+                  'rgba(96, 165, 250, 0.62)',
+                  'rgba(59, 130, 246, 0.24)'
                 );
               },
-              borderColor: 'rgba(45, 212, 191, 0.48)',
+              borderColor: 'rgba(96, 165, 250, 0.48)',
               borderWidth: { top: 1, right: 0, bottom: 0, left: 0 },
               borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
               borderSkipped: 'bottom',
@@ -308,9 +308,9 @@ window.NANA = window.NANA || {};
                 return createVerticalGradient(
                   chart.ctx,
                   chart.chartArea,
-                  'rgba(45, 212, 191, 0.78)',
-                  'rgba(20, 184, 166, 0.4)',
-                  'rgba(20, 184, 166, 0.14)'
+                  'rgba(96, 165, 250, 0.8)',
+                  'rgba(59, 130, 246, 0.42)',
+                  'rgba(59, 130, 246, 0.14)'
                 );
               },
               hoverBackgroundColor(context) {
@@ -318,7 +318,7 @@ window.NANA = window.NANA || {};
                 const bucket = (chart.$hourBuckets || hourBuckets)[dataIndex];
                 return bucket?.isLateNight
                   ? 'rgba(251, 113, 133, 0.92)'
-                  : 'rgba(94, 234, 212, 0.92)';
+                  : 'rgba(147, 197, 253, 0.92)';
               },
               borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
               borderSkipped: 'bottom',

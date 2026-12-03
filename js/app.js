@@ -561,7 +561,7 @@
     els.previewStageButtons.forEach((btn) => {
       const active = Number(btn.dataset.previewStage) === stage;
       btn.className = active
-        ? 'preview-stage-btn px-2 py-0.5 rounded bg-mint/15 text-[#5EEAD4] border border-mint/40 font-mono cursor-pointer'
+        ? 'preview-stage-btn px-2 py-0.5 rounded bg-mint/15 text-[#93C5FD] border border-mint/40 font-mono cursor-pointer'
         : 'preview-stage-btn px-2 py-0.5 rounded bg-surface-850 text-ink-secondary border border-line hover:border-line-hover font-mono cursor-pointer';
     });
     renderDiscordLivePreview();

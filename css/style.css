@@ -9,12 +9,12 @@ html {
   color-scheme: dark;
 }
 
-/* 1. Ambient Background Glow di atas Dark Charcoal lembut (#121518) */
+/* 1. Ambient Background Glow di atas Dark Charcoal lembut (#121518) — Versi Biru */
 body {
   background-color: #121518;
   background-image:
-    radial-gradient(ellipse 68% 42% at 18% -6%, rgba(20, 184, 166, 0.07) 0%, rgba(20, 184, 166, 0.02) 46%, transparent 76%),
-    radial-gradient(ellipse 46% 36% at 88% 102%, rgba(45, 212, 191, 0.045) 0%, transparent 70%);
+    radial-gradient(ellipse 68% 42% at 18% -6%, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.025) 46%, transparent 76%),
+    radial-gradient(ellipse 46% 36% at 88% 102%, rgba(96, 165, 250, 0.05) 0%, transparent 70%);
   background-attachment: fixed;
 }
 
@@ -74,7 +74,7 @@ canvas {
   position: absolute;
   inset: -3px;
   border-radius: 9999px;
-  background-color: rgba(45, 212, 191, 0.35);
+  background-color: rgba(96, 165, 250, 0.35);
   animation: subtlePulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -84,8 +84,8 @@ canvas {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background-color: #2DD4BF;
-  box-shadow: 0 0 8px rgba(45, 212, 191, 0.45);
+  background-color: #60A5FA;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
 }
 
 @keyframes subtlePulse {
@@ -164,12 +164,12 @@ canvas {
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background-color: #14B8A6;
-  border-color: #2DD4BF;
+  background-color: #3B82F6;
+  border-color: #60A5FA;
 }
 
 .toggle-switch input:focus-visible + .toggle-slider {
-  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.32);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.34);
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
@@ -209,9 +209,9 @@ input[type="number"] {
 }
 
 .nav-tab.is-active {
-  color: #5EEAD4;
-  background-color: rgba(45, 212, 191, 0.12);
-  border-color: rgba(45, 212, 191, 0.36);
+  color: #93C5FD;
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.36);
 }
 
 /* Micro-Accents: Range Filter Pills (7H / 1B / 3B / 1T / Semua) */
@@ -225,26 +225,26 @@ input[type="number"] {
 }
 
 .range-pill.is-active {
-  background-color: rgba(45, 212, 191, 0.12);
-  color: #5EEAD4;
-  border-color: rgba(45, 212, 191, 0.36);
+  background-color: rgba(59, 130, 246, 0.14);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.36);
 }
 
 /* Preset Interval Buttons & Persona Cards */
 .preset-btn.is-active {
-  background-color: rgba(45, 212, 191, 0.12) !important;
-  border-color: rgba(45, 212, 191, 0.45) !important;
-  color: #5EEAD4;
+  background-color: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #93C5FD;
 }
 
 .persona-card.is-selected {
-  background-color: rgba(45, 212, 191, 0.12) !important;
-  border-color: rgba(45, 212, 191, 0.48) !important;
+  background-color: rgba(59, 130, 246, 0.13) !important;
+  border-color: rgba(96, 165, 250, 0.48) !important;
 }
 
 .preview-tab.is-active {
-  background-color: rgba(45, 212, 191, 0.12);
-  color: #5EEAD4;
+  background-color: rgba(59, 130, 246, 0.14);
+  color: #93C5FD;
 }
 
 .silent-chip.is-active {
