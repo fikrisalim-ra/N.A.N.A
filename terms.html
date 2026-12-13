@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syarat &amp; Ketentuan — N.A.N.A</title>
+  <meta name="description" content="Syarat dan Ketentuan penggunaan bot Discord serta Web Dashboard N.A.N.A (Nightingale Autonomous Nursing Assistant)." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="nana%20bg%20white-01favicon%2032p.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            mint: {
+              DEFAULT: '#60A5FA',
+              hover: '#3B82F6',
+              muted: '#2563EB',
+            },
+            discord: {
+              DEFAULT: '#5865F2',
+              hover: '#4752C4',
+            },
+            surface: {
+              950: '#121518',
+              900: '#1A1E22',
+              850: '#21262B',
+              800: '#282E35',
+            },
+            line: {
+              DEFAULT: '#2C3238',
+              hover: '#363E46',
+              subtle: '#252A30',
+            },
+            ink: {
+              primary: '#EDF2F7',
+              secondary: '#9AA5B1',
+              muted: '#7B8794',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-surface-950 text-ink-primary min-h-screen flex flex-col antialiased selection:bg-mint/25 selection:text-ink-primary">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-surface-950/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-surface-850 border border-line flex items-center justify-center">
+          <svg class="w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <span class="font-bold text-sm tracking-tight text-ink-primary">N.A.N.A</span>
+      </a>
+
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6 fade-in">
+    <!-- Title Header -->
+    <div class="space-y-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-mint/10 border border-mint/25 text-[#93C5FD] text-[11px] font-medium">
+        Versi v1.0 &bull; Ketentuan Layanan
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">Syarat &amp; Ketentuan</h1>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        Dengan mengakses dashboard atau menggunakan bot Discord <strong class="text-ink-primary">N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong>, kamu menyetujui ketentuan penggunaan berikut.
+      </p>
+    </div>
+
+    <!-- Section 1: Deskripsi Layanan -->
+    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-base font-semibold text-ink-primary">1. Ruang Lingkup Layanan</h2>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        N.A.N.A adalah sistem asisten pengingat istirahat otomatis berbasis durasi sesi Voice Channel Discord. Layanan ini membantu pengguna memantau kebiasaan durasi Voice Channel dan menerima pengingat berkala melalui Direct Message (DM) Discord pada server yang telah mengundang bot N.A.N.A.
+      </p>
+    </section>
+
+    <!-- Section 2: Penafian Medis -->
+    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3 border-amber-500/25">
+      <h2 class="text-base font-semibold text-ink-primary">2. Bukan Pengganti Nasihat Medis Profesional</h2>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        Seluruh pesan pengingat, tips jeda layar, hidrasi, maupun rekomendasi istirahat yang dikirimkan oleh N.A.N.A (baik mode statis maupun AI) bersifat informatif dan preventif ringan semata. <strong class="text-ink-primary">N.A.N.A bukan perangkat medis dan bukan pengganti diagnosis, nasihat, atau perawatan dari tenaga kesehatan profesional.</strong> Jika kamu mengalami keluhan kesehatan, segera konsultasikan dengan dokter atau profesional medis.
+      </p>
+    </section>
+
+    <!-- Section 3: Penggunaan yang Wajar -->
+    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-base font-semibold text-ink-primary">3. Etika &amp; Larangan Penyalahgunaan</h2>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        Pengguna diharapkan menggunakan bot dan dashboard N.A.N.A secara bertanggung jawab dan mematuhi <em>Discord Terms of Service</em>. Pengguna dilarang untuk:
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink-secondary leading-relaxed">
+        <li>Menyalahgunakan bot, dashboard, atau alur pengiriman DM untuk aktivitas spam, pelecehan, atau gangguan terhadap pengguna lain.</li>
+        <li>Mencoba mengeksploitasi celah keamanan, melakukan permintaan berlebih (rate abuse), atau memanipulasi data akun milik pengguna lain.</li>
+        <li>Menggunakan layanan jika berusia di bawah 18 tahun tanpa persetujuan yang sah.</li>
+      </ul>
+    </section>
+
+    <!-- Section 4: Ketersediaan Layanan -->
+    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-base font-semibold text-ink-primary">4. Ketersediaan &amp; Pembaruan Layanan</h2>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        N.A.N.A disediakan sebagaimana adanya (<em>as is</em>) sebagai proyek penelitian dan pengembangan berkelanjutan. Ketersediaan bot bergantung pada layanan pihak ketiga seperti Discord, Supabase, dan server otomasi n8n. Kami dapat memperbarui fitur atau ketentuan ini sewaktu-waktu demi peningkatan kualitas layanan.
+      </p>
+    </section>
+
+    <!-- Back Button -->
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-xs sm:text-sm font-medium text-ink-primary transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Kembali ke Beranda</span>
+      </a>
+      <a href="privacy.html" class="text-xs text-ink-secondary hover:text-mint transition-colors">
+        &larr; Baca Kebijakan Privasi
+      </a>
+    </div>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="border-t border-line-subtle py-5 mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ink-muted">
+      <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-ink-secondary">
+        <a href="privacy.html" class="hover:text-ink-primary transition-colors">Kebijakan Privasi</a>
+        <span class="text-ink-muted">&bull;</span>
+        <a href="terms.html" class="text-ink-primary font-medium">Syarat &amp; Ketentuan</a>
+        <span class="text-ink-muted">&bull;</span>
+        <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
