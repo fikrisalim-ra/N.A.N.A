@@ -133,18 +133,20 @@
       <!-- Hero Section -->
       <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
         <div class="max-w-3xl mx-auto text-center">
-          <div
+          <div data-reveal data-reveal-delay="0"
             class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-900 border border-line text-ink-secondary text-xs font-medium mb-6">
             <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
             <span>Nightingale Autonomous Nursing Assistant</span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink-primary leading-[1.15]">
+          <h1 data-reveal data-reveal-delay="70"
+            class="text-3xl sm:text-5xl font-bold tracking-tight text-ink-primary leading-[1.15]">
             Asisten Kesehatan Digital untuk
             <span class="text-mint">Ritme Istirahat di Discord</span>
           </h1>
 
-          <p class="mt-5 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-2xl mx-auto">
+          <p data-reveal data-reveal-delay="130"
+            class="mt-5 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-2xl mx-auto">
             <strong class="text-ink-primary font-semibold">N.A.N.A</strong> tidak hanya mengirimkan pengingat istirahat
             berkala melalui <strong class="text-ink-primary font-semibold">DM Discord</strong>, tetapi juga <strong
               class="text-ink-primary font-semibold">mencatat aktivitas dan durasi keberadaanmu di Voice
@@ -158,9 +160,10 @@
           </div>
 
           <!-- Primary CTA -->
-          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div data-reveal data-reveal-delay="190"
+            class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button type="button" data-discord-login
-              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-discord hover:bg-discord-hover text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-discord hover:bg-discord-hover hover:-translate-y-0.5 active:translate-y-0 text-white font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
               <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
@@ -169,7 +172,7 @@
             </button>
             <a href="https://discord.com/oauth2/authorize?client_id=1573785683703890051" target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-ink-primary font-medium text-sm transition-colors inline-flex items-center justify-center gap-2">
+              class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface-900 hover:bg-surface-850 hover:-translate-y-0.5 active:translate-y-0 border border-line hover:border-line-hover text-ink-primary font-medium text-sm transition-all duration-200 inline-flex items-center justify-center gap-2">
               <svg class="w-4 h-4 text-mint shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -178,7 +181,7 @@
               <span>Tambah ke Server Discord</span>
             </a>
           </div>
-          <div class="mt-3.5">
+          <div data-reveal data-reveal-delay="240" class="mt-3.5">
             <a href="#tentang-nana"
               class="inline-flex items-center gap-1 text-xs text-ink-secondary hover:text-ink-primary transition-colors">
               <span>Kenali N.A.N.A lebih lanjut</span>
@@ -190,17 +193,17 @@
 
           <!-- Highlight Strip -->
           <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="80" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Pencatatan &amp; Analitik Aktivitas VC</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Mencatat berapa lama kamu berada di Voice
                 Channel (jam masuk, keluar, dan server) untuk grafik tren hingga 1 tahun dan pola jam aktif.</p>
             </div>
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="150" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Pengingat Bertahap via DM</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">3 tahap interval istirahat dengan pilihan 6
                 Persona AI atau pesan personal buatanmu sendiri.</p>
             </div>
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="220" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Privasi Berbasis Consent</h3>
               <p class="mt-1.5 text-xs text-ink-secondary leading-relaxed">Data sepenuhnya milikmu. Ekspor CSV, tarik
                 persetujuan, dan hapus riwayat kapan saja.</p>
@@ -214,10 +217,12 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Left: Portrait Image -->
-            <div class="lg:col-span-5 flex justify-center">
-              <div class="w-full max-w-sm overflow-hidden rounded-xl border border-line bg-surface-900">
-                <img src="assets/nana.jpg" alt="N.A.N.A — Nightingale Autonomous Nursing Assistant" loading="lazy"
-                  class="w-full aspect-square object-cover object-top" />
+            <div data-reveal="scale" class="lg:col-span-5 flex justify-center">
+              <div class="group interactive-card w-full max-w-sm overflow-hidden rounded-xl border border-line bg-surface-900">
+                <div class="overflow-hidden">
+                  <img src="assets/nana.jpg" alt="N.A.N.A — Nightingale Autonomous Nursing Assistant" loading="lazy"
+                    class="w-full aspect-square object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                </div>
                 <div class="px-4 py-3 bg-surface-900 border-t border-line flex items-center justify-between">
                   <div>
                     <p class="text-xs font-semibold text-ink-primary">N.A.N.A</p>
@@ -230,7 +235,7 @@
             </div>
 
             <!-- Right: Description -->
-            <div class="lg:col-span-7 space-y-4">
+            <div data-reveal="right" data-reveal-delay="90" class="lg:col-span-7 space-y-4">
               <span class="text-xs font-semibold uppercase tracking-wider text-mint">Mengenal N.A.N.A</span>
               <h2 class="text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">
                 Siapa itu N.A.N.A?
@@ -249,12 +254,12 @@
               </p>
 
               <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="p-4 rounded-xl bg-surface-900 border border-line">
+                <div class="interactive-card p-4 rounded-xl bg-surface-900 border border-line">
                   <p class="text-xs font-semibold text-ink-primary">Pencegahan Kelelahan Digital</p>
                   <p class="mt-1 text-xs text-ink-secondary leading-relaxed">Mengingatkan hidrasi, peregangan otot, dan
                     jeda mata secara berkala di setiap tahap sesi.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-surface-900 border border-line">
+                <div class="interactive-card p-4 rounded-xl bg-surface-900 border border-line">
                   <p class="text-xs font-semibold text-ink-primary">Pemantauan Pola Aktivitas</p>
                   <p class="mt-1 text-xs text-ink-secondary leading-relaxed">Membantu mengenali kebiasaan jam begadang
                     dan tren durasi Voice Channel dari minggu ke bulan.</p>
@@ -268,7 +273,7 @@
       <!-- Section: Cara Kerja + Prasyarat Penting -->
       <section id="cara-kerja" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="text-center max-w-xl mx-auto mb-12">
+          <div data-reveal class="text-center max-w-xl mx-auto mb-12">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Alur Penggunaan</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Cara Kerja N.A.N.A</h2>
             <p class="mt-2.5 text-sm text-ink-secondary">Empat langkah sederhana untuk mulai memantau durasi Voice
@@ -276,7 +281,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="0" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <div
                 class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">
                 01</div>
@@ -285,7 +290,7 @@
                 setujui ketentuan pencatatan data secara transparan.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="70" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <div
                 class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">
                 02</div>
@@ -294,7 +299,7 @@
                 pengingat, zona waktu, serta Persona AI pilihanmu.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="140" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <div
                 class="w-7 h-7 rounded-md bg-surface-850 border border-line text-ink-primary text-xs font-mono font-semibold flex items-center justify-center mb-4">
                 03</div>
@@ -304,7 +309,7 @@
                 Channel.</p>
             </div>
 
-            <div class="p-5 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="210" class="interactive-card p-5 rounded-xl bg-surface-900 border border-line">
               <div
                 class="w-7 h-7 rounded-md bg-mint/10 border border-mint/25 text-mint text-xs font-mono font-semibold flex items-center justify-center mb-4">
                 04</div>
@@ -316,7 +321,7 @@
 
           <!-- Prasyarat Penting & Info Allow Direct Messages -->
           <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-surface-900 border border-amber-500/25 flex items-start gap-3">
+            <div data-reveal data-reveal-delay="80" class="interactive-card p-4 rounded-xl bg-surface-900 border border-amber-500/25 flex items-start gap-3">
               <svg class="w-[18px] h-[18px] shrink-0 mt-0.5 text-amber-400" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
@@ -331,7 +336,7 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-surface-900 border border-mint/25 flex items-start gap-3">
+            <div data-reveal data-reveal-delay="160" class="interactive-card p-4 rounded-xl bg-surface-900 border border-mint/25 flex items-start gap-3">
               <svg class="w-4 h-4 shrink-0 mt-0.5 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -350,7 +355,7 @@
       <!-- Section: Privasi & Transparansi Data -->
       <section id="privasi-data" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="text-center max-w-2xl mx-auto mb-10">
+          <div data-reveal class="text-center max-w-2xl mx-auto mb-10">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Transparansi</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Privasi &amp; Transparansi
               Data</h2>
@@ -360,7 +365,7 @@
           </div>
 
           <!-- Callout Keterbukaan Informasi Pencatatan -->
-          <div class="mb-4 p-5 rounded-xl bg-surface-900 border border-mint/30 flex items-start gap-3.5">
+          <div data-reveal data-reveal-delay="60" class="interactive-card mb-4 p-5 rounded-xl bg-surface-900 border border-mint/30 flex items-start gap-3.5">
             <svg class="w-[18px] h-[18px] shrink-0 mt-0.5 text-mint" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -377,7 +382,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-6 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="60" class="interactive-card p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Data yang Dicatat</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Sistem mencatat <strong class="text-ink-primary">Discord ID</strong>, <strong
@@ -388,7 +393,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="130" class="interactive-card p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Akses Khusus Pribadi</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Riwayat durasi VC dilindungi Row Level Security (RLS) berbasis akun Discord. <strong
@@ -396,7 +401,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="200" class="interactive-card p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Masa Retensi Data</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Riwayat sesi Voice Channel disimpan dengan masa retensi maksimal <strong class="text-ink-primary"
@@ -404,7 +409,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-xl bg-surface-900 border border-line">
+            <div data-reveal data-reveal-delay="270" class="interactive-card p-6 rounded-xl bg-surface-900 border border-line">
               <h3 class="text-sm font-semibold text-ink-primary">Hak Ekspor &amp; Menarik Persetujuan</h3>
               <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 Kamu dapat mengunduh riwayat sesimu (CSV) atau menarik persetujuan kapan saja melalui menu <strong
@@ -418,7 +423,7 @@
       <!-- Section: FAQ Accordion -->
       <section id="faq" class="border-t border-line py-16 sm:py-20">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-          <div class="text-center mb-10">
+          <div data-reveal class="text-center mb-10">
             <span class="text-xs font-semibold uppercase tracking-wider text-mint">Pertanyaan Umum</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink-primary tracking-tight">Frequently Asked Questions
             </h2>
@@ -426,8 +431,8 @@
 
           <div id="faq-list" class="space-y-2.5">
             <!-- FAQ 1 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="0" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Kenapa sesi Voice Channel saya belum tercatat? Apa
                   syarat agar N.A.N.A bekerja?</span>
@@ -436,18 +441,22 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                N.A.N.A hanya bekerja apabila bot N.A.N.A sudah bergabung di
-                server Discord tempat kamu berada dan memiliki izin untuk
-                melihat (<em>View Channel</em>) Voice Channel yang kamu masuki. Pastikan juga kamu sudah menyetujui
-                consent di dashboard dan mengaktifkan DM dari anggota server Discord.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    N.A.N.A hanya bekerja apabila bot N.A.N.A sudah bergabung di
+                    server Discord tempat kamu berada dan memiliki izin untuk
+                    melihat (<em>View Channel</em>) Voice Channel yang kamu masuki. Pastikan juga kamu sudah menyetujui
+                    consent di dashboard dan mengaktifkan DM dari anggota server Discord.
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- FAQ 2 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="50" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apakah N.A.N.A merekam suara atau percakapan di
                   Voice Channel?</span>
@@ -456,16 +465,20 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                Tidak sama sekali. N.A.N.A tidak bergabung ke saluran audio dan tidak merekam suara apa pun. Sistem
-                hanya membaca event status masuk/keluar Voice Channel untuk menghitung durasi sesi.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    Tidak sama sekali. N.A.N.A tidak bergabung ke saluran audio dan tidak merekam suara apa pun. Sistem
+                    hanya membaca event status masuk/keluar Voice Channel untuk menghitung durasi sesi.
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- FAQ 3 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="100" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Bagaimana cara N.A.N.A mengirimkan pengingat
                   istirahat?</span>
@@ -474,17 +487,21 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                Pengingat dikirim secara privat melalui Direct Message (DM) Discord saat durasi sesimu melewati batas
-                Reminder 1, Reminder 2, dan Reminder 3 yang kamu atur. Pastikan pengaturan privasi DM dari anggota
-                server Discord kamu dalam keadaan aktif.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    Pengingat dikirim secara privat melalui Direct Message (DM) Discord saat durasi sesimu melewati batas
+                    Reminder 1, Reminder 2, dan Reminder 3 yang kamu atur. Pastikan pengaturan privasi DM dari anggota
+                    server Discord kamu dalam keadaan aktif.
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- FAQ 4 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="150" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apakah admin server Discord bisa melihat riwayat
                   durasi VC saya?</span>
@@ -493,16 +510,20 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                Tidak. Dashboard N.A.N.A bersifat privat dan menerapkan Row Level Security (RLS) di database sehingga
-                setiap pengguna hanya dapat melihat dan mengelola riwayat miliknya sendiri.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    Tidak. Dashboard N.A.N.A bersifat privat dan menerapkan Row Level Security (RLS) di database sehingga
+                    setiap pengguna hanya dapat melihat dan mengelola riwayat miliknya sendiri.
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- FAQ 5 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="200" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Apa yang terjadi jika saya menarik persetujuan
                   (Withdraw Consent)?</span>
@@ -511,16 +532,20 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                Seluruh riwayat sesi Voice Channel kamu akan langsung dihapus dari database, status pengingat
-                dinonaktifkan, status persetujuan ditandai telah ditarik, dan akunmu otomatis keluar dari dashboard.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    Seluruh riwayat sesi Voice Channel kamu akan langsung dihapus dari database, status pengingat
+                    dinonaktifkan, status persetujuan ditandai telah ditarik, dan akunmu otomatis keluar dari dashboard.
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- FAQ 6 -->
-            <div class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
-              <button type="button"
+            <div data-reveal data-reveal-delay="250" class="faq-item rounded-xl bg-surface-900 border border-line overflow-hidden">
+              <button type="button" aria-expanded="false"
                 class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
                 <span class="text-sm font-semibold text-ink-primary">Dari mana inspirasi nama N.A.N.A?</span>
                 <svg class="faq-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none"
@@ -528,11 +553,15 @@
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
-              <div
-                class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
-                Nama <strong class="text-ink-primary">N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong>
-                merupakan karakter robot perawat dalam gim <em>Wuthering Waves</em>, yang diadaptasi menjadi
-                asisten pengingat istirahat otomatis berbasis Discord untuk menjaga kesehatan pengguna di Voice Channel.
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <div
+                    class="faq-content px-5 pb-4 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-line-subtle pt-3">
+                    Nama <strong class="text-ink-primary">N.A.N.A (Nightingale Autonomous Nursing Assistant)</strong>
+                    merupakan karakter robot perawat dalam gim <em>Wuthering Waves</em>, yang diadaptasi menjadi
+                    asisten pengingat istirahat otomatis berbasis Discord untuk menjaga kesehatan pengguna di Voice Channel.
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -549,20 +578,20 @@
             &bull; Diadaptasi untuk Discord</span>
         </div>
         <div
-          class="pt-2.5 border-t border-line-subtle flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2 text-[11px] text-ink-secondary">
-          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <a href="privacy.html" class="hover:text-ink-primary transition-colors">Kebijakan Privasi</a>
-            <span class="text-ink-muted">&bull;</span>
-            <a href="terms.html" class="hover:text-ink-primary transition-colors">Syarat &amp; Ketentuan</a>
-            <span class="text-ink-muted">&bull;</span>
+          class="pt-2.5 border-t border-line-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ink-secondary">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+            <a href="privacy.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Kebijakan Privasi</a>
+            <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+            <a href="terms.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Syarat &amp; Ketentuan</a>
+            <span class="text-ink-muted" aria-hidden="true">&bull;</span>
             <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer"
-              class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
+              class="hover:text-mint transition-colors whitespace-nowrap">Butuh Bantuan? Hubungi Developer</a>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="text-ink-muted">Powered by Supabase &amp; n8n</span>
-            <span class="text-ink-muted">&bull;</span>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-ink-muted whitespace-nowrap">Powered by Supabase &amp; n8n</span>
+            <span class="text-ink-muted" aria-hidden="true">&bull;</span>
             <a href="https://fikrisalim-ra.github.io/PE-LAB/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors shrink-0 whitespace-nowrap"
               title="Kunjungi PE-Lab">
               <img src="assets/MornyeHairPin-PE-Lab.avif" alt="PE-Lab" loading="lazy"
                 class="w-4 h-4 rounded-[3px] bg-white object-contain p-[1px] shrink-0" />
@@ -1250,24 +1279,131 @@
                   </label>
                 </div>
 
-                <!-- Dropdown: Zona Waktu -->
-                <div class="p-4 rounded-xl bg-[#171B1F] border border-line space-y-2">
+                <!-- Dropdown Custom: Zona Waktu -->
+                <div class="p-4 rounded-xl bg-[#171B1F] border border-line space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <label for="select-timezone" class="text-sm font-medium text-ink-primary">
+                    <label id="tz-dropdown-label" for="tz-dropdown-trigger" class="text-sm font-medium text-ink-primary cursor-pointer">
                       Zona Waktu (Timezone)
                     </label>
                     <span id="timezone-abbr-badge"
-                      class="px-2 py-0.5 rounded bg-surface-850 border border-line text-[11px] font-mono text-ink-secondary">WITA</span>
+                      class="px-2 py-0.5 rounded bg-mint/10 border border-mint/25 text-[11px] font-mono text-[#93C5FD]">WITA</span>
                   </div>
                   <p class="text-xs text-ink-secondary">
                     Dipakai pada jam histori Voice Channel dan pengelompokan grafik harian.
                   </p>
-                  <select id="select-timezone"
-                    class="w-full mt-1 rounded-lg bg-surface-850 border border-line hover:border-line-hover focus:border-mint/50 px-3.5 py-2 text-sm text-ink-primary outline-none transition cursor-pointer">
+
+                  <!-- Native select tersembunyi untuk menjaga kompatibilitas form & state -->
+                  <select id="select-timezone" class="sr-only" tabindex="-1" aria-hidden="true">
                     <option value="Asia/Jakarta">WIB — Waktu Indonesia Barat (Asia/Jakarta)</option>
-                    <option value="Asia/Makassar">WITA — Waktu Indonesia Tengah (Asia/Makassar)</option>
+                    <option value="Asia/Makassar" selected>WITA — Waktu Indonesia Tengah (Asia/Makassar)</option>
                     <option value="Asia/Jayapura">WIT — Waktu Indonesia Timur (Asia/Jayapura)</option>
                   </select>
+
+                  <!-- Custom Console Dropdown -->
+                  <div id="tz-dropdown" class="relative pt-0.5">
+                    <button
+                      id="tz-dropdown-trigger"
+                      type="button"
+                      role="combobox"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="tz-dropdown-menu"
+                      aria-labelledby="tz-dropdown-label tz-trigger-name"
+                      class="custom-select-trigger w-full rounded-xl bg-surface-850 hover:bg-[#252B31] border border-line hover:border-line-hover px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer outline-none"
+                    >
+                      <span class="flex items-center gap-2.5 min-w-0">
+                        <svg class="w-4 h-4 text-mint shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <span id="tz-trigger-abbr" class="px-1.5 py-0.5 rounded bg-mint/12 border border-mint/25 text-[#93C5FD] text-[11px] font-mono font-semibold shrink-0">WITA</span>
+                        <span class="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
+                          <span id="tz-trigger-name" class="text-sm font-medium text-ink-primary truncate">Waktu Indonesia Tengah</span>
+                          <span id="tz-trigger-meta" class="text-[11px] font-mono text-ink-muted truncate">UTC+8 &bull; Asia/Makassar</span>
+                        </span>
+                      </span>
+                      <svg class="custom-select-chevron w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+
+                    <!-- Dropdown Options Panel -->
+                    <div
+                      id="tz-dropdown-menu"
+                      role="listbox"
+                      aria-labelledby="tz-dropdown-label"
+                      class="custom-select-menu absolute left-0 right-0 mt-2 z-20 rounded-xl bg-[#1C2126] border border-[#363E46] p-1.5 shadow-2xl shadow-black/75 space-y-1"
+                    >
+                      <!-- WIB -->
+                      <button
+                        type="button"
+                        role="option"
+                        data-tz-option="Asia/Jakarta"
+                        aria-selected="false"
+                        class="tz-option w-full px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-left cursor-pointer"
+                      >
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="w-11 text-center py-0.5 rounded bg-surface-900 border border-line text-[11px] font-mono font-semibold text-ink-primary shrink-0">WIB</span>
+                          <span class="min-w-0">
+                            <span class="block text-xs sm:text-[13px] font-medium text-ink-primary truncate">Waktu Indonesia Barat</span>
+                            <span class="block text-[11px] font-mono text-ink-muted">Asia/Jakarta &bull; UTC+7</span>
+                          </span>
+                        </span>
+                        <span class="flex items-center gap-2.5 shrink-0">
+                          <span data-tz-clock="Asia/Jakarta" class="text-[11px] font-mono text-ink-secondary">--:--</span>
+                          <svg class="tz-check w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                      </button>
+
+                      <!-- WITA -->
+                      <button
+                        type="button"
+                        role="option"
+                        data-tz-option="Asia/Makassar"
+                        aria-selected="true"
+                        class="tz-option is-selected w-full px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-left cursor-pointer"
+                      >
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="w-11 text-center py-0.5 rounded bg-surface-900 border border-line text-[11px] font-mono font-semibold text-ink-primary shrink-0">WITA</span>
+                          <span class="min-w-0">
+                            <span class="block text-xs sm:text-[13px] font-medium text-ink-primary truncate">Waktu Indonesia Tengah</span>
+                            <span class="block text-[11px] font-mono text-ink-muted">Asia/Makassar &bull; UTC+8</span>
+                          </span>
+                        </span>
+                        <span class="flex items-center gap-2.5 shrink-0">
+                          <span data-tz-clock="Asia/Makassar" class="text-[11px] font-mono text-ink-secondary">--:--</span>
+                          <svg class="tz-check w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                      </button>
+
+                      <!-- WIT -->
+                      <button
+                        type="button"
+                        role="option"
+                        data-tz-option="Asia/Jayapura"
+                        aria-selected="false"
+                        class="tz-option w-full px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-left cursor-pointer"
+                      >
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="w-11 text-center py-0.5 rounded bg-surface-900 border border-line text-[11px] font-mono font-semibold text-ink-primary shrink-0">WIT</span>
+                          <span class="min-w-0">
+                            <span class="block text-xs sm:text-[13px] font-medium text-ink-primary truncate">Waktu Indonesia Timur</span>
+                            <span class="block text-[11px] font-mono text-ink-muted">Asia/Jayapura &bull; UTC+9</span>
+                          </span>
+                        </span>
+                        <span class="flex items-center gap-2.5 shrink-0">
+                          <span data-tz-clock="Asia/Jayapura" class="text-[11px] font-mono text-ink-secondary">--:--</span>
+                          <svg class="tz-check w-4 h-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1883,19 +2019,22 @@
 
     <!-- Dashboard Footer -->
     <footer class="border-t border-line-subtle py-5 mt-8">
-      <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ink-muted">
-        <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-ink-secondary">
-          <a href="privacy.html" class="hover:text-ink-primary transition-colors">Kebijakan Privasi</a>
-          <span class="text-ink-muted">&bull;</span>
-          <a href="terms.html" class="hover:text-ink-primary transition-colors">Syarat &amp; Ketentuan</a>
-          <span class="text-ink-muted">&bull;</span>
-          <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer"
-            class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
-          <span class="text-ink-muted">&bull;</span>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-ink-muted">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-1.5">
+          <span class="text-center sm:text-left">N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
+          <span class="text-[11px] text-ink-muted shrink-0">Powered by Supabase &amp; n8n</span>
+        </div>
+        <div class="pt-2.5 border-t border-line-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ink-secondary">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+            <a href="privacy.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Kebijakan Privasi</a>
+            <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+            <a href="terms.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Syarat &amp; Ketentuan</a>
+            <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+            <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer"
+              class="hover:text-mint transition-colors whitespace-nowrap">Butuh Bantuan? Hubungi Developer</a>
+          </div>
           <a href="https://fikrisalim-ra.github.io/PE-LAB/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors shrink-0 whitespace-nowrap"
             title="Kunjungi PE-Lab">
             <img src="assets/MornyeHairPin-PE-Lab.avif" alt="PE-Lab" loading="lazy"
               class="w-4 h-4 rounded-[3px] bg-white object-contain p-[1px] shrink-0" />
@@ -1909,6 +2048,7 @@
   <!-- Modular Vanilla JS (Urutan pemuatan penting) -->
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
+  <script src="js/reveal.js"></script>
   <script src="js/supabaseClient.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>

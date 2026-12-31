@@ -199,13 +199,187 @@ input[type="number"] {
   box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.16);
 }
 
-/* FAQ Accordion chevron rotation */
+/* FAQ Accordion — smooth intrinsic height transition (CSS Grid 0fr -> 1fr) */
+.faq-item {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item:hover {
+  border-color: #363E46;
+}
+
+.faq-item.is-open {
+  border-color: rgba(96, 165, 250, 0.34);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.72);
+}
+
+.faq-trigger {
+  transition: background-color 0.2s ease;
+}
+
+.faq-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
 .faq-chevron {
-  transition: transform 0.2s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
 }
 
 .faq-item.is-open .faq-chevron {
   transform: rotate(180deg);
+  color: #60A5FA;
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.faq-item.is-open .faq-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-body-inner {
+  overflow: hidden;
+}
+
+/* =========================================================
+   Smooth Scroll-Reveal & Subtle Interactive Card Polish
+   (Aktif hanya saat html.has-reveal terpasang via js/reveal.js)
+   ========================================================= */
+html.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.has-reveal [data-reveal="scale"] {
+  transform: translateY(12px) scale(0.975);
+}
+
+html.has-reveal [data-reveal="left"] {
+  transform: translateX(-16px);
+}
+
+html.has-reveal [data-reveal="right"] {
+  transform: translateX(16px);
+}
+
+html.has-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Subtle interactive hover lift untuk kartu landing, privacy, & terms */
+.interactive-card {
+  transition:
+    border-color 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.interactive-card:hover {
+  border-color: #363E46;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* =========================================================
+   Custom Dark Console Dropdown (Zona Waktu & Native Fallback)
+   ========================================================= */
+select option {
+  background-color: #1A1E22;
+  color: #EDF2F7;
+}
+
+.custom-select-trigger {
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-select-trigger[aria-expanded="true"] {
+  border-color: rgba(96, 165, 250, 0.52);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.14);
+}
+
+.custom-select-chevron {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.custom-select-trigger[aria-expanded="true"] .custom-select-chevron {
+  transform: rotate(180deg);
+  color: #60A5FA;
+}
+
+.custom-select-menu {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: top center;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.18s linear;
+}
+
+.custom-select-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.tz-option {
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.tz-option:hover,
+.tz-option:focus-visible {
+  background-color: #252B31;
+  border-color: #323942;
+  outline: none;
+}
+
+.tz-option.is-selected {
+  background-color: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+.tz-option .tz-check {
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tz-option.is-selected .tz-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal [data-reveal],
+  .faq-body,
+  .faq-chevron,
+  .interactive-card,
+  .custom-select-menu,
+  .custom-select-chevron,
+  .fade-in {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Micro-Accents: Dashboard Navigation Tabs */

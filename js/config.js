@@ -29,9 +29,24 @@ window.NANA.CONFIG = {
   // Zona waktu Indonesia yang didukung
   DEFAULT_TIMEZONE: 'Asia/Makassar',
   TIMEZONES: {
-    'Asia/Jakarta': { abbr: 'WIB', label: 'WIB — Waktu Indonesia Barat' },
-    'Asia/Makassar': { abbr: 'WITA', label: 'WITA — Waktu Indonesia Tengah' },
-    'Asia/Jayapura': { abbr: 'WIT', label: 'WIT — Waktu Indonesia Timur' },
+    'Asia/Jakarta': {
+      abbr: 'WIB',
+      offset: 'UTC+7',
+      name: 'Waktu Indonesia Barat',
+      label: 'WIB — Waktu Indonesia Barat',
+    },
+    'Asia/Makassar': {
+      abbr: 'WITA',
+      offset: 'UTC+8',
+      name: 'Waktu Indonesia Tengah',
+      label: 'WITA — Waktu Indonesia Tengah',
+    },
+    'Asia/Jayapura': {
+      abbr: 'WIT',
+      offset: 'UTC+9',
+      name: 'Waktu Indonesia Timur',
+      label: 'WIT — Waktu Indonesia Timur',
+    },
   },
 
   // Batas validasi interval pengingat (menit)

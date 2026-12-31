@@ -34,6 +34,7 @@
     isConsentModalOpen: false,
     isWithdrawModalOpen: false,
     isUnsavedModalOpen: false,
+    isTzDropdownOpen: false,
   };
 
   // Referensi elemen DOM
@@ -150,6 +151,14 @@
     toggleIsActive: document.getElementById('toggle-is-active'),
     selectTimezone: document.getElementById('select-timezone'),
     timezoneAbbrBadge: document.getElementById('timezone-abbr-badge'),
+    tzDropdown: document.getElementById('tz-dropdown'),
+    tzDropdownTrigger: document.getElementById('tz-dropdown-trigger'),
+    tzDropdownMenu: document.getElementById('tz-dropdown-menu'),
+    tzTriggerAbbr: document.getElementById('tz-trigger-abbr'),
+    tzTriggerName: document.getElementById('tz-trigger-name'),
+    tzTriggerMeta: document.getElementById('tz-trigger-meta'),
+    tzOptionButtons: document.querySelectorAll('[data-tz-option]'),
+    tzClockLabels: document.querySelectorAll('[data-tz-clock]'),
     presetButtons: document.querySelectorAll('[data-preset]'),
     intervalsWrapper: document.getElementById('intervals-wrapper'),
     inputR1: document.getElementById('input-reminder-1'),
@@ -224,11 +233,17 @@
     els.loadingView.classList.toggle('hidden', viewName !== 'loading');
     els.landingView.classList.toggle('hidden', viewName !== 'landing');
     els.dashboardView.classList.toggle('hidden', viewName !== 'dashboard');
+
+    if (viewName === 'landing' && window.NANA?.Reveal) {
+      window.NANA.Reveal.refresh();
+    }
   }
 
   function setActiveTab(tabName, bypassGuard = false) {
     if (!els.tabPanels[tabName]) return;
     if (tabName === state.activeTab) return;
+
+    closeTimezoneDropdown();
 
     // Blokir perpindahan tab jika ada perubahan belum disimpan di Pengaturan Reminder
     if (!bypassGuard && state.activeTab === 'settings' && state.isSettingsDirty) {
@@ -786,11 +801,88 @@
     }
   }
 
+  function updateTimezoneClockPreviews() {
+    if (!els.tzClockLabels || els.tzClockLabels.length === 0) return;
+    const nowIso = new Date().toISOString();
+    els.tzClockLabels.forEach((el) => {
+      const tzKey = el.dataset.tzClock;
+      if (tzKey) {
+        el.textContent = Utils.formatTime(nowIso, tzKey, false);
+      }
+    });
+  }
+
+  function syncCustomTimezoneUI(rawTz) {
+    const tz = Utils.resolveTimezone(rawTz);
+    const meta = CONFIG.TIMEZONES[tz] || CONFIG.TIMEZONES[CONFIG.DEFAULT_TIMEZONE];
+
+    if (els.selectTimezone) {
+      els.selectTimezone.value = tz;
+    }
+    if (els.timezoneAbbrBadge) {
+      els.timezoneAbbrBadge.textContent = meta.abbr;
+    }
+    if (els.tzTriggerAbbr) {
+      els.tzTriggerAbbr.textContent = meta.abbr;
+    }
+    if (els.tzTriggerName) {
+      els.tzTriggerName.textContent = meta.name || meta.label;
+    }
+    if (els.tzTriggerMeta) {
+      els.tzTriggerMeta.textContent = `${meta.offset || ''} • ${tz}`;
+    }
+
+    if (els.tzOptionButtons) {
+      els.tzOptionButtons.forEach((btn) => {
+        const isSelected = btn.dataset.tzOption === tz;
+        btn.classList.toggle('is-selected', isSelected);
+        btn.setAttribute('aria-selected', String(isSelected));
+      });
+    }
+  }
+
+  function openTimezoneDropdown() {
+    if (!els.tzDropdownMenu || !els.tzDropdownTrigger) return;
+    updateTimezoneClockPreviews();
+    state.isTzDropdownOpen = true;
+    els.tzDropdownMenu.classList.add('is-open');
+    els.tzDropdownTrigger.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeTimezoneDropdown(returnFocus = false) {
+    if (!state.isTzDropdownOpen) return;
+    state.isTzDropdownOpen = false;
+    if (els.tzDropdownMenu) {
+      els.tzDropdownMenu.classList.remove('is-open');
+    }
+    if (els.tzDropdownTrigger) {
+      els.tzDropdownTrigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) {
+        els.tzDropdownTrigger.focus();
+      }
+    }
+  }
+
+  function toggleTimezoneDropdown() {
+    if (state.isTzDropdownOpen) {
+      closeTimezoneDropdown(false);
+    } else {
+      openTimezoneDropdown();
+    }
+  }
+
+  function selectTimezoneValue(tzValue) {
+    syncCustomTimezoneUI(tzValue);
+    closeTimezoneDropdown(true);
+    renderDiscordLivePreview();
+    checkSettingsDirty();
+  }
+
   function renderSettingsForm(settings) {
     const defaults = CONFIG.DEFAULT_USER_SETTINGS;
 
     els.toggleIsActive.checked = Boolean(settings.is_active);
-    els.selectTimezone.value = Utils.resolveTimezone(settings.timezone);
+    syncCustomTimezoneUI(settings.timezone);
     els.inputR1.value = settings.reminder_1_minutes ?? defaults.reminder_1_minutes;
     els.inputR2.value = settings.reminder_2_minutes ?? defaults.reminder_2_minutes;
     els.inputR3.value = settings.reminder_3_minutes ?? defaults.reminder_3_minutes;
@@ -1530,22 +1622,21 @@
       btn.addEventListener('click', handleLoginClick);
     });
 
-    // FAQ Accordion
+    // FAQ Accordion (smooth CSS Grid height transition)
     els.faqItems.forEach((item) => {
       const trigger = item.querySelector('.faq-trigger');
-      const content = item.querySelector('.faq-content');
-      if (!trigger || !content) return;
+      if (!trigger) return;
 
       trigger.addEventListener('click', () => {
         const wasOpen = item.classList.contains('is-open');
         els.faqItems.forEach((other) => {
           other.classList.remove('is-open');
-          const otherContent = other.querySelector('.faq-content');
-          if (otherContent) otherContent.classList.add('hidden');
+          const otherTrigger = other.querySelector('.faq-trigger');
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
         });
         if (!wasOpen) {
           item.classList.add('is-open');
-          content.classList.remove('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
         }
       });
     });
@@ -1650,11 +1741,66 @@
       });
     });
 
-    // Timezone select -> live preview & dirty check
+    // Timezone select (native fallback & custom console dropdown)
     els.selectTimezone.addEventListener('change', () => {
+      syncCustomTimezoneUI(els.selectTimezone.value);
       renderDiscordLivePreview();
       checkSettingsDirty();
     });
+
+    if (els.tzDropdownTrigger && els.tzDropdownMenu) {
+      els.tzDropdownTrigger.addEventListener('click', () => {
+        toggleTimezoneDropdown();
+      });
+
+      els.tzDropdownTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!state.isTzDropdownOpen) {
+            openTimezoneDropdown();
+          }
+          const options = Array.from(els.tzOptionButtons);
+          const selectedIdx = options.findIndex((btn) => btn.classList.contains('is-selected'));
+          const targetBtn = options[selectedIdx >= 0 ? selectedIdx : 0];
+          if (targetBtn) targetBtn.focus();
+        }
+      });
+
+      const tzOptions = Array.from(els.tzOptionButtons);
+      tzOptions.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          selectTimezoneValue(btn.dataset.tzOption);
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            tzOptions[(idx + 1) % tzOptions.length]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            tzOptions[(idx - 1 + tzOptions.length) % tzOptions.length]?.focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            tzOptions[0]?.focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            tzOptions[tzOptions.length - 1]?.focus();
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectTimezoneValue(btn.dataset.tzOption);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            closeTimezoneDropdown(true);
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.isTzDropdownOpen && els.tzDropdown && !els.tzDropdown.contains(e.target)) {
+          closeTimezoneDropdown(false);
+        }
+      });
+    }
 
     // Toggle Active & Toggle AI
     els.toggleIsActive.addEventListener('change', () => {
@@ -1760,6 +1906,10 @@
       }
 
       if (e.key === 'Escape') {
+        if (state.isTzDropdownOpen) {
+          closeTimezoneDropdown(true);
+          return;
+        }
         if (state.isConsentModalOpen) {
           e.preventDefault();
           return;
@@ -1781,6 +1931,7 @@
 
   async function bootstrap() {
     syncRetentionLabels();
+    syncCustomTimezoneUI(CONFIG.DEFAULT_TIMEZONE);
     renderSilentPickerChips();
     bindEvents();
 

@@ -88,9 +88,9 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6 fade-in">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6">
     <!-- Title Header -->
-    <div class="space-y-2">
+    <div data-reveal data-reveal-delay="0" class="space-y-2">
       <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-mint/10 border border-mint/25 text-[#93C5FD] text-[11px] font-medium">
         Versi v1.0 &bull; Ketentuan Layanan
       </span>
@@ -101,7 +101,7 @@
     </div>
 
     <!-- Section 1: Deskripsi Layanan -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="70" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">1. Ruang Lingkup Layanan</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         N.A.N.A adalah sistem monitoring aktivitas Voice Channel dan asisten pengingat istirahat otomatis berbasis Discord. Layanan ini <strong class="text-ink-primary">tidak hanya mengirimkan pengingat istirahat berkala via Direct Message (DM)</strong>, tetapi juga <strong class="text-ink-primary">mencatat durasi dan riwayat keberadaanmu di Voice Channel</strong> pada server yang telah mengundang bot N.A.N.A agar dapat dipantau melalui analitik dashboard pribadimu.
@@ -109,7 +109,7 @@
     </section>
 
     <!-- Section 2: Penafian Medis -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3 border-amber-500/25">
+    <section data-reveal data-reveal-delay="140" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3 border-amber-500/25">
       <h2 class="text-base font-semibold text-ink-primary">2. Bukan Pengganti Nasihat Medis Profesional</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         Seluruh pesan pengingat, tips jeda layar, hidrasi, maupun rekomendasi istirahat yang dikirimkan oleh N.A.N.A (baik mode statis maupun AI) bersifat informatif dan preventif ringan semata. <strong class="text-ink-primary">N.A.N.A bukan perangkat medis dan bukan pengganti diagnosis, nasihat, atau perawatan dari tenaga kesehatan profesional.</strong> Jika kamu mengalami keluhan kesehatan, segera konsultasikan dengan dokter atau profesional medis.
@@ -117,7 +117,7 @@
     </section>
 
     <!-- Section 3: Penggunaan yang Wajar -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="210" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">3. Etika &amp; Larangan Penyalahgunaan</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         Pengguna diharapkan menggunakan bot dan dashboard N.A.N.A secara bertanggung jawab dan mematuhi <em>Discord Terms of Service</em>. Pengguna dilarang untuk:
@@ -130,7 +130,7 @@
     </section>
 
     <!-- Section 4: Ketersediaan Layanan -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="280" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">4. Ketersediaan &amp; Pembaruan Layanan</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         N.A.N.A disediakan sebagaimana adanya (<em>as is</em>) sebagai proyek penelitian dan pengembangan berkelanjutan. Ketersediaan bot bergantung pada layanan pihak ketiga seperti Discord, Supabase, dan server otomasi n8n. Kami dapat memperbarui fitur atau ketentuan ini sewaktu-waktu demi peningkatan kualitas layanan.
@@ -138,10 +138,10 @@
     </section>
 
     <!-- Back Button -->
-    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+    <div data-reveal data-reveal-delay="120" class="pt-2 flex flex-wrap items-center justify-between gap-3">
       <a
         href="index.html"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-xs sm:text-sm font-medium text-ink-primary transition-colors"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 hover:-translate-y-0.5 active:translate-y-0 border border-line hover:border-line-hover text-xs sm:text-sm font-medium text-ink-primary transition-all duration-200"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12" />
@@ -157,20 +157,24 @@
 
   <!-- Unified Footer -->
   <footer class="border-t border-line-subtle py-5 mt-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ink-muted">
-      <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-ink-secondary">
-        <a href="privacy.html" class="hover:text-ink-primary transition-colors">Kebijakan Privasi</a>
-        <span class="text-ink-muted">&bull;</span>
-        <a href="terms.html" class="text-ink-primary font-medium">Syarat &amp; Ketentuan</a>
-        <span class="text-ink-muted">&bull;</span>
-        <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
-        <span class="text-ink-muted">&bull;</span>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-ink-muted">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-1.5">
+        <span class="text-center sm:text-left">N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
+        <span class="text-[11px] text-ink-muted shrink-0">Powered by Supabase &amp; n8n</span>
+      </div>
+      <div class="pt-2.5 border-t border-line-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ink-secondary">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+          <a href="privacy.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Kebijakan Privasi</a>
+          <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+          <a href="terms.html" class="text-ink-primary font-medium whitespace-nowrap">Syarat &amp; Ketentuan</a>
+          <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+          <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors whitespace-nowrap">Butuh Bantuan? Hubungi Developer</a>
+        </div>
         <a
           href="https://fikrisalim-ra.github.io/PE-LAB/"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors shrink-0 whitespace-nowrap"
           title="Kunjungi PE-Lab"
         >
           <img
@@ -184,5 +188,8 @@
       </div>
     </div>
   </footer>
+
+  <!-- Smooth Scroll-Reveal -->
+  <script src="js/reveal.js"></script>
 </body>
 </html>

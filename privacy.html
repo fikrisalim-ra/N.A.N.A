@@ -88,9 +88,9 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6 fade-in">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6">
     <!-- Title Header -->
-    <div class="space-y-2">
+    <div data-reveal data-reveal-delay="0" class="space-y-2">
       <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-mint/10 border border-mint/25 text-[#93C5FD] text-[11px] font-medium">
         Versi v1.0 &bull; Transparansi Data
       </span>
@@ -101,7 +101,7 @@
     </div>
 
     <!-- Section 1: Data yang Disimpan -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="70" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">1. Keterbukaan Pencatatan &amp; Data yang Kami Simpan</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         Perlu diketahui secara transparan bahwa N.A.N.A <strong class="text-ink-primary">tidak hanya mengirimkan pengingat istirahat otomatis</strong>, melainkan juga <strong class="text-ink-primary">mencatat aktivitas serta berapa lama kamu berada di Voice Channel</strong> agar analitik dashboard (tren harian hingga tahunan, distribusi server, pola jam aktif, dan histori sesi) dapat disajikan. Data minimal yang disimpan mencakup:
@@ -115,7 +115,7 @@
     </section>
 
     <!-- Section 2: Tujuan Penggunaan & Penyimpanan -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="140" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">2. Tujuan Penggunaan &amp; Infrastruktur</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         Seluruh data di atas disimpan secara aman di database <strong class="text-ink-primary">Supabase</strong> dengan kebijakan <em>Row Level Security (RLS)</em> aktif, dan digunakan semata-mata untuk:
@@ -127,7 +127,7 @@
     </section>
 
     <!-- Section 3: Hal yang Tidak Dilakukan -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="210" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">3. Jaminan Privasi &amp; Batasan Akses</h2>
       <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink-secondary leading-relaxed">
         <li><strong class="text-ink-primary">Tidak Merekam Audio:</strong> N.A.N.A <em>tidak pernah</em> bergabung ke saluran suara, mendengarkan, ataupun merekam percakapan audio maupun pesan teks di Voice Channel.</li>
@@ -137,7 +137,7 @@
     </section>
 
     <!-- Section 4: Retensi & Hak Penghapusan Data -->
-    <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
+    <section data-reveal data-reveal-delay="280" class="panel-surface interactive-card rounded-xl p-5 sm:p-6 space-y-3">
       <h2 class="text-base font-semibold text-ink-primary">4. Masa Retensi &amp; Kontrol Penuh Pengguna</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
         Riwayat sesi Voice Channel disimpan dengan masa retensi maksimal <strong class="text-ink-primary">1 tahun (365 hari)</strong>. Kamu memegang kendali penuh atas datamu kapan saja melalui menu <strong class="text-ink-primary">"Privasi &amp; Akun"</strong> di dashboard:
@@ -149,10 +149,10 @@
     </section>
 
     <!-- Back Button -->
-    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+    <div data-reveal data-reveal-delay="120" class="pt-2 flex flex-wrap items-center justify-between gap-3">
       <a
         href="index.html"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 border border-line hover:border-line-hover text-xs sm:text-sm font-medium text-ink-primary transition-colors"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 hover:-translate-y-0.5 active:translate-y-0 border border-line hover:border-line-hover text-xs sm:text-sm font-medium text-ink-primary transition-all duration-200"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12" />
@@ -168,20 +168,24 @@
 
   <!-- Unified Footer -->
   <footer class="border-t border-line-subtle py-5 mt-8">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ink-muted">
-      <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-ink-secondary">
-        <a href="privacy.html" class="text-ink-primary font-medium">Kebijakan Privasi</a>
-        <span class="text-ink-muted">&bull;</span>
-        <a href="terms.html" class="hover:text-ink-primary transition-colors">Syarat &amp; Ketentuan</a>
-        <span class="text-ink-muted">&bull;</span>
-        <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
-        <span class="text-ink-muted">&bull;</span>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-ink-muted">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-1.5">
+        <span class="text-center sm:text-left">N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
+        <span class="text-[11px] text-ink-muted shrink-0">Powered by Supabase &amp; n8n</span>
+      </div>
+      <div class="pt-2.5 border-t border-line-subtle flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ink-secondary">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+          <a href="privacy.html" class="text-ink-primary font-medium whitespace-nowrap">Kebijakan Privasi</a>
+          <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+          <a href="terms.html" class="hover:text-ink-primary transition-colors whitespace-nowrap">Syarat &amp; Ketentuan</a>
+          <span class="text-ink-muted" aria-hidden="true">&bull;</span>
+          <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors whitespace-nowrap">Butuh Bantuan? Hubungi Developer</a>
+        </div>
         <a
           href="https://fikrisalim-ra.github.io/PE-LAB/"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors shrink-0 whitespace-nowrap"
           title="Kunjungi PE-Lab"
         >
           <img
@@ -195,5 +199,8 @@
       </div>
     </div>
   </footer>
+
+  <!-- Smooth Scroll-Reveal -->
+  <script src="js/reveal.js"></script>
 </body>
 </html>
