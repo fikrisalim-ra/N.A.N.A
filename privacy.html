@@ -7,7 +7,7 @@
   <meta name="description" content="Kebijakan Privasi N.A.N.A (Nightingale Autonomous Nursing Assistant) terkait pemrosesan data sesi Voice Channel Discord." />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="nana%20bg%20white-01favicon%2032p.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/nana%20bg%20white-01favicon%2032p.jpg" />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,14 +102,14 @@
 
     <!-- Section 1: Data yang Disimpan -->
     <section class="panel-surface rounded-xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-base font-semibold text-ink-primary">1. Data yang Kami Simpan</h2>
+      <h2 class="text-base font-semibold text-ink-primary">1. Keterbukaan Pencatatan &amp; Data yang Kami Simpan</h2>
       <p class="text-sm text-ink-secondary leading-relaxed">
-        N.A.N.A hanya menyimpan data minimal yang diperlukan agar fitur pemantauan durasi dan pengingat istirahat dapat berjalan, yaitu:
+        Perlu diketahui secara transparan bahwa N.A.N.A <strong class="text-ink-primary">tidak hanya mengirimkan pengingat istirahat otomatis</strong>, melainkan juga <strong class="text-ink-primary">mencatat aktivitas serta berapa lama kamu berada di Voice Channel</strong> agar analitik dashboard (tren harian hingga tahunan, distribusi server, pola jam aktif, dan histori sesi) dapat disajikan. Data minimal yang disimpan mencakup:
       </p>
       <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink-secondary leading-relaxed">
         <li><strong class="text-ink-primary">Identitas Akun Discord:</strong> Discord User ID, username/display name, dan URL avatar profil.</li>
         <li><strong class="text-ink-primary">Identitas Server &amp; Channel:</strong> ID dan nama server (guild), ikon server, serta ID Voice Channel tempat sesi berlangsung.</li>
-        <li><strong class="text-ink-primary">Catatan Waktu Sesi:</strong> Timestamp waktu masuk (<code class="font-mono text-xs text-ink-primary">joined_at</code>) dan keluar (<code class="font-mono text-xs text-ink-primary">left_at</code>) dari Voice Channel.</li>
+        <li><strong class="text-ink-primary">Catatan Aktivitas &amp; Durasi Sesi:</strong> Timestamp waktu masuk (<code class="font-mono text-xs text-ink-primary">joined_at</code>) dan keluar (<code class="font-mono text-xs text-ink-primary">left_at</code>) dari Voice Channel untuk menghitung durasi dan pola jam aktifmu.</li>
         <li><strong class="text-ink-primary">Preferensi Pengaturan:</strong> Interval reminder, zona waktu, pilihan persona AI / pesan statis, preferensi notifikasi DM, serta status persetujuan (consent).</li>
       </ul>
     </section>
@@ -170,12 +170,28 @@
   <footer class="border-t border-line-subtle py-5 mt-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ink-muted">
       <span>N.A.N.A — Nightingale Autonomous Nursing Assistant</span>
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-ink-secondary">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-ink-secondary">
         <a href="privacy.html" class="text-ink-primary font-medium">Kebijakan Privasi</a>
         <span class="text-ink-muted">&bull;</span>
         <a href="terms.html" class="hover:text-ink-primary transition-colors">Syarat &amp; Ketentuan</a>
         <span class="text-ink-muted">&bull;</span>
         <a href="https://discord.com/users/480620542676828160" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">Butuh Bantuan? Hubungi Developer</a>
+        <span class="text-ink-muted">&bull;</span>
+        <a
+          href="https://fikrisalim-ra.github.io/PE-LAB/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-900 hover:bg-surface-850 border border-line hover:border-line-hover text-[11px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+          title="Kunjungi PE-Lab"
+        >
+          <img
+            src="assets/MornyeHairPin-PE-Lab.avif"
+            alt="PE-Lab"
+            loading="lazy"
+            class="w-4 h-4 rounded-[3px] bg-white object-contain p-[1px] shrink-0"
+          />
+          <span>PE-Lab</span>
+        </a>
       </div>
     </div>
   </footer>

@@ -188,6 +188,17 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+/* Highlight input interval tidak valid (override warna border default) */
+.input-invalid {
+  border-color: rgba(244, 63, 94, 0.72) !important;
+  background-color: rgba(244, 63, 94, 0.06) !important;
+}
+
+.input-invalid:focus {
+  border-color: rgba(251, 113, 133, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.16);
+}
+
 /* FAQ Accordion chevron rotation */
 .faq-chevron {
   transition: transform 0.2s ease;

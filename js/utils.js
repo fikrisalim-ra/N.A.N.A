@@ -152,36 +152,87 @@ window.NANA.Utils = {
   },
 
   validateReminderInputs(rawR1, rawR2, rawR3) {
-    const r1 = Number(rawR1);
-    const r2 = Number(rawR2);
-    const r3 = Number(rawR3);
+    const limits = window.NANA.CONFIG?.INTERVAL_LIMITS || {
+      MIN_R1: 15,
+      MAX_R3: 720,
+      MIN_GAP: 15,
+    };
+    const { MIN_R1, MAX_R3, MIN_GAP } = limits;
+    const maxR1 = MAX_R3 - 2 * MIN_GAP; // 690
+    const maxR2 = MAX_R3 - MIN_GAP; // 705
 
-    if (
-      rawR1 === '' || rawR2 === '' || rawR3 === '' ||
-      !Number.isInteger(r1) || !Number.isInteger(r2) || !Number.isInteger(r3)
-    ) {
+    const str1 = String(rawR1 ?? '').trim();
+    const str2 = String(rawR2 ?? '').trim();
+    const str3 = String(rawR3 ?? '').trim();
+
+    const r1 = Number(str1);
+    const r2 = Number(str2);
+    const r3 = Number(str3);
+
+    const invalidEmptyOrNonInt = [];
+    if (str1 === '' || !Number.isInteger(r1)) invalidEmptyOrNonInt.push(1);
+    if (str2 === '' || !Number.isInteger(r2)) invalidEmptyOrNonInt.push(2);
+    if (str3 === '' || !Number.isInteger(r3)) invalidEmptyOrNonInt.push(3);
+
+    if (invalidEmptyOrNonInt.length > 0) {
       return {
         valid: false,
+        invalidFields: invalidEmptyOrNonInt,
         error: 'Semua interval reminder harus diisi dengan bilangan bulat (menit).',
       };
     }
 
-    if (r1 <= 0 || r2 <= 0 || r3 <= 0) {
+    if (r1 < MIN_R1) {
       return {
         valid: false,
-        error: 'Nilai interval reminder tidak boleh kurang dari atau sama dengan 0 menit.',
+        invalidFields: [1],
+        error: `Reminder 1 minimal ${MIN_R1} menit.`,
       };
     }
 
-    if (!(r1 < r2 && r2 < r3)) {
+    if (r1 > maxR1) {
       return {
         valid: false,
-        error: 'Interval harus berurutan dari kecil ke besar (Reminder 1 < Reminder 2 < Reminder 3).',
+        invalidFields: [1],
+        error: `Reminder 1 maksimal ${maxR1} menit agar tetap tersedia jarak minimal ${MIN_GAP} menit hingga Reminder 3 (maks ${MAX_R3} menit).`,
+      };
+    }
+
+    if (r2 < r1 + MIN_GAP) {
+      return {
+        valid: false,
+        invalidFields: [2],
+        error: `Jarak antara Reminder 1 dan Reminder 2 minimal ${MIN_GAP} menit (Reminder 2 minimal ${r1 + MIN_GAP} menit).`,
+      };
+    }
+
+    if (r2 > maxR2) {
+      return {
+        valid: false,
+        invalidFields: [2],
+        error: `Reminder 2 maksimal ${maxR2} menit agar tetap tersedia jarak minimal ${MIN_GAP} menit sebelum Reminder 3 (maks ${MAX_R3} menit).`,
+      };
+    }
+
+    if (r3 < r2 + MIN_GAP) {
+      return {
+        valid: false,
+        invalidFields: [3],
+        error: `Jarak antara Reminder 2 dan Reminder 3 minimal ${MIN_GAP} menit (Reminder 3 minimal ${r2 + MIN_GAP} menit).`,
+      };
+    }
+
+    if (r3 > MAX_R3) {
+      return {
+        valid: false,
+        invalidFields: [3],
+        error: `Reminder 3 maksimal ${MAX_R3} menit (12 jam).`,
       };
     }
 
     return {
       valid: true,
+      invalidFields: [],
       values: { r1, r2, r3 },
     };
   },

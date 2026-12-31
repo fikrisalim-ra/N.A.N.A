@@ -13,7 +13,7 @@ window.NANA.CONFIG = {
   DATA_RETENTION_LABEL: '1 tahun (365 hari)',
 
   // Aset & warna autentik Discord
-  BOT_AVATAR_URL: 'nana%20pfp%20white%20500x500.jpg',
+  BOT_AVATAR_URL: 'assets/nana%20pfp%20white%20500x500.jpg',
   DISCORD_EMBED_COLOR_DEC: 5793266,
   DISCORD_EMBED_COLOR_HEX: '#5865F2',
 
@@ -34,7 +34,14 @@ window.NANA.CONFIG = {
     'Asia/Jayapura': { abbr: 'WIT', label: 'WIT — Waktu Indonesia Timur' },
   },
 
-  // Preset interval cepat (menit)
+  // Batas validasi interval pengingat (menit)
+  INTERVAL_LIMITS: {
+    MIN_R1: 15,
+    MAX_R3: 720,
+    MIN_GAP: 15,
+  },
+
+  // Preset interval cepat (menit) — mematuhi MIN_R1 >= 15, jarak >= 15, MAX_R3 <= 720
   INTERVAL_PRESETS: {
     ringan: [30, 60, 120],
     standar: [60, 180, 300],

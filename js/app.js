@@ -25,6 +25,7 @@
     selectedSilentId: 'self_unmute',
 
     isSettingsDirty: false,
+    isIntervalValid: true,
     isSavingSettings: false,
     pendingNavigationAction: null, // fungsi tujuan saat diblokir unsaved guard
 
@@ -77,6 +78,8 @@
     settingsDirtyBadge: document.getElementById('settings-dirty-badge'),
     floatingSaveBar: document.getElementById('floating-save-bar'),
     floatingSaveCard: document.getElementById('floating-save-card'),
+    floatingSaveDot: document.getElementById('floating-save-dot'),
+    floatingSaveStatusText: document.getElementById('floating-save-status-text'),
     btnFloatingReset: document.getElementById('btn-floating-reset'),
     btnFloatingSave: document.getElementById('btn-floating-save'),
     btnFloatingSpinner: document.getElementById('btn-floating-spinner'),
@@ -94,6 +97,7 @@
     },
 
     // Header Profile
+    btnCopyDiscordId: document.getElementById('btn-copy-discord-id'),
     userAvatar: document.getElementById('user-avatar'),
     userAvatarFallback: document.getElementById('user-avatar-fallback'),
     userName: document.getElementById('user-name'),
@@ -154,6 +158,9 @@
     previewR1: document.getElementById('preview-r1'),
     previewR2: document.getElementById('preview-r2'),
     previewR3: document.getElementById('preview-r3'),
+    intervalTimelinePreview: document.getElementById('interval-timeline-preview'),
+    intervalValidationError: document.getElementById('interval-validation-error'),
+    intervalValidationErrorText: document.getElementById('interval-validation-error-text'),
 
     messageModeWrapper: document.getElementById('message-mode-wrapper'),
     toggleAiReminder: document.getElementById('toggle-ai-reminder'),
@@ -289,6 +296,7 @@
   function openUnsavedModal(onContinue) {
     state.pendingNavigationAction = onContinue;
     state.isUnsavedModalOpen = true;
+    syncSaveButtonsDisabledState();
     els.unsavedModal.classList.remove('hidden');
 
     // Beri efek getar lembut pada sticky save bar
@@ -434,16 +442,91 @@
     updateFloatingSaveBarVisibility();
   }
 
+  function syncSaveButtonsDisabledState() {
+    const disabled = state.isSavingSettings || !state.isIntervalValid;
+    els.btnSaveSettings.disabled = disabled;
+    els.btnFloatingSave.disabled = disabled;
+    if (els.btnUnsavedSaveContinue) {
+      els.btnUnsavedSaveContinue.disabled = disabled;
+    }
+
+    if (els.floatingSaveDot && els.floatingSaveStatusText) {
+      if (!state.isIntervalValid) {
+        els.floatingSaveDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+        els.floatingSaveStatusText.textContent =
+          'Interval reminder belum valid — perbaiki sebelum menyimpan.';
+      } else {
+        els.floatingSaveDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+        els.floatingSaveStatusText.textContent =
+          'Ada perubahan pengaturan yang belum disimpan.';
+      }
+    }
+  }
+
+  function validateIntervalFieldsLive() {
+    const result = Utils.validateReminderInputs(
+      els.inputR1.value,
+      els.inputR2.value,
+      els.inputR3.value
+    );
+    state.isIntervalValid = result.valid;
+
+    const inputByIndex = { 1: els.inputR1, 2: els.inputR2, 3: els.inputR3 };
+    const invalidSet = new Set(result.invalidFields || []);
+
+    [1, 2, 3].forEach((idx) => {
+      const inputEl = inputByIndex[idx];
+      if (!inputEl) return;
+      const isBad = invalidSet.has(idx);
+      inputEl.classList.toggle('input-invalid', isBad);
+      inputEl.setAttribute('aria-invalid', String(isBad));
+    });
+
+    if (!result.valid) {
+      if (els.intervalValidationErrorText) {
+        els.intervalValidationErrorText.textContent = result.error;
+      }
+      if (els.intervalValidationError) {
+        els.intervalValidationError.classList.remove('hidden');
+      }
+      if (els.intervalTimelinePreview) {
+        els.intervalTimelinePreview.classList.add('hidden');
+      }
+    } else {
+      if (els.intervalValidationError) {
+        els.intervalValidationError.classList.add('hidden');
+      }
+      if (els.intervalValidationErrorText) {
+        els.intervalValidationErrorText.textContent = '';
+      }
+      if (els.intervalTimelinePreview) {
+        const { r1, r2, r3 } = result.values;
+        const gap12 = r2 - r1;
+        const gap23 = r3 - r2;
+        els.intervalTimelinePreview.innerHTML =
+          `<span class="text-ink-primary font-medium">R1: ${Utils.formatMinutesPreview(r1)}</span>` +
+          `<span class="text-ink-muted">&rarr; (+${Utils.formatMinutesPreview(gap12)})</span>` +
+          `<span class="text-ink-primary font-medium">R2: ${Utils.formatMinutesPreview(r2)}</span>` +
+          `<span class="text-ink-muted">&rarr; (+${Utils.formatMinutesPreview(gap23)})</span>` +
+          `<span class="text-ink-primary font-medium">R3: ${Utils.formatMinutesPreview(r3)}</span>`;
+        els.intervalTimelinePreview.classList.remove('hidden');
+      }
+    }
+
+    syncSaveButtonsDisabledState();
+    return result;
+  }
+
   function setSaveButtonsLoading(isLoading) {
     state.isSavingSettings = isLoading;
-    els.btnSaveSettings.disabled = isLoading;
     els.btnSaveSpinner.classList.toggle('hidden', !isLoading);
     els.btnSaveText.textContent = isLoading ? 'Menyimpan...' : 'Simpan Pengaturan';
 
-    els.btnFloatingSave.disabled = isLoading;
     els.btnFloatingReset.disabled = isLoading;
     els.btnFloatingSpinner.classList.toggle('hidden', !isLoading);
     els.btnFloatingSaveText.textContent = isLoading ? 'Menyimpan...' : 'Simpan Perubahan';
+
+    syncSaveButtonsDisabledState();
   }
 
   /* =========================================================
@@ -729,6 +812,7 @@
 
     showFormError('');
     updateMinutePreviews();
+    validateIntervalFieldsLive();
     updateActiveVisualState();
     updateAiVsCustomVisibility();
     renderReminderStatusCard(settings);
@@ -1294,15 +1378,12 @@
       return false;
     }
 
-    const validation = Utils.validateReminderInputs(
-      els.inputR1.value,
-      els.inputR2.value,
-      els.inputR3.value
-    );
+    const validation = validateIntervalFieldsLive();
 
     if (!validation.valid) {
-      showFormError(validation.error);
-      els.formValidationError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (els.intervalValidationError) {
+        els.intervalValidationError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       return false;
     }
 
@@ -1345,6 +1426,29 @@
   async function handleSaveSettingsSubmit(event) {
     event.preventDefault();
     await saveSettingsNow();
+  }
+
+  async function handleCopyDiscordId() {
+    const id = state.profile?.discordId;
+    if (!id) return;
+
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(id);
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = id;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      showToast(`Discord ID (${id}) disalin ke clipboard.`, 'info');
+    } catch {
+      showToast('Gagal menyalin Discord ID.', 'error');
+    }
   }
 
   function handleResetUnsavedSettings() {
@@ -1484,6 +1588,9 @@
     });
 
     // Dashboard Actions
+    if (els.btnCopyDiscordId) {
+      els.btnCopyDiscordId.addEventListener('click', handleCopyDiscordId);
+    }
     els.btnLogout.addEventListener('click', handleLogoutClick);
     els.settingsForm.addEventListener('submit', handleSaveSettingsSubmit);
     els.btnRefreshSessions.addEventListener('click', handleRefreshSessions);
@@ -1526,16 +1633,18 @@
         els.inputR3.value = preset[2];
         showFormError('');
         updateMinutePreviews();
+        validateIntervalFieldsLive();
         renderDiscordLivePreview();
         checkSettingsDirty();
       });
     });
 
-    // Interval Inputs -> live preview & dirty check
+    // Interval Inputs -> live validation, preview & dirty check
     [els.inputR1, els.inputR2, els.inputR3].forEach((input) => {
       input.addEventListener('input', () => {
         updateMinutePreviews();
         showFormError('');
+        validateIntervalFieldsLive();
         renderDiscordLivePreview();
         checkSettingsDirty();
       });
@@ -1634,8 +1743,22 @@
       }
     });
 
-    // Keyboard ESC handler
+    // Keyboard shortcuts: Ctrl/Cmd+S (simpan di tab Pengaturan) & ESC handler
     document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        if (state.activeTab === 'settings' && !els.dashboardView.classList.contains('hidden')) {
+          e.preventDefault();
+          if (!state.isIntervalValid) {
+            showToast('Perbaiki interval reminder yang belum valid terlebih dahulu.', 'error');
+            return;
+          }
+          if (state.isSettingsDirty && !state.isSavingSettings) {
+            saveSettingsNow();
+          }
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
         if (state.isConsentModalOpen) {
           e.preventDefault();
